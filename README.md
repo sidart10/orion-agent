@@ -1,50 +1,244 @@
-# Orion Agent (for Productivity)
+<div align="center">
 
-> **A local-first AI Second Brain for personal productivity** — PARA knowledge vault, compounding hybrid memory, interactive knowledge graph, projects, and canvas artifacts that stay 100% on your machine.
+<img src="docs/assets/logo.png" alt="Orion Agent" width="88" height="88" />
 
-[![CI Pipeline](https://github.com/sidart10/orion-agent/actions/workflows/test.yml/badge.svg)](https://github.com/sidart10/orion-agent/actions/workflows/test.yml)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-[![Tauri 2](https://img.shields.io/badge/Tauri-2-blue.svg)](https://tauri.app)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
+# Orion Agent
 
-**Orion Agent** is a desktop Second Brain workspace built with **Tauri 2 (Rust)**, **Next.js 16 / React 19**, and a **Node.js Pi agent runtime**. Instead of trapping your thinking inside ephemeral chat threads, every conversation, note, bookmark, task, project, and distilled reflection lives as plain files in a local **PARA vault** paired with a **SQLite + vector (`sqlite-vec` / `fastembed`) memory index**.
+### Your Local-First AI Second Brain for Personal Productivity
 
-- **100% local-first:** Your files, SQLite database, and embeddings stay on disk. Zero hosted account, zero cloud lock-in, and zero telemetry by default.
-- **AI-With-You, not AI-For-You (CODE):** Follows the **Capture → Organize → Distill → Express** loop — Orion Agent surfaces candidates, drafts, and connections, while *you* own the classification and final move.
-- **Bring Your Own Intelligence:** Connect your own API keys (Anthropic, OpenAI, Gemini, OpenRouter, Groq, xAI, Mistral, DeepSeek — stored in your OS keychain), sign in with your Claude or ChatGPT Codex subscription, or run completely offline with **Ollama**.
+**Plain-text PARA vault · Hybrid vector + graph memory · Sandboxed Canvas · BYOK, Claude/ChatGPT OAuth & Ollama**
 
----
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-D4AF37.svg?style=flat-square)](LICENSE)
+[![Tauri 2](https://img.shields.io/badge/Tauri-2.x-24C8DB.svg?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000.svg?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Pi SDK](https://img.shields.io/badge/Runtime-Pi%20SDK-6E56CF.svg?style=flat-square)](docs/adr/ADR-008-pi-only-runtime.md)
+[![Releases](https://img.shields.io/github/v/release/sidart10/orion-agent?include_prereleases&style=flat-square&label=Download)](https://github.com/sidart10/orion-agent/releases)
 
-## Core Second Brain Surfaces
+[Why Orion Agent](#-the-concept--why-orion-agent) · [Screenshots](#-visual-tour) · [Connect Your Agents](#-connect-all-your-existing-agents-subscriptions--tools) · [Download & Setup](#-download--installation) · [Tech Stack](#-architecture--tech-stack) · [Roadmap](docs/ROADMAP.md)
 
-| Surface | What it does |
-|---------|--------------|
-| **PARA Vault & Projects** | Plain-text Markdown + YAML vault (`Projects/`, `Areas/`, `Resources/`, `Archive/`, `Inbox/`) under `~/Orion/vaults/local/`. Each project combines Home, Tasks, Sessions, Files, and behavioral context (`CLAUDE.md`). |
-| **Memory & Explore Graph** | Local semantic + full-text hybrid search (`sqlite-vec` + `fastembed` + SQLite FTS), interactive knowledge graph over your vault entities, and nightly **Dream-Cycle** reflections that stage insights for your review. |
-| **Library & Distillation** | File tree, preview pane, pinned references, contacts, media library, inbox triage, and archive rules so captured material actually gets distilled instead of rotting in folders. |
-| **Chat (Grounded in Your Vault)** | Streams responses with live tool-call visibility, session checkpoints/rewind, file attachments, and explicit permission prompts (`Sandboxed` by default; `Unrestricted` only with recorded consent). |
-| **Canvas & Artifacts** | Side-by-side workspace to view, edit, and export deliverables generated from your knowledge: sandboxed HTML previews (with an allow-listed bridge), rich text, code, PDF, PPTX, spreadsheets, images, audio, and video. |
-| **Studio, MCP & Automations** | Customize Agents, Skills, Design Systems, Hooks, external MCP servers, CLI tools, scheduled local jobs, and optional Telegram/Discord bridges. |
+<br />
+
+<img src="docs/assets/home-dark.png" alt="Orion Agent — Obsidian Dark Workspace" width="100%" />
+
+</div>
 
 ---
 
-## Architecture
+## Why Orion Agent?
+
+Most AI tools trap your thinking inside disposable cloud chat threads. Every week you re-explain your projects, lose yesterday's research, and hand your private notes to someone else's server — or worse, "autonomous" agents silently overwrite your files without asking.
+
+**Orion Agent is a different kind of workspace:** a **local-first AI Second Brain** that runs natively on your desktop, stores everything as plain Markdown and YAML files on your own disk, indexes your knowledge with local embeddings, and lets you plug in **every model, subscription, agent, and MCP tool you already use**.
+
+### The Concept: *AI-With-You* + CODE + PARA
+
+Orion Agent is built around two proven ideas from personal knowledge management:
+
+1. **PARA on Plain Disk (`~/Orion/vaults/local/`):** Every project, life area, reference resource, archive item, and inbox capture lives in standard folders (`Projects/`, `Areas/`, `Resources/`, `Archive/`, `Inbox/`) with human-readable Markdown + YAML metadata. You own your brain forever — open it in Obsidian, VS Code, or git anytime.
+2. **The CODE Asymmetry (`Capture → Organize → Distill → Express`):** Orion Agent follows an **AI-With-You** doctrine ([`prompts/system/01-thesis.md`](prompts/system/01-thesis.md)). Capture and Distill are where your judgment lives — so Orion Agent transcribes, normalizes, connects, and *stages candidates for your review*, stopping one move before completion so **you always own your thinking**.
+
+| Stage | What Orion Agent does | What You own |
+| --- | --- | --- |
+| **Capture** | Pulls URLs, PDFs, YouTube transcripts, bookmarks, and quick notes into `Inbox/` | Deciding what actually resonated |
+| **Organize** | Suggests PARA routing across `Projects/`, `Areas/`, `Resources/`, and `Archive/` | Accepting, redirecting, or archiving |
+| **Distill** | Runs local semantic search (`sqlite-vec` + `fastembed`), maps your Explore graph, and stages nightly **Dream-Cycle** reflections | Promoting insights and editing notes |
+| **Express** | Drafts briefs, interactive HTML prototypes, decks, spreadsheets, docs, and code in **Canvas** | Finalizing, shipping, and owning the output |
+
+---
+
+## Visual Tour
+
+### Editorial Workspace — Obsidian Dark & Parchment Light
+Built around calm, magazine-grade typography with two native themes (`Obsidian` dark & `Parchment` light), live tool visibility, session checkpoints, and explicit permission boundaries (`Sandboxed` by default).
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/home-dark.png" alt="Orion Agent — Obsidian Dark" />
+      <p align="center"><sub><b>Obsidian Dark</b> — Chat, Projects, Library, Explore, Studio & Automations</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/home-light.png" alt="Orion Agent — Parchment Light" />
+      <p align="center"><sub><b>Parchment Light</b> — Warm editorial canvas for deep thinking & writing</sub></p>
+    </td>
+  </tr>
+</table>
+
+### Studio, AI Accounts, MCP Tools & Local PARA Vault
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/studio-dark.png" alt="Studio — Agents, Skills, Resources, Hooks & Tools" />
+      <p align="center"><sub><b>Studio</b> — Manage folder-based Agents (<code>AGENTS.md</code>), Skills, Hooks & Tools</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/settings-ai-accounts-dark.png" alt="AI Accounts — Claude OAuth, ChatGPT Codex OAuth & BYOK Keys" />
+      <p align="center"><sub><b>AI Accounts</b> — Reuse Claude Pro/Max & ChatGPT subscriptions, or BYOK keys in your OS Keychain</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/settings-connections-dark.png" alt="Connections — MCP Servers" />
+      <p align="center"><sub><b>MCP Connections</b> — Plug in GitHub, Linear, Notion, Exa, local filesystems, or any custom MCP server</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/settings-vault-light.png" alt="Local PARA Vault Storage" />
+      <p align="center"><sub><b>Local PARA Vault</b> — Plain Markdown & YAML on your own disk, zero cloud lock-in</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/settings-design-light.png" alt="57 Built-in Design Systems" />
+      <p align="center"><sub><b>57 Built-In Design Systems</b> — Every Canvas prototype, doc, or deck inherits a curated house style</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/settings-about-light.png" alt="Orion Agent Settings Overview" />
+      <p align="center"><sub><b>Local-First & Auditable</b> — Built-in credential audit log, zero forced telemetry</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Connect ALL Your Existing Agents, Subscriptions & Tools
+
+You don't need to migrate away from the AI subscriptions, custom agents, or MCP tools you already love — **Orion Agent plugs directly into all of them:**
+
+### 1. Models & Subscriptions (Zero Orion Account Required)
+- **Claude Pro / Max (OAuth):** Sign in directly with your existing Anthropic subscription in **Settings → AI Accounts**.
+- **ChatGPT Plus / Pro (Codex OAuth):** Sign in directly with your existing OpenAI subscription (reuses existing Codex CLI credentials if present).
+- **Bring Your Own API Keys (BYOK):** Anthropic, OpenAI, Google Gemini, OpenRouter (GLM, Qwen, Llama, etc.), Groq, xAI, Mistral, DeepSeek, and Cerebras. Keys are stored natively in your **macOS Keychain / Windows Credential Manager / Linux secret store** and stripped from agent Bash environments.
+- **100% Offline Local Models (Ollama):** Automatic detection of your local Ollama server and installed models in **Settings → AI Models**.
+
+### 2. Bring Your Existing Agents (`AGENTS.md` Folder Standard)
+Orion Agent uses a clean folder-per-agent layout so you can drop in your own custom agents without touching app source code:
+
+```text
+~/Orion/vaults/local/agents/<your-agent-slug>/
+├── config.yaml    # Name, description, default model, thinking level, tool scope
+├── AGENTS.md      # Core instructions & operating contract
+├── SOUL.md        # Optional voice / persona (top-level chat only)
+└── MEMORY.md      # Optional persistent agent memory
+```
+
+User vault agents override built-in agents cleanly, and you can browse or edit them directly in **Studio → Agents**.
+
+### 3. Plug In Any MCP Server (HTTP, SSE, stdio, OAuth 2.1)
+Add any Model Context Protocol server via **Studio → Tools** or `~/Orion/vaults/local/.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp"
+    },
+    "filesystem-notes": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/notes"]
+    }
+  }
+}
+```
+
+- Supports **OAuth 2.1 + PKCE**, keychain-backed `${ORION_CONNECTOR_*}` secrets, and strict host-secret isolation (untrusted MCP configs can never read host API keys).
+
+### 4. Skills, Hooks, Plugins & Messaging Bridges
+- **Skills (`SKILL.md`):** Ships with 26 built-in second-brain skills (`inbox-triage`, `capture-url`, `capture-pdf-paper`, `capture-youtube-transcript`, `distill-resource`, `tag-garden`, `vault-audit`, `create-agent`, `create-automation`, and more) — plus drop custom skills in `~/Orion/vaults/local/.orion/skills/`.
+- **Plugins:** Install local or GitHub plugin packs from **Marketplace**.
+- **Telegram & Discord Bots:** Optionally connect a bot token in **Settings → Messaging** to capture notes and query your local Second Brain from your phone.
+
+---
+
+## How You Can Use Orion Agent Every Day
+
+- **Instant Knowledge Capture:** Drop a URL, PDF paper, YouTube link, or brain dump into chat or `Inbox/`. Orion extracts clean Markdown, suggests tags and PARA placement, and waits for your approval.
+- **Project Command Center:** Open any PARA Project to see its Home brief, Tasks, past Sessions, and Files side-by-side — every new chat inside that project automatically carries its `CLAUDE.md` context.
+- **Explore Your Knowledge Graph:** Visually inspect how your notes, projects, contacts, and resources connect across your vault using hybrid `sqlite-vec` vector search + SQLite FTS5.
+- **Nightly Dream-Cycle Compounding:** An optional local cron job consolidates your episodic journal into reflection candidates staged in `.orion/reflections/` so insights compound across weeks without silent edits.
+- **Turn Notes into Deliverables in Canvas:** Generate interactive HTML prototypes, slide decks, spreadsheets, reports, and code previews side-by-side — styled automatically with any of **57 built-in design systems**.
+- **Scheduled Local Automations:** Run recurring morning digests, weekly PARA archive reviews, or research briefs in **Automations** using your chosen model and timezone.
+
+---
+
+## Download & Installation
+
+### Option 1 — Download Prebuilt App (macOS & Windows)
+
+Download the latest signed desktop installer from **[GitHub Releases](https://github.com/sidart10/orion-agent/releases)**:
+- **macOS (Apple Silicon, macOS 12+):** `.dmg` / `.app`
+- **Windows (x64):** `.exe` (NSIS) / `.msi`
+
+> *(If no binary release is published yet for the latest commit, build a native installer locally in one command with `npm run setup && npm run tauri:build` below.)*
+
+---
+
+### Option 2 — Build & Run From Source (2 Commands)
+
+#### Prerequisites
+| Dependency | Required Version | Install |
+| --- | --- | --- |
+| **Node.js** | `22.23.1+` (pinned in [`.nvmrc`](.nvmrc)) | `nvm install 22 && nvm use` (needed for `better-sqlite3` ABI) |
+| **Rust & Cargo** | `1.88+` | [rustup.rs](https://rustup.rs) |
+| **Platform deps** | macOS 12+ · Windows x64 · Linux (experimental) | [Tauri 2 Prerequisites](https://v2.tauri.app/start/prerequisites/) |
+
+#### Quick Setup & Launch
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/sidart10/orion-agent.git
+cd orion-agent
+
+# 2. Run the one-command setup script
+#    Checks Node 22 + Rust, installs root & sidecar deps, and stages Tauri bundle resources
+nvm use
+npm run setup
+
+# 3. (macOS only, once per machine) Avoid repeated macOS Keychain prompts during dev
+npm run setup:dev-signing
+
+# 4. Launch the desktop app
+npm run tauri:dev
+```
+
+To build a standalone installable `.dmg` / `.app` / `.exe` / `.AppImage` locally:
+
+```bash
+npm run tauri:build
+```
+
+#### First-Run Setup (60 Seconds)
+1. **Personalize your local profile** — no email, no account signup, no cloud login.
+2. **Connect at least one model source** in **Settings → AI Accounts** (or **AI Models** for Ollama):
+   - Click **Sign in with Anthropic** (Claude Pro/Max) or **Sign in with ChatGPT** (Codex), **or**
+   - Paste an API key (Anthropic, OpenAI, Gemini, OpenRouter, Groq, xAI, DeepSeek, Mistral), **or**
+   - Start **Ollama** locally (`ollama serve`) for 100% offline use.
+3. *(Optional)* Connect external MCP servers in **Studio → Tools**.
+4. Start capturing, organizing, and building in your local vault at `~/Orion/vaults/local/`.
+
+> **Tip:** Prefer env vars over the UI? Copy [`.env.example`](.env.example) to `.env.local` and set `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, etc.
+
+---
+
+## Architecture & Tech Stack
 
 ```mermaid
 flowchart LR
-  subgraph App["Orion Agent Desktop"]
-    ui["Next.js 16 / React 19 UI\nPARA · Explore · Library · Chat · Canvas"]
-    rust["Tauri 2 / Rust Shell\nVault · SQLite · sqlite-vec · fastembed · OS Keychain"]
-    sidecar["Node.js Sidecar (Pi SDK)\nQuery Pipeline · Permissions · Dream-Cycle · MCP · Skills"]
+  subgraph Desktop["Orion Agent Desktop App"]
+    ui["Next.js 16 + React 19 UI\nTailwind v4 · XState v5 · Zustand"]
+    rust["Tauri 2 / Rust Shell\nIPC · Vault · SQLite · OS Keychain · fastembed"]
+    sidecar["Node.js Sidecar (Pi SDK)\nQuery Pipeline · Sandbox · MCP · Dream-Cycle · Cron"]
   end
 
-  subgraph Local["Your Machine"]
+  subgraph Machine["100% Local Data"]
     vault[("PARA Vault\nMarkdown + YAML")]
-    db[("SQLite + Vector Index")]
+    db[("SQLite + sqlite-vec + FTS5")]
   end
 
-  subgraph Models["Your Models (BYOK / OAuth / Local)"]
-    llm["Anthropic · OpenAI · Gemini · OpenRouter · Ollama"]
+  subgraph Providers["Your Models & Tools"]
+    llms["Claude/Codex OAuth · BYOK APIs · Ollama"]
+    mcp["External MCP Servers · Skills · Bots"]
   end
 
   ui <--> rust
@@ -52,87 +246,60 @@ flowchart LR
   rust <--> vault
   rust <--> db
   sidecar <--> vault
-  sidecar <--> llm
+  sidecar <--> llms
+  sidecar <--> mcp
 ```
 
-The React frontend communicates with the Rust shell over typed Tauri IPC commands. Rust owns the local vault, SQLite database, OS keychain credentials, local `fastembed` + `sqlite-vec` indexing, and sidecar lifecycle, exchanging camelCase JSON lines with the Node.js sidecar over stdin/stdout. Every agent turn runs in-process on the **Pi SDK** ([ADR-008](docs/adr/ADR-008-pi-only-runtime.md)).
-
-### Repository Map
-
-| Path | What lives there |
-|------|------------------|
-| `src/` | Frontend: Next.js 16 static export, React 19, Tailwind CSS 4, Zustand stores, XState v5 streaming machine, Drizzle SQLite schema & migrations. |
-| `src-tauri/src/` | Rust shell: Tauri commands, SQLite, PARA vault, OS keychain credentials, `fastembed` + `sqlite-vec` memory index, sidecar manager. |
-| `src-tauri/sidecar/` | Node.js agent host: Pi engine, query pipeline, permission middleware, dream-cycle & cron jobs, plugins, built-in MCP servers, and CLI tools. |
-| `prompts/` | Bundled runtime configuration: Second Brain identity/CODE thesis prompts, agents, skills (`capture-*`, `distill-resource`, `inbox-triage`, `tag-garden`, `vault-audit`), craft rules, and design systems. |
-| `design-system/` | Shared CSS tokens and theme primitives (`Parchment` & `Obsidian`). |
-| `tests/` | Vitest unit/integration suites and Playwright E2E/visual tests. |
-| `evals/` | Local evaluation harnesses (`skills/`, `release-gates/`, `langfuse/`). |
-| `docs/` | Architecture decision records (`docs/adr/`), subsystem docs (`docs/architecture/`), public roadmap ([docs/ROADMAP.md](docs/ROADMAP.md)), and design system contract ([DESIGN.md](DESIGN.md)). |
+| Layer | Technologies |
+| --- | --- |
+| **Desktop Shell** | **Tauri 2** (Rust `1.88+`), native OS Keychain (`keyring`), `portable-pty`, `tokio` |
+| **Frontend UI** | **Next.js 16** (static export), **React 19**, **Tailwind CSS v4**, **XState v5** (streaming state machine), **Zustand**, **TipTap** (rich Markdown), **Recharts**, **react-force-graph-2d**, **xterm.js**, **Shiki**, **Motion** |
+| **Agent Runtime** | **Node.js 22 sidecar** running the **Pi SDK** (`@earendil-works/pi-ai` + `@earendil-works/pi-coding-agent`, [ADR-008](docs/adr/ADR-008-pi-only-runtime.md)), `@modelcontextprotocol/sdk`, `@carderne/sandbox-runtime`, `croner` |
+| **Local Data & Memory** | **SQLite** (`rusqlite` + `better-sqlite3` + **Drizzle ORM**), **`fastembed`** (local ONNX embeddings), **`sqlite-vec`** (vector search), **FTS5**, plain-text **PARA** Markdown + YAML |
+| **Canvas & Artifacts** | Sandboxed `iframe` + allow-listed **Comlink** RPC bridge, **DOMPurify**, **Sucrase**, **pdf-lib** / **react-pdf**, **exceljs**, **57 vendored Design Systems** |
+| **Messaging (Optional)** | **grammY** (Telegram) & **discord.js** (Discord) |
+| **Testing & Quality** | **Vitest** (unit + integration), **Playwright** (E2E/visual), **ast-grep**, prompt & registry linters |
 
 ---
 
-## Prerequisites
-
-- **Node.js 22** (pinned in `.nvmrc`; `better-sqlite3` native bindings require Node 22).
-- **Rust 1.88+** (`rust-version` in `src-tauri/Cargo.toml`) and [Tauri 2 system prerequisites](https://v2.tauri.app/start/prerequisites/).
-- **OS:** macOS 12+ (Apple Silicon primary target). Linux and Windows are experimental — see [docs/ROADMAP.md](docs/ROADMAP.md).
-- **Model access:** At least one API key (Anthropic, OpenAI, Gemini, OpenRouter, etc.), a Claude/ChatGPT subscription login, or a local [Ollama](https://ollama.com) installation.
-
-## Quick Start
-
-```bash
-git clone https://github.com/sidart10/orion-agent.git
-cd orion-agent
-
-nvm use                          # Node 22 from .nvmrc
-npm ci --legacy-peer-deps        # Install root dependencies
-npm run install:sidecar:locked   # Install sidecar dependencies
-npm run setup:dev-signing        # macOS only, once per machine (avoids repeated keychain prompts)
-npm run tauri:dev                # Launches Next.js + Rust shell + Node sidecar
-```
-
-Once Orion Agent opens:
-1. Complete the brief Second Brain setup wizard (or jump to **Settings → AI Accounts**).
-2. Add an API key (saved to your OS keychain), connect your Claude / ChatGPT account via OAuth, or configure Ollama under **Settings → AI Models**.
-3. Start capturing notes, organizing PARA projects/areas, and exploring your memory graph under `~/Orion/vaults/local/`.
-
-> **Note:** `npm run dev` serves only the Next.js UI at `http://localhost:3000` without the Rust shell or sidecar. Use `npm run tauri:dev` for the full desktop app. See [docs/development/local-setup.md](docs/development/local-setup.md) for staging gitignored bundle directories before a fresh Rust build.
-
-## Common Commands
+## Common Developer Commands
 
 | Command | Purpose |
-|---------|---------|
+| --- | --- |
+| `npm run setup` | Full first-time local setup (Node/Rust check, deps, staged bundle dirs) |
 | `npm run tauri:dev` | Run the full desktop app in development |
-| `npm run dev` | Run the web UI alone on port 3000 |
-| `npm run build` | Build the Next.js static export + generated registries |
+| `npm run dev` | Run the Next.js UI alone on `http://localhost:3000` |
+| `npm run build` | Build Next.js static export + regenerate skill/agent/tool/hook registries |
 | `npm run tauri:build` | Build an installable desktop binary |
 | `npx tsc -p tsconfig.src.json --noEmit` | Type-check `src/` (0-error bar) |
-| `npm run lint` / `npm run lint:sidecar` | ESLint over frontend / sidecar |
-| `npm run test:unit` | Run Vitest unit tests |
-| `npm run test:integration` | Run Vitest integration tests |
+| `npm run test:unit` / `test:integration` | Run Vitest suites |
 | `cargo check --manifest-path src-tauri/Cargo.toml` | Type-check Rust shell |
-| `npm run check:generated` | Verify generated skill, agent, tool, and hook registries |
+| `npm run lint:prompts` | Validate shipped prompts, agents, skills & generated registries |
 | `npm run check:tauri-pairing` | Verify `tauri` crate matches `@tauri-apps/api` |
-| `npm run check:claude-absence` | Verify no removed legacy runtime references remain |
 | `npm run update-models` | Refresh the vendored model catalog from `models.dev` |
+
+---
 
 ## Security & Privacy
 
-- **Local-first by default:** No hosted account, no payment/billing backend, and no telemetry unless you explicitly configure your own Sentry/Langfuse keys locally.
-- **OS keychain isolation:** API keys and connector secrets live in your OS keychain and are stripped from agent Bash child environments.
-- **Sandboxed Canvas & MCP isolation:** HTML previews run in a sandboxed iframe over an allow-listed Comlink bridge, external URL previews block internal/private IP ranges (SSRF protection), and MCP `${VAR}` expansion is restricted to allow-listed connector/path variables.
+- **Zero hosted account & zero forced telemetry:** No cloud backend, no billing/Stripe dependency, and Sentry/Langfuse stay completely off unless you explicitly configure your own keys locally.
+- **OS keychain + Bash isolation:** Provider API keys live in your OS keychain and are stripped from every agent Bash child environment.
+- **Sandboxed Canvas & MCP guardrails:** HTML artifacts execute in a sandboxed iframe behind an allow-listed RPC bridge, external URL previews enforce SSRF IP/redirect protection, and `.mcp.json` `${VAR}` expansion is allow-listed to `ORION_CONNECTOR_*` and safe non-secret path variables.
 
 See [SECURITY.md](SECURITY.md) for responsible disclosure instructions.
 
-## Documentation & Contributing
+---
 
-- [docs/ROADMAP.md](docs/ROADMAP.md) — known issues and public engineering roadmap
-- [CONTRIBUTING.md](CONTRIBUTING.md) — setup, PR gates, commit style, and migration workflow
-- [AGENTS.md](AGENTS.md) — architecture and conventions for AI coding agents
-- [DESIGN.md](DESIGN.md) — design system contract
-- [docs/index.md](docs/index.md) — full documentation index
-- [NOTICE](NOTICE) — third-party open-source attributions
+## Documentation, Roadmap & Contributing
+
+- **[docs/ROADMAP.md](docs/ROADMAP.md)** — known issues, Linux/Windows status, and upcoming milestones
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — PR gates, commit conventions, and migration workflow
+- **[docs/development/local-setup.md](docs/development/local-setup.md)** — deep troubleshooting & toolchain guide
+- **[docs/adr/](docs/adr/README.md)** — architecture decision records
+- **[DESIGN.md](DESIGN.md)** — editorial design system contract
+- **[NOTICE](NOTICE)** — third-party open-source attributions
+
+---
 
 ## License
 
@@ -141,6 +308,8 @@ Orion Agent is licensed under the **[PolyForm Noncommercial License 1.0.0](LICEN
 - **Permitted:** Personal use, hobby projects, research, study, experimentation, and use by charitable, educational, public research, and noncommercial organizations.
 - **Not permitted without a separate commercial license:** Any commercial use, commercial hosting, or commercial redistribution.
 
-For commercial licensing inquiries, please reach out to the maintainer via GitHub.
+For commercial licensing inquiries, please reach out via GitHub.
 
+```text
 Required Notice: Copyright (c) 2026 Sid Dani / Orion Agent (https://github.com/sidart10/orion-agent)
+```

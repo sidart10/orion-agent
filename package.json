@@ -7,6 +7,7 @@
     "node": ">=22.23.1"
   },
   "scripts": {
+    "setup": "bash scripts/setup.sh",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "install:sidecar:locked": "npm ci --prefix src-tauri/sidecar --legacy-peer-deps",
