@@ -1,0 +1,484 @@
+{
+  "_meta": {
+    "generator": "scripts/generate-tools-catalog.mjs",
+    "doNotEdit": true,
+    "description": "Generated canonical tool availability manifest for the Pi runtime (Orion is Pi-only since Spec 9). Keys are bare author-facing tool names — including the PascalCase compatibility aliases the runtime translates; servers records the runtime source namespace. PRESENCE is the availability signal: a name absent from this map resolves on nothing and is rejected by tool_validation.rs. Regenerate with `npm run generate:tools`.",
+    "sources": {
+      "pi": "src-tauri/sidecar/engine/pi-tools.mjs + @earendil-works/pi-coding-agent factories + mcp-bridge dedup/proxy behavior",
+      "piAliases": "src-tauri/sidecar/engine/resolve-agent-tools.mjs::CLAUDE_TO_PI_TOOLS",
+      "internal": "in-process MCP factories (orion / orion-tools / canvas) harvested via DI stubs"
+    },
+    "collisions": {
+      "piCoreMcp": [
+        {
+          "name": "knowledge_search",
+          "server": "orion"
+        }
+      ],
+      "allowedPiCoreMcp": [
+        "knowledge_search"
+      ]
+    }
+  },
+  "tools": {
+    "Agent": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "agent_info": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "agents_list": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "ask_user_question": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "AskUserQuestion": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "bash": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Bash": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "cancel_delegation": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "canvas": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "canvas_screenshot": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "canvas_snapshot": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "check_delegations": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "classify_folders": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "context_cache": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "create_task_comment": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "cross_project_feed": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "delegate_to_cli": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "detect_changed_modules": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "edit": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Edit": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "edit_file": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "execute_cli_inprocess": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "find": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "get_modules_by_depth": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "Glob": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "grep": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Grep": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "knowledge_graph": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "knowledge_search": {
+      "piProxyOnly": false,
+      "servers": [
+        "orion",
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "link_entities": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "list_media": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "list_sessions": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "ls": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "manage_entity": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "manage_inbox": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "manage_task": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "manage_task_run": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "mcp": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "peek_session": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "proactive_context": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "query_para": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "read": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Read": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "read_file": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "read_many_files": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "read_outline": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "reindex": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "remember": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "select_project": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "session_manager": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "session_summary": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "session_transcript": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "sheet_operation": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "social_preview": {
+      "piProxyOnly": true,
+      "servers": [
+        "canvas"
+      ],
+      "source": "mcp-bridge"
+    },
+    "spawn_session": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "spawn_subagent": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "switch_model": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Task": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "team_msg": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    },
+    "TodoWrite": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "user_profile": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion"
+      ],
+      "source": "mcp-bridge"
+    },
+    "write": {
+      "piProxyOnly": false,
+      "servers": [
+        "pi-core"
+      ],
+      "source": "pi-core"
+    },
+    "Write": {
+      "piProxyOnly": false,
+      "servers": [
+        "builtin",
+        "pi-core"
+      ],
+      "source": "compat-alias"
+    },
+    "write_file": {
+      "piProxyOnly": true,
+      "servers": [
+        "orion-tools"
+      ],
+      "source": "mcp-bridge"
+    }
+  }
+}

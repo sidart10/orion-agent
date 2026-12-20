@@ -1,0 +1,17 @@
+{
+  "id": "capture-url",
+  "name": "Capture URL skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the capture-url skill: it captures page CONTENT via the orion para capture-resource sink (never WebFetch/exa/firecrawl), classifies type+tags inline, keeps the AI-WITH-YOU propose->confirm seam, trusts the sink's dedup, and declares dual-engine bare tool names. The sink's fetch/dedup/write behavior is covered offline by tests/unit/sidecar/cli/lib/para-capture-resource.spec.ts (R2).",
+  "skill": "prompts/skills/capture-url/SKILL.md",
+  "primitive": "orion para capture-resource",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/capture-url/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (sink/no-WebFetch/seam/vocab/dedup/bare-names)" }
+  ]
+}

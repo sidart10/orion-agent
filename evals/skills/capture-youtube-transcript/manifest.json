@@ -1,0 +1,17 @@
+{
+  "id": "capture-youtube-transcript",
+  "name": "Capture YouTube Transcript skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the capture-youtube-transcript skill: files videos as type=transcript via the orion para capture-resource sink, honest about transcript-vs-page-placeholder, AI-WITH-YOU seam, dual-engine bare names. Sink behavior covered offline by tests/unit/sidecar/cli/lib/para-capture-resource.spec.ts.",
+  "skill": "prompts/skills/capture-youtube-transcript/SKILL.md",
+  "primitive": "orion para capture-resource",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/capture-youtube-transcript/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (type=transcript/honest-placeholder/seam/bare-names)" }
+  ]
+}

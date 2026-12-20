@@ -1,0 +1,28 @@
+name: brand-gate-check
+
+on:
+  pull_request:
+    paths:
+      - "src/components/ui/**"
+
+jobs:
+  blocking-button:
+    name: brand-gate-check (blocking — button.tsx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - run: node scripts/brand-gate-check/scanner.mjs --path src/components/ui/button.tsx --blocking
+
+  blocking-sweep-ui:
+    name: brand-gate-check (blocking — src/components/ui/)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Run brand-gate scan (blocking)
+        run: node scripts/brand-gate-check/scanner.mjs --path src/components/ui/ --blocking --format=github

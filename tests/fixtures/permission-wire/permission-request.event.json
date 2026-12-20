@@ -1,0 +1,16 @@
+{
+  "type": "permissionRequest",
+  "id": "req-1",
+  "requestId": "perm-1",
+  "toolId": "toolu_01",
+  "toolName": "mcp__slack__send_message",
+  "toolKey": "mcp__slack__send_message",
+  "serverName": "slack",
+  "projectPath": "/workspace/project",
+  "accessMode": "sandboxed",
+  "input": { "channel": "general" },
+  "dangerLevel": "medium",
+  "dangerPatterns": [],
+  "conversationId": "conv-1",
+  "resourceObligations": null
+}

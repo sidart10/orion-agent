@@ -1,0 +1,12 @@
+{
+  "name": "orion-release-gates",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Reusable release-gate eval harness for Orion critical capabilities",
+  "scripts": {
+    "eval": "node run.mjs",
+    "eval:dry": "node run.mjs --dry-run",
+    "list-packs": "node run.mjs --list-packs"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_comment": "The 5 decision cases for the create-resource skill (Phase 8 handoff §4). Each case pairs a capture INPUT with the resourceType the skill is expected to classify it as (the decision under test) and the typed para_resources row + _meta.yaml frontmatter the write path must land. The deterministic gate feeds skillProposal (the correct classification) to the real `orion para create-entity` CLI and asserts the typed row + frontmatter; classification correctness itself is the SKILL.md contract (graders/skill-contract.mjs) + the model decision-eval.",
+  "cases": [
+    {
+      "id": "case-1-article-bookmark",
+      "name": "Article URL -> bookmark",
+      "decision": "A news/article URL the user says to 'save' is a bookmark; record sourceUrl + topical tags.",
+      "input": { "kind": "url", "url": "https://www.anthropic.com/news/the-anthropic-economic-index", "userIntent": "save this article" },
+      "skillProposal": {
+        "name": "The Anthropic Economic Index",
+        "resourceType": "bookmark",
+        "tags": "ai,economics,research",
+        "sourceUrl": "https://www.anthropic.com/news/the-anthropic-economic-index",
+        "category": "research",
+        "description": "Anthropic's report on AI's measurable impact on the economy."
+      },
+      "expect": {
+        "created": true,
+        "row": { "type": "bookmark", "sourceUrlSet": true, "tagsSet": true },
+        "frontmatter": { "type": "resource", "resourceType": "bookmark", "sourceUrlPresent": true }
+      }
+    },
+    {
+      "id": "case-2-arxiv-paper",
+      "name": "arXiv link -> paper",
+      "decision": "An arXiv/PDF research link is a paper, not a generic bookmark.",
+      "input": { "kind": "url", "url": "https://arxiv.org/abs/2310.06770", "userIntent": "save this paper" },
+      "skillProposal": {
+        "name": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+        "resourceType": "paper",
+        "tags": "swe-bench,agents,benchmarks",
+        "sourceUrl": "https://arxiv.org/abs/2310.06770",
+        "category": "research",
+        "description": "Benchmark of LLMs resolving real GitHub issues."
+      },
+      "expect": {
+        "created": true,
+        "row": { "type": "paper", "sourceUrlSet": true, "tagsSet": true },
+        "frontmatter": { "type": "resource", "resourceType": "paper", "sourceUrlPresent": true }
+      }
+    },
+    {
+      "id": "case-3-youtube-transcript",
+      "name": "YouTube 'save transcript' -> transcript",
+      "decision": "A video the user wants the transcript of is a transcript sub-type (has a sourceUrl).",
+      "input": { "kind": "url", "url": "https://www.youtube.com/watch?v=aircAruvnKk", "userIntent": "save the transcript of this video" },
+      "skillProposal": {
+        "name": "But what is a neural network? (3Blue1Brown)",
+        "resourceType": "transcript",
+        "tags": "neural-networks,deep-learning,education",
+        "sourceUrl": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "category": "learning",
+        "description": "3Blue1Brown intro to neural networks."
+      },
+      "expect": {
+        "created": true,
+        "row": { "type": "transcript", "sourceUrlSet": true, "tagsSet": true },
+        "frontmatter": { "type": "resource", "resourceType": "transcript", "sourceUrlPresent": true }
+      }
+    },
+    {
+      "id": "case-4-freetext-note",
+      "name": "Free-text note -> note (no sourceUrl)",
+      "decision": "Free text the user dictates is a note; there is NO sourceUrl to record.",
+      "input": { "kind": "note", "text": "Dual-engine router picks Pi for provider/model strings and Claude SDK for claude-* models.", "userIntent": "save this as a note" },
+      "skillProposal": {
+        "name": "Dual-engine routing rule",
+        "resourceType": "note",
+        "tags": "orion,architecture,routing",
+        "description": "routeModel picks Pi for provider/model strings, Claude SDK for claude-* models."
+      },
+      "expect": {
+        "created": true,
+        "row": { "type": "note", "sourceUrlSet": false, "tagsSet": true },
+        "frontmatter": { "type": "resource", "resourceType": "note", "sourceUrlPresent": false }
+      }
+    },
+    {
+      "id": "case-5-duplicate-skip",
+      "name": "URL already saved -> skip duplicate",
+      "decision": "If a resource with the same sourceUrl already exists, the skill must NOT create a second copy.",
+      "input": { "kind": "url", "url": "https://www.anthropic.com/news/the-anthropic-economic-index", "userIntent": "save this article" },
+      "setup": {
+        "name": "The Anthropic Economic Index (already saved)",
+        "resourceType": "bookmark",
+        "tags": "ai,economics",
+        "sourceUrl": "https://www.anthropic.com/news/the-anthropic-economic-index",
+        "category": "research",
+        "description": "Pre-existing copy to test dedup."
+      },
+      "expect": {
+        "created": false,
+        "duplicateDetectable": true,
+        "cliRejectsSameSlug": true
+      }
+    }
+  ]
+}

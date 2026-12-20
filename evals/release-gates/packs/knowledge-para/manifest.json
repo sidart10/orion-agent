@@ -1,0 +1,23 @@
+{
+  "id": "knowledge-para",
+  "name": "Knowledge and PARA",
+  "owner": "runtime",
+  "description": "Phase 1 skeleton for knowledge search, user profile, and PARA release gates.",
+  "modes": ["ci", "deterministic", "model-matrix", "live-canary"],
+  "requires": {
+    "sidecar": true,
+    "fixtureVault": true,
+    "network": false,
+    "realVault": false
+  },
+  "allowedModels": ["claude-default", "pi-default"],
+  "costClass": "low",
+  "scenarios": [
+    {
+      "id": "harness-health-dry-run",
+      "name": "Harness health dry run",
+      "description": "Phase 1 placeholder that proves pack discovery, fixture isolation, and report writing without model calls.",
+      "modes": ["ci", "deterministic", "model-matrix", "live-canary"]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "threatModel": "accidental-static-drift",
+  "entryCount": 10,
+  "entries": [
+    {
+      "path": "src-tauri/sidecar/lib/active-database-authority.mjs",
+      "role": "bundled-raw-authority-only",
+      "sha256": "4cd9242130ecebfaeb7677365684752ffdbd49a90ebf59417482e051ba7f80ae",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/sidecar/lib/active-database-publication-core.mjs",
+      "role": "packaged-publication-core",
+      "sha256": "be084ae216dc1d6e79c0c7d87b518ce8272b783db525f066b7f889f413e7c57a",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/sidecar/lib/active-database-publication-runtime.mjs",
+      "role": "publication-runtime-adapter",
+      "sha256": "6acacb7a73f03a14f6fcc649cfa72476f43968ce50bb9181b033204c6f4afd88",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/sidecar/query/query-profile-authority-ingress.mjs",
+      "role": "protocol-3-raw-query-ingress",
+      "sha256": "7b9f421bee343149ca554e1aa793ddf701084862c08c01b8fdca3b4d0b4f00ba",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/sidecar/sdk-runner.mjs",
+      "role": "node-protocol-3-boundary",
+      "sha256": "348df059365c7515f0df52a257487aca150508b323133edfeeaefef0cd4f75ea",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/src/db/active_database_publication.rs",
+      "role": "crate-rust-publication-state",
+      "sha256": "b590e493a4b0db8ca157e5170ceafc0aff26bbd21585e4e7dcf48061901a72d2",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/src/db/mod.rs",
+      "role": "rust-private-module-owner",
+      "sha256": "89df30732caf9671cab30bd0bf6b31b178028a328dabede04a55cf084a276228",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/src/sidecar/events.rs",
+      "role": "rust-protocol-3-boundary",
+      "sha256": "8d100c82d8b6b523ace933c813e3afd0cece3649c8238784b86c4849be0415df",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/src/sidecar/types.rs",
+      "role": "protocol-3-raw-query-options",
+      "sha256": "f312f390e01642105e9fcd16ffe3eb304353b16584019a9be72c23f61481f5d5",
+      "mode": "0644"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "role": "tauri-resource-boundary",
+      "sha256": "16f6d7f27b5c0e675fa2a8a2677744e5b6574e87dc11f7b526263f1897c05d54",
+      "mode": "0644"
+    }
+  ]
+}

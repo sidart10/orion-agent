@@ -1,0 +1,18 @@
+id: text-blue-to-orion-gold
+language: tsx
+rule:
+  pattern:
+    context: '"$TEXT"'
+    selector: string_fragment
+constraints:
+  TEXT:
+    regex: 'text-blue-(400|500|600)'
+transform:
+  NEW_TEXT:
+    replace:
+      source: $TEXT
+      replace: 'text-blue-(400|500|600)'
+      by: 'text-orion-gold'
+fix: '$NEW_TEXT'
+message: 'AMBIGUOUS: verify intent (gold-as-accent vs info-as-blue). If info-context, manually change to text-orion-info.'
+severity: warning

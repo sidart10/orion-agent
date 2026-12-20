@@ -1,0 +1,317 @@
+{
+  "builtin": [
+    {
+      "name": "Write",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Edit",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Read",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Bash",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Glob",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Grep",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Task",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Agent",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "TodoWrite",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "AskUserQuestion",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "WebFetch",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "WebSearch",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "NotebookEdit",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "Skill",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "EnterPlanMode",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "ExitPlanMode",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "KillShell",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "TaskOutput",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "ToolSearch",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "ListMcpResourcesTool",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    },
+    {
+      "name": "ReadMcpResourceTool",
+      "source": "sdk:builtin",
+      "status": "canonical"
+    }
+  ],
+  "mcp": {
+    "canvas": [
+      {
+        "name": "canvas",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      },
+      {
+        "name": "sheet_operation",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      },
+      {
+        "name": "social_preview",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      },
+      {
+        "name": "list_media",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      },
+      {
+        "name": "canvas_screenshot",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      },
+      {
+        "name": "canvas_snapshot",
+        "source": "mcp:canvas",
+        "status": "canonical"
+      }
+    ],
+    "orion": [
+      {
+        "name": "knowledge_search",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "remember",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "reindex",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "user_profile",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "select_project",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "query_para",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "manage_task",
+        "source": "mcp:orion",
+        "status": "compat"
+      },
+      {
+        "name": "manage_entity",
+        "source": "mcp:orion",
+        "status": "compat"
+      },
+      {
+        "name": "link_entities",
+        "source": "mcp:orion",
+        "status": "compat"
+      },
+      {
+        "name": "knowledge_graph",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "manage_inbox",
+        "source": "mcp:orion",
+        "status": "compat"
+      },
+      {
+        "name": "proactive_context",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "list_sessions",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "session_transcript",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "session_summary",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "peek_session",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "cross_project_feed",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "manage_task_run",
+        "source": "mcp:orion",
+        "status": "canonical"
+      },
+      {
+        "name": "create_task_comment",
+        "source": "mcp:orion",
+        "status": "canonical"
+      }
+    ],
+    "orion-tools": [
+      {
+        "name": "edit_file",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "write_file",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "read_file",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "read_many_files",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "read_outline",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "context_cache",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "get_modules_by_depth",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "classify_folders",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "detect_changed_modules",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "session_manager",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "team_msg",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "delegate_to_cli",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "execute_cli_inprocess",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "cancel_delegation",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      },
+      {
+        "name": "check_delegations",
+        "source": "mcp:orion-tools",
+        "status": "canonical"
+      }
+    ]
+  }
+}

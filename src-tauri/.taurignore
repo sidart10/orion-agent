@@ -1,0 +1,14 @@
+# Tauri dev-watcher ignore list (read once at `tauri dev` startup).
+#
+# The `sidecar/` tree is Node.js RUNTIME code: in dev it is executed from source
+# by the spawned Node process, and at build time it is copied in as a bundled
+# resource (see tauri.conf.json `bundle.resources` + `beforeBuildCommand`). The
+# Rust binary only SPAWNS the sidecar — it never compiles it — so a sidecar file
+# change must NOT trigger a Rust rebuild.
+#
+# Without this, the sidecar's normal atomic-write temp files
+# (e.g. config/mcp-loader.mjs.tmp.<pid>.<hash>, engine/external-mcp-manager.mjs.tmp.*)
+# tripped the dev watcher on every MCP-config load, kicking off a full Rust
+# rebuild that killed the webview + the agent-control bridge in a loop
+# (diagnosed 2026-06-02 during the v3 chat live-loop).
+sidecar/

@@ -1,0 +1,17 @@
+name = "test_action_planning_agent"
+description = "Specialized agent extending action-planning-agent for test planning documents. Generates test task JSONs (IMPL-001, IMPL-001.3, IMPL-001.5, IMPL-002) with progressive L0-L3 test layers, AI code validation, and project-specific templates."
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
+
+developer_instructions = '''
+
+## Agent Inheritance
+
+**Base Agent**: `@action-planning-agent`
+- **Inherits**: 6-field JSON schema, context loading, document generation flow
+- **Extends**: Adds test-specific meta fields, flow_control fields, and quality gate specifications
+
+**Reference Documents**:
+- Base specifications: `d:\Claude_dms3\.claudegentsction-planning-agent.md`
+- Test command: `d:\Claude_dms3\.claude'''

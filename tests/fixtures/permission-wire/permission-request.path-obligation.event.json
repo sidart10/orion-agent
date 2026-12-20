@@ -1,0 +1,32 @@
+{
+  "type": "permissionRequest",
+  "id": "req-3",
+  "requestId": "perm-3",
+  "toolId": "toolu_03",
+  "toolName": "pi-sandbox-write",
+  "toolKey": "builtin::pi-sandbox-write",
+  "serverName": null,
+  "projectPath": "/workspace/project",
+  "accessMode": "sandboxed",
+  "input": { "filePath": "/Users/me/Pictures/out.png", "reason": "path outside the Sandboxed access roots" },
+  "dangerLevel": "medium",
+  "dangerPatterns": [],
+  "conversationId": "conv-3",
+  "resourceObligations": [
+    {
+      "capability": "write",
+      "presentedPath": "/Users/me/Pictures/out.png",
+      "resolvedPath": "/Users/me/Pictures/out.png",
+      "kind": "file",
+      "scopes": [
+        "once",
+        "project",
+        "global"
+      ],
+      "targets": [
+        "file",
+        "directory"
+      ]
+    }
+  ]
+}

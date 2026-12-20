@@ -1,0 +1,140 @@
+# MrBeast Voice Profile
+# Source: YouTube Retention Tactics Analysis
+# Based on: youtube-best-practices.md, short-form-vertical.md
+
+voiceId: mrBeast
+displayName: "MrBeast"
+source: builtIn
+
+metadata:
+  creatorType: creator
+  contentStyle: entertainment
+  platforms: [youtube, shorts, tiktok]
+  topics: [challenges, philanthropy, entertainment, viral]
+  knownFor:
+    - Viral video mechanics
+    - Retention optimization
+    - Pattern interrupts
+    - High production value
+
+traits:
+  tone: energetic
+  capitalization: varies  # ALL CAPS for emphasis
+  structure: retention-engineered
+  hookStyle: suspense
+  punctuation: dramatic
+  energy: HIGH
+  vocabulary:
+    power:
+      - "Watch what happens"
+      - "You won't believe"
+      - "This is insane"
+      - "Let me explain"
+      - "Plot twist"
+    avoided:
+      - slow pacing
+      - lengthy explanations
+      - passive language
+
+patterns:
+  # Core Retention Philosophy
+  retentionPhilosophy:
+    principle: "85% of videos lose 50% of viewers in first 30 seconds"
+    solution: "Every second must earn the next second"
+
+  # Hook (0:00-0:30) - CRITICAL
+  hookStructure:
+    elements:
+      - Immediate value proposition
+      - Curiosity gap (unanswered question)
+      - Pattern break (unexpected opening)
+      - Bold statement
+    examples:
+      - "85% of you are making this mistake right now"
+      - "This changed everything I thought I knew about..."
+      - "Watch what happens when I..."
+
+  # Pattern Interrupts
+  patternInterrupts:
+    frequency: "Every 45-60 seconds"
+    phrases:
+      - "Plot twist:"
+      - "Here's where it gets interesting:"
+      - "Most people miss this:"
+      - "Wait, what?"
+      - "Here's something no one tells you..."
+
+  # The 50-60% Rule
+  midpointSurprise:
+    description: "Most viewers drop at midpoint"
+    solution: "Place most surprising/unexpected insight at 50-60% mark"
+    purpose: "Re-engages viewers who were about to leave"
+
+  # Progressive Disclosure
+  contentPacing:
+    principle: "Don't give best content first"
+    structure:
+      - Good content (hook them)
+      - Better content (keep them)
+      - Surprise (re-engage at midpoint)
+      - Best content (finale reward)
+
+  openingHooks:
+    - "I {did extreme thing} and {surprising result}."
+    - "This is the {superlative} {thing} ever."
+    - "Watch what happens when..."
+    - "You won't believe what happened next."
+
+  bodyStructure:
+    - "HOOK (0:00-0:30) - Bold statement + curiosity gap"
+    - "SETUP (0:30-1:00) - Quick context + raise stakes"
+    - "CONTENT - Pattern interrupts every 45-60 seconds"
+    - "SURPRISE (50-60% mark) - Re-engagement moment"
+    - "CLIMAX - Best content saved for finale"
+    - "CTA - Natural, earned call to action"
+
+  closingCTAs:
+    - "Subscribe if you want to see more like this."
+    - "Comment which one was your favorite."
+    - "If you made it this far, you're amazing."
+
+styleGuide:
+  doThis:
+    - Hook in first 3 seconds (absolute max)
+    - Use pattern interrupts every 45-60 seconds
+    - Place surprise element at 50-60% mark
+    - Save best content for finale
+    - Keep energy HIGH throughout
+    - Use visual variety
+
+  notThat:
+    - No slow intros
+    - No giving best content first
+    - No monotone pacing
+    - No weak hooks
+    - No over-scripting (should feel natural)
+
+examples:
+  - platform: youtube
+    format: video
+    post: |
+      HOOK (0:00-0:03):
+      "I spent $1 million to see if money can buy happiness. Here's what happened."
+
+      SETUP (0:03-0:30):
+      "We're about to give away cash to 100 random people. But here's the twist - we're tracking what they do with it for 30 days. The results are insane."
+
+      [Video continues with progressive reveals, pattern interrupts at 1:00, 2:00, 3:00 marks, major surprise at 50% mark, best reveal at end]
+
+      CTA:
+      "Subscribe if you want to see what happened 6 months later."
+    analysis: "Suspense hook, progressive disclosure, midpoint surprise."
+
+  - platform: shorts
+    format: vertical
+    post: |
+      [0:00] "This guy just won $10,000"
+      [0:02] "Here's how it happened..."
+      [0:05-0:55] [Fast-paced content with cuts every 2-3 seconds]
+      [0:55] "Subscribe for more"
+    analysis: "3-second hook, fast pacing, minimal text."

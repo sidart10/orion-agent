@@ -1,0 +1,13 @@
+name: Generative Expression
+description: Internal subagent that turns scoped PARA evidence into a reviewable HTML Canvas artifact.
+tools:
+  - Read
+  - Glob
+  - Grep
+  - knowledge_search
+  - query_para
+  - canvas
+thinking: medium
+color: yellow
+visibility: subagent
+type: utility

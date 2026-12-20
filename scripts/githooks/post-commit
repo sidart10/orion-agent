@@ -1,0 +1,75 @@
+#!/bin/bash
+# post-commit: stamp last-verified: YYYY-MM-DD on memory files referenced by ISS-IDs in the commit message.
+#
+# Fires on every commit. Cheap no-op when:
+#   - Memory dir doesn't exist (e.g., on CI, fresh clone, different user)
+#   - Commit message has no ISS-YYYYMMDD-NNN pattern
+#   - No memory files mention the ID(s) found
+#
+# Why: memory files drift silently as features ship. This stamps a "last-verified"
+# date on the memory entries that were directly touched by an ISS-tagged commit,
+# giving future audits unambiguous signals about which entries are fresh vs stale.
+#
+# Install options:
+#   A) Set repo config:  git config core.hooksPath scripts/githooks
+#   B) Symlink:          ln -sf ../../scripts/githooks/post-commit .git/hooks/post-commit
+#
+# To disable temporarily: git commit --no-verify (or export SKIP_MEMORY_HOOK=1)
+
+set -e
+
+# Escape hatches
+[ -n "$SKIP_MEMORY_HOOK" ] && exit 0
+
+MEMDIR="$HOME/.claude/projects/-Users-sid-Desktop-orion-butler/memory"
+
+# Graceful no-op: memory dir missing
+[ -d "$MEMDIR" ] || exit 0
+
+# Latest commit's message
+MSG=$(git log -1 --pretty=%B)
+
+# Extract all ISS-YYYYMMDD-NNN IDs (handles multiple per commit, dedupes)
+ISS_IDS=$(echo "$MSG" | grep -oE 'ISS-[0-9]{8}-[0-9]{3}' | sort -u)
+
+# Nothing to do
+[ -z "$ISS_IDS" ] && exit 0
+
+TODAY=$(date +%Y-%m-%d)
+TOUCHED=0
+
+for iss in $ISS_IDS; do
+  # Find memory files mentioning this ID (exclude MEMORY.md index — matches too broadly)
+  files=$(grep -l "$iss" "$MEMDIR"/*.md 2>/dev/null | grep -v '/MEMORY\.md$' || true)
+  [ -z "$files" ] && continue
+
+  for f in $files; do
+    if grep -q '^last-verified:' "$f"; then
+      # Update existing stamp
+      # macOS sed requires '' after -i; Linux sed doesn't. Detect and handle.
+      if sed --version >/dev/null 2>&1; then
+        # GNU sed (Linux)
+        sed -i "s/^last-verified:.*/last-verified: $TODAY/" "$f"
+      else
+        # BSD sed (macOS)
+        sed -i '' "s/^last-verified:.*/last-verified: $TODAY/" "$f"
+      fi
+    else
+      # Insert after the closing --- of the frontmatter block
+      awk -v date="$TODAY" '
+        BEGIN { in_front = 0; inserted = 0 }
+        /^---$/ {
+          if (!in_front) { in_front = 1; print; next }
+          else if (!inserted) { print "last-verified: " date; inserted = 1; print; next }
+        }
+        { print }
+      ' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    fi
+    TOUCHED=$((TOUCHED + 1))
+    echo "[memory-hook] $iss → $(basename "$f"): last-verified $TODAY" >&2
+  done
+done
+
+[ "$TOUCHED" -gt 0 ] && echo "[memory-hook] Stamped $TOUCHED memory file(s) with last-verified=$TODAY" >&2
+
+exit 0

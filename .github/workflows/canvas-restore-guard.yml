@@ -1,0 +1,57 @@
+name: canvas-restore-guard
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/components/canvas/**"
+      - "src/lib/canvas/**"
+      - "src/hooks/useCanvasToolInterceptor.ts"
+      - "src/stores/canvasStore.ts"
+      - "tests/unit/components/canvas/**"
+      - "tests/unit/lib/canvas/**"
+      - "scripts/check-canvas-restore-guard.mjs"
+      - "package.json"
+      - ".github/workflows/canvas-restore-guard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/components/canvas/**"
+      - "src/lib/canvas/**"
+      - "src/hooks/useCanvasToolInterceptor.ts"
+      - "src/stores/canvasStore.ts"
+      - "tests/unit/components/canvas/**"
+      - "tests/unit/lib/canvas/**"
+      - "scripts/check-canvas-restore-guard.mjs"
+      - "package.json"
+      - ".github/workflows/canvas-restore-guard.yml"
+  workflow_dispatch:
+
+env:
+  CI: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: OpenDesign canvas restore guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run canvas restore guard
+        run: npm run check:canvas-restore

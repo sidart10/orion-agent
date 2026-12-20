@@ -1,0 +1,17 @@
+{
+  "id": "distill-resource",
+  "name": "Distill Resource skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the distill-resource skill: the MINIMUM-AI distill stage over orion para distill-resource. Proposes essence/key-points/tags as candidates the user accepts/edits/ignores (no silent write), reads the content, idempotent re-distill, merges tags, dual-engine bare names. Verb merge/idempotency covered offline by tests/unit/sidecar/cli/lib/para-distill-resource.spec.ts.",
+  "skill": "prompts/skills/distill-resource/SKILL.md",
+  "primitive": "orion para distill-resource",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/distill-resource/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (verb/minimum-ai/no-silent/idempotent/merge-tags/bare-names)" }
+  ]
+}

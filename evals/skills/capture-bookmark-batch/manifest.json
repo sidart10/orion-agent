@@ -1,0 +1,17 @@
+{
+  "id": "capture-bookmark-batch",
+  "name": "Capture Bookmark Batch skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the capture-bookmark-batch skill: bulk-imports a list/export of links by looping the orion para capture-resource sink, one batch confirmation (items reviewable), resilient loop, dual-engine bare names. Sink behavior covered offline by tests/unit/sidecar/cli/lib/para-capture-resource.spec.ts.",
+  "skill": "prompts/skills/capture-bookmark-batch/SKILL.md",
+  "primitive": "orion para capture-resource",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/capture-bookmark-batch/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (sink-loop/batch-seam/resilient/vocab/bare-names)" }
+  ]
+}

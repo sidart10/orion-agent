@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "modern-minimal",
+  "name": "Modern minimal — Linear / Vercel",
+  "category": "Direction",
+  "description": "Built-in design direction — Linear / Vercel school. Quiet, precise, software-native.",
+  "source": {
+    "type": "bundled",
+    "origin": "Orion built-in direction (5 schools)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css"
+  },
+  "usage": "USAGE.md",
+  "importMode": "normalized",
+  "importedAt": "2026-06-20T00:00:00.000Z",
+  "craft": {
+    "applies": [],
+    "suggested": [
+      "color",
+      "anti-ai-slop"
+    ],
+    "exemptions": []
+  }
+}

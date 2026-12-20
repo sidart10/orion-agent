@@ -1,0 +1,238 @@
+{
+  "id": "IMPL-019",
+  "goal_id": "G2",
+  "title": "Trusted sidecar bootstrap environment foundation",
+  "description": "Make every Rust-owned long-lived dual-engine Node sidecar a HIGH-TRUST host reconstructed from the exact launch-environment manifest and complete immutable credential execution view, including persistent Worker device identity, bot credential command coordination, removal of raw-key hot swap, and a generation-aware restart/birth-gate API. Preserve local PDF/document extraction through the separately inventoried S56 Rust child with a canonical zero-grant process boundary while S55 remains only the remote cloud-embedding boundary.",
+  "goal_prompt": "Implement the trusted-engine bootstrap foundation before I1, the S55 Rust remote cloud-provider boundary, and the S56 local document-extractor child. Each registry, manager, cron, and bot host launch uses env_clear and one immutable HostCredentialExecutionViewV1 covering the complete credential universe. VercelAIGatewayCredential maps `vercel-ai-gateway` to `AI_GATEWAY_API_KEY`, resolves Worker pool before one explicit pre-clear local candidate, and accepts only an opaque ASCII key matching `^[!-~]{1,8192}$` with no normalization. AzureOpenAIResponsesCredential maps runtime `azure-openai-responses` and recognized Worker field `azure-openai`, but pooled Azure is typed unavailable because the Worker has no endpoint companion: any nonempty Worker field blocks local fallback. Azure Worker data is absent only when it is missing, null, zero UTF-8 bytes, or its bytes are all ASCII HT/LF/VT/FF/CR/SP (9/10/11/12/13/32); mixed ASCII whitespace plus any other byte, non-ASCII whitespace, and non-string non-null values are nonempty candidates and block fallback. Only byte-exact absent Worker data permits one same-source pre-clear local composite containing both `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_BASE_URL`; the key uses the Vercel predicate and the URL must be an HTTPS Azure origin with no userinfo/query/fragment, absent-or-443 port, root path, and a strict dot-delimited resource subdomain under openai.azure.com, cognitiveservices.azure.com, or ai.azure.com; every suffix apex is forbidden; normalize to origin. Cross-source mixing and post-clear lookup are forbidden; AZURE_OPENAI_RESOURCE_NAME, AZURE_OPENAI_API_VERSION, and AZURE_OPENAI_DEPLOYMENT_NAME_MAP remain unsupported. Own the Worker producer, canonical Node provider/auth maps, and focused census test so Worker `/config`, read-only Rust PiProviderKeys serde aliases, Rust PI_PROVIDER_ENV, the host manifest, pi-providers.mjs, and pi-auth.mjs are exact and bidirectional. Neither route is Settings BYOK. S55 is explicitly de-authorized only at the remote cloud/multimodal embedding boundary, with zero device/API credential read, reqwest construction/send, /embeddings, embedContent, x-goog-api-key, payload disclosure, or remote call; its exact path closure includes startup, AppState, command injection, `MemoryIndexer::index_media_file`/`embed_multimodal`, and `reindex_queue.rs::select_worker_indexer`/`with_multimodal_provider`. Preserve local PDF/document extraction as S56: `spawn_node_extractor` directly invokes only a canonical Node binary and canonical bundled `src-tauri/sidecar/memory/extract.mjs` helper with shell disabled, env_clear exact zero-grant environment, bounded canonical vault-contained paths/argv/output/time/concurrency, registered cancellation and process-tree cleanup, and no provider/device/connector credentials in either profile. Remove or make structurally unreachable the CloudProvider and GeminiMultimodalProvider network implementations; IMPL-002 removes their lib.rs startup construction. Preserve the complete typed host-view, manifest-equality, zero-grant discovery, generation-aware restart/birth-gate, Worker device/bot/auth lifecycle, and IMPL-020 model-registry/OAuth consumer contracts. After IMPL-019 and I1, hand only additive live-policy command-loop portions of cron_service.rs and bot_service.rs to IMPL-010.",
+  "depends_on": ["IMPL-001"],
+  "machine_readable_provider_contract": {
+    "host_manifest_path": ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/host-launch-environment-manifest.json",
+    "equality_mode": "deep_exact_equality_with_host_manifest_credential_fields_selected_by_identity",
+    "identities": ["VercelAIGatewayCredential", "AzureOpenAIResponsesCredential"],
+    "credential_fields": [
+      {
+        "identity": "VercelAIGatewayCredential",
+        "provider": "vercel-ai-gateway",
+        "worker_config_field": "vercel-ai-gateway",
+        "keys": ["AI_GATEWAY_API_KEY"],
+        "source": "validated Worker PiProviderKeys field, otherwise one explicitly captured pre-clear local-development candidate",
+        "source_precedence": ["validated_worker_pool", "validated_local_development"],
+        "worker_candidate_absence": {
+          "absent_states": ["missing", "null", "zero_utf8_bytes", "all_bytes_ascii_whitespace"],
+          "ascii_whitespace_bytes": [9, 10, 11, 12, 13, 32],
+          "mixed_ascii_whitespace_and_other_bytes": "nonempty_candidate",
+          "non_ascii_whitespace": "nonempty_candidate",
+          "non_string_non_null": "nonempty_invalid_candidate"
+        },
+        "opaque_key_validation": {
+          "type": "string",
+          "encoding": "ASCII",
+          "regex": "^[!-~]{1,8192}$",
+          "byte_length": {"min": 1, "max": 8192},
+          "whitespace": "forbidden",
+          "control_characters": "forbidden",
+          "normalization": "none"
+        },
+        "selection_contract": {
+          "missing_null_empty_or_ascii_whitespace_worker_field": "candidate_absent_then_validate_local_development",
+          "nonempty_invalid_worker_candidate": "typed_unavailable_without_lower-priority_fallback",
+          "missing_null_empty_ascii_whitespace_or_invalid_local_candidate": "provider_unavailable",
+          "no_candidate": "absent and provider unavailable",
+          "settings_byok": "unsupported",
+          "post_env_clear_parent_lookup": "forbidden"
+        },
+        "launch_roots": ["registry", "manager", "cron", "bot"]
+      },
+      {
+        "identity": "AzureOpenAIResponsesCredential",
+        "provider": "azure-openai-responses",
+        "worker_config_field": "azure-openai",
+        "keys": ["AZURE_OPENAI_API_KEY"],
+        "required_nonsecret_companions": ["AZURE_OPENAI_BASE_URL"],
+        "source": "same-source explicitly captured pre-clear local-development composite only; Worker azure-openai is recognized only as a blocking typed-unavailable signal because no pooled endpoint companion exists",
+        "source_precedence": ["validated_local_development_composite"],
+        "worker_pool_disposition": "typed_unavailable_for_every_nonempty_azure-openai_field_without_local_fallback",
+        "worker_candidate_absence": {
+          "absent_states": ["missing", "null", "zero_utf8_bytes", "all_bytes_ascii_whitespace"],
+          "ascii_whitespace_bytes": [9, 10, 11, 12, 13, 32],
+          "mixed_ascii_whitespace_and_other_bytes": "nonempty_candidate",
+          "non_ascii_whitespace": "nonempty_candidate",
+          "non_string_non_null": "nonempty_invalid_candidate"
+        },
+        "opaque_key_validation": {
+          "type": "string",
+          "encoding": "ASCII",
+          "regex": "^[!-~]{1,8192}$",
+          "byte_length": {"min": 1, "max": 8192},
+          "whitespace": "forbidden",
+          "control_characters": "forbidden",
+          "normalization": "none"
+        },
+        "base_url_validation": {
+          "parser": "WHATWG URL",
+          "scheme": "https",
+          "userinfo": "forbidden",
+          "query": "forbidden",
+          "fragment": "forbidden",
+          "port": "absent_or_443_only",
+          "path": "root_slash_only",
+          "host_suffixes": ["openai.azure.com", "cognitiveservices.azure.com", "ai.azure.com"],
+          "host_match": "strict_dot_delimited_subdomain_only_apex_forbidden",
+          "normalization": "URL.origin with lowercase ASCII host and default port removed"
+        },
+        "selection_contract": {
+          "nonempty_worker_field": "typed_unavailable_without_local_fallback_even_when_key_syntax_is_valid",
+          "missing_null_empty_or_ascii_whitespace_worker_field": "candidate_absent_then_validate_same_source_local_composite",
+          "local_composite": "AZURE_OPENAI_API_KEY and AZURE_OPENAI_BASE_URL must both be present and valid from the same pre-clear capture",
+          "missing_or_invalid_local_member": "provider_unavailable",
+          "cross_source_mixing": "forbidden",
+          "settings_byok": "unsupported",
+          "post_env_clear_parent_lookup": "forbidden",
+          "normalized_output": "opaque API key unchanged plus normalized base URL origin",
+          "current_generation_pairing": "both sanitized members emitted and registered atomically in one HostCredentialExecutionViewV1 generation; partial or stale-generation pairing is unavailable"
+        },
+        "unsupported_environment_keys": ["AZURE_OPENAI_RESOURCE_NAME", "AZURE_OPENAI_API_VERSION", "AZURE_OPENAI_DEPLOYMENT_NAME_MAP"],
+        "launch_roots": ["registry", "manager", "cron", "bot"]
+      }
+    ]
+  },
+  "exclusive_files": [
+    "src-tauri/src/sidecar/config.rs",
+    "src-tauri/src/sidecar/manager.rs",
+    "src-tauri/src/sidecar/registry/lifecycle.rs",
+    "src-tauri/src/sidecar/cron_service.rs",
+    "src-tauri/src/sidecar/bot_service.rs",
+    "src-tauri/src/commands/credentials.rs",
+    "src-tauri/src/commands/openrouter_oauth.rs",
+    "src-tauri/src/commands/auth.rs",
+    "src-tauri/src/commands/device.rs",
+    "src-tauri/src/commands/bot.rs",
+    "src-tauri/sidecar/engine/pi-providers.mjs",
+    "src-tauri/sidecar/engine/pi-auth.mjs",
+    "src-tauri/src/memory/embeddings_cloud.rs",
+    "src-tauri/src/memory/indexer.rs",
+    "src-tauri/sidecar/memory/extract.mjs",
+    "orion-worker/src/index.ts",
+    "src/lib/firebase/auth.ts",
+    "src/hooks/useAuth.ts",
+    "src/stores/authStore.ts",
+    "src-tauri/tests/sidecar_bootstrap_environment.rs",
+    "src-tauri/tests/sidecar_login_shell_policy.rs",
+    "src-tauri/tests/sidecar_launcher_generation.rs",
+    "src-tauri/tests/sidecar_host_secret_schema.rs",
+    "src-tauri/tests/device_credential_restart_order.rs",
+    "src-tauri/tests/bot_credential_restart_order.rs",
+    "src-tauri/tests/credential_hotswap_disabled.rs"
+    ,"orion-worker/test/authLifecycle.test.ts"
+    ,"tests/unit/lib/firebase/auth-lifecycle.spec.ts"
+    ,"tests/unit/hooks/useAuth-lifecycle.spec.ts"
+    ,"tests/unit/stores/authStore-lifecycle.spec.ts"
+    ,"src-tauri/tests/auth_credential_generation_lifecycle.rs"
+    ,"tests/unit/sidecar/engine/pi-auth.spec.ts"
+    ,"src-tauri/tests/cloud_embedding_zero_call.rs"
+    ,"src-tauri/tests/memory_extractor_child_environment.rs"
+  ],
+  "shared_files": [
+    {
+      "path": "src-tauri/src/sidecar/cron_service.rs",
+      "access": "sequential_additive_live_policy_handoff_to_IMPL-010_after_IMPL-019_and_I1"
+    },
+    {
+      "path": "src-tauri/src/sidecar/bot_service.rs",
+      "access": "sequential_additive_live_policy_handoff_to_IMPL-010_after_IMPL-019_and_I1"
+    },
+    {
+      "path": "src-tauri/sidecar/permissions/run-policy-context.mjs",
+      "access": "read_only_GF_identity_contract"
+    },
+    {
+      "path": "src-tauri/src/memory/reindex_queue.rs",
+      "access": "read_only_S55_local_or_typed_unavailable_consumer"
+    },
+    {
+      "path": "src-tauri/src/commands/memory.rs",
+      "access": "read_only_S55_provider_injection_consumer_structural_proof"
+    },
+    {
+      "path": "src-tauri/src/state.rs",
+      "access": "read_only_S55_provider_slot_initialization_structural_proof"
+    }
+  ],
+  "implementation": {
+    "steps": [
+      "Define complete HostCredentialExecutionViewV1 identity/version/consumer metadata for every environment and file/keychain-backed credential class, including persistent Worker device_id.txt, Telegram/Discord bot token stores, Codex, Anthropic, and per-server MCP OAuth stores, plus exact closed secret and nonsecret enums.",
+      "Replace the baseline's two GEMINI_API_KEY writes with one GoogleGeminiCredential builder emission per launch root. Resolve Google Pi BYOK > Google Pi proxy pool > validated local development once for the shared Pi Google and media consumer generation; bind one redacted selected-source/version digest, forbid per-consumer divergence, and return typed unavailable without lower-priority fallback when a configured higher-priority candidate is invalid.",
+      "Make one role-aware trusted-host builder call env_clear before any field write, then emit the exact common and role-specific entries in .process/host-launch-environment-manifest.json; registry, manager, cron, and bot launchers perform no direct pre-builder or post-builder env/envs writes.",
+      "Add a bidirectional structural guard between the manifest and every builder field/dynamic constructor; reject every missing, extra, multiply classified, wildcard, ambient, or launcher-local write.",
+      "Apply the HIGH-TRUST host-view builder only to registry, manager, cron, and bot host launches.",
+      "Implement a separate Rust zero-grant discovery environment, wire-equivalent to GF buildSafeChildEnv with a null grant, for login-shell non-profile discovery, uv which/where, node which/where and --version, agent-browser probes, and manager Windows Git Bash where; use canonical validated paths, bounded timeouts, and no shell where possible.",
+      "Attach monotonic process generation to every launched service instance and its registered identity.",
+      "Publish the generation-aware closed execution-birth/restart API used by all credential lifecycles: block new work, snapshot targets, await old-generation process-group and descendant cleanup, unregister generation, invalidate stale receipts/grants/caches, resolve a fresh execution view, and await new-host readiness before success.",
+      "Own the Worker device identity lifecycle in commands/device.rs: create the versioned persistent device_id.txt identity, reset/replace it only inside the lifecycle transaction, and restart registry, manager, cron, and bot generations before ACK.",
+      "Own reachable Telegram/Discord Rust mutation and restart coordination in commands/bot.rs: token set/replacement and enabled-state update call the IMPL-010 Node store/service contract only after I1 and cannot ACK until registry, manager, cron, and bot generations are ready; a pipe write is not success.",
+      "Delete the legacy credentialsApply/raw-key fanout producer from commands/auth.rs and prove no Rust credential mutation sends secrets for in-process process.env hot swap; every affected change uses the restart transaction.",
+      "Serialize Worker exchange, frontend SDK token refresh, and sign-out across orion-worker/src/index.ts, firebase/auth.ts, useAuth.ts, authStore.ts, and commands/auth.rs with the same lifecycle generation. /auth/store-credential state is one-shot, exact desktop-attempt/generation-bound, expiring, consume-once on poll, and token-redacted. Timeout, error, consume/adoption failure, or Rust restart failure must compensate/clear Worker KV and frontend/Rust state; do not expose UI success until the restart barrier is ready.",
+      "Add exact VercelAIGatewayCredential and AzureOpenAIResponsesCredential HostCredentialExecutionViewV1 identities. Align Worker `/config` production, read-only Rust PiProviderKeys serde aliases, Rust PI_PROVIDER_ENV, the host manifest, pi-providers.mjs, and pi-auth.mjs bidirectionally. Vercel uses provider/Worker field `vercel-ai-gateway` and `AI_GATEWAY_API_KEY`; Worker pool precedes one explicit pre-clear local candidate, and either key must match ASCII `^[!-~]{1,8192}$` exactly with no normalization. Azure uses route `azure-openai-responses` and recognized Worker field `azure-openai`, but every nonempty Worker field is typed unavailable with no local fallback because the Worker has no endpoint companion. Azure Worker data is absent only when missing, null, zero UTF-8 bytes, or all bytes are ASCII 9/10/11/12/13/32; every mixed, non-ASCII-whitespace, or non-string non-null value is nonempty and blocks fallback. Only byte-exact absent Worker data permits a same-source pre-clear local composite containing valid `AZURE_OPENAI_API_KEY` plus valid `AZURE_OPENAI_BASE_URL`; use the same key predicate, require the exact HTTPS Azure-origin URL predicate with a strict dot-delimited resource subdomain and forbidden suffix apex, normalize to origin, forbid cross-source mixing and post-clear lookup, and keep AZURE_OPENAI_RESOURCE_NAME/AZURE_OPENAI_API_VERSION/AZURE_OPENAI_DEPLOYMENT_NAME_MAP unsupported. Implement and test exact deep equality between this task's machine_readable_provider_contract.credential_fields and the host manifest rows selected by identity. Config change/restart uses the generation fence and invalidates model-registry/provider caches before ACK.",
+      "Remove or hard-fence CloudProvider and GeminiMultimodalProvider network implementations so text, batch, image, video, PDF and reindex callers receive local embeddings or typed unavailable before any credential read, reqwest request construction/send, /embeddings, embedContent, x-goog-api-key or payload serialization. Structurally prove AppState.multimodal_provider has zero non-None assignment; both commands/memory.rs consumers and reindex_queue.rs::select_worker_indexer cannot inject a cloud provider through with_multimodal_provider; and both MemoryIndexer::index_media_file provider.embed_multimodal branches are unreachable for cloud providers.",
+      "Preserve local PDF/document extraction as the separate S56 child boundary: the frozen C32 stable site must transition from baseline `std::process::Command::new(...).output` to required-final `std::process::Command::new(...).spawn`; use the canonical validated Node binary and canonical bundled extract.mjs helper with direct argv and no shell, env_clear plus an exact zero-grant environment, bounded canonical active-vault-contained regular-file paths, bounded argv/stdout/stderr/extracted output/time/concurrency, and register the child before observable work so cancellation, timeout, shutdown, generation loss, malformed output and every exit failure clean the full process tree. The structural guard rejects retained `.output()`, an unregistered replacement spawn, a second/new constructor identity, or path/owner/surface drift. Add memory_extractor_child_environment.rs for the exact 27-scenario set in each profile: valid spawn; mandatory-floor block; invalid/out-of-vault/symlink/non-regular/oversized/count/argv/substituted-Node/substituted-helper/prebirth-timeout/prebirth-cancel/concurrency zero-birth cases; dirty-parent credential and loader sentinel scrubbed actual spawns; and postbirth timeout/cancel/shutdown/generation-loss/malformed-output/nonzero/signal/partial-read/stdout/stderr/extracted-output cleanup cases.",
+      "Prove dirty-parent random sentinel, disabled/unconfigured/malformed credential, DYLD_, LD_, NODE_OPTIONS, malicious profile/PATH binary substitution, timeout, and discovery-path validation cases fail closed."
+    ],
+    "constraints": [
+      "Default deny; no ambient process environment inheritance.",
+      "Credentials are the complete validated host universe, including file/keychain OAuth stores, never prefix-wide copies; DEVICE_ID is not nonsecret, Langfuse remains host-only, and no untrusted plugin code runs in the host.",
+      "IMPL-020 exclusively owns Codex, Anthropic, and MCP OAuth command/store mutations and consumes this task's restart/birth-gate API.",
+      "IMPL-010 owns bot token-store.mjs, token-store.d.mts, bot-service.mjs, cron-service.mjs, and their Node tests only after IMPL-019 publishes the Rust restart barrier; IMPL-019 retains commands/bot.rs and Rust mutation/ACK ordering.",
+      "Ownership of auth.rs is limited to sign-in/sign-out sidecar restart ordering, generation, cleanup, and ACK; unrelated authentication behavior is out of scope.",
+      "No live-policy protocol edits before the recorded IMPL-010 handoff.",
+      "S55 has no HostCredentialExecutionView consumer, operation grant, device identity, provider API key, or remote embedding authority.",
+      "S56 is local-only and has no provider, device, connector, OAuth, observability, host-union, proxy, operation-grant, tool, MCP, session, subagent, shell, waiter, or network authority; only the canonical Node/helper pair and bounded vault-contained document inputs may cross the child boundary.",
+      "Vercel AI Gateway and Azure OpenAI Responses are not Settings BYOK. Vercel alone supports Worker-pool then explicit pre-clear local fallback under the exact opaque-key predicate. Azure pooled configuration is always typed unavailable. Only a missing value, null, zero UTF-8 bytes, or a byte string containing solely ASCII HT/LF/VT/FF/CR/SP is absent and may permit the same-source validated pre-clear local key-plus-base-URL composite; mixed/non-ASCII whitespace and non-string non-null values are nonempty and block fallback. The URL host must be a strict dot-delimited resource subdomain of an allowed suffix and every suffix apex is forbidden. No ambient inheritance, prefix scan, proxy-provider substitution, cross-source mixing, unsupported Azure companion, post-clear lookup, or fallback below any nonempty Azure Worker field is legal.",
+      "No production file outside the exclusive list."
+    ]
+  },
+  "convergence": {
+    "criteria": [
+      "Every declared launcher/config/credential mutation root in this task remains covered, including config, registry, manager, cron, bot, credentials, openrouter OAuth, auth, device, and bot commands; commands/mcp.rs and IMPL-020 OAuth roots consume the same restart API.",
+      "Dirty-parent tests prove random sentinels and dangerous-prefix values are absent.",
+      "The view covers exact environment identities plus Codex/Anthropic/per-server MCP OAuth access, refresh, client, and PKCE stores; values stay redacted and tests state that host compromise exposes the whole reachable universe.",
+      "The structural guard proves exact equality between .process/host-launch-environment-manifest.json and every role-aware builder field/dynamic constructor; all four launch roots call that builder after env_clear and have zero pre-builder/post-builder writes.",
+      "sidecar_host_secret_schema rejects every duplicate static manifest key before source equality and proves GEMINI_API_KEY occurs in exactly one GoogleGeminiCredential row and exactly one builder emission per launch root; precedence, unequal-candidate selection, invalid-higher-priority no-downgrade, shared-consumer generation/version, and absent-candidate unavailable cases are covered.",
+      "Selected proxy-Claude children receive only the exact Worker bearer alias binding they require; Langfuse is host-only and nested tracing is disabled.",
+      "Login-shell non-profile, uv which/where, node which/where plus --version, agent-browser, and Windows Git Bash where discovery children use only the Rust zero-grant environment; none receives the HIGH-TRUST host union, and malicious profiles/PATH binaries, invalid paths, or timeouts fail closed.",
+      "Interactive, manager, cron, and bot launch identities expose a fresh process generation and terminal cleanup.",
+      "The lifecycle API cannot return success until the old host plus tracked targets exit, generation/receipts/grants/caches are invalidated, a fresh execution view resolves, and the new generation is ready; failure/timeout is typed unavailable.",
+      "Worker device reset/replacement and reachable Telegram/Discord token set/replacement or enabled-state update restart registry, manager, cron, and bot before ACK; injected stop/start/readiness failures return unavailable with no success ACK.",
+      "The credentialsApply wire command, raw-key auth producer, and equivalent process.env hot-swap path are absent; structural and lifecycle tests fail if they return."
+      ,"Worker /auth/store-credential exchange is one-shot, exact-attempt/generation-bound, expiring, poll-consume-once, and token-redacted; timeout/error/adoption/restart failure leaves no Worker KV, frontend, or Rust divergence. SDK refresh/sign-out share the lifecycle and cannot report authenticated success while any host remains old."
+      ,"S55 remote cloud-provider startup/AppState slot/memory-command injection, reindex_queue.rs::select_worker_indexer background injection, both MemoryIndexer::index_media_file provider.embed_multimodal final call branches, and dormant CloudProvider variants all record credentialReads=0, remoteCalls=0, payloadDisclosures=0 and forbidden capability counts zero; structural tests prove zero non-None multimodal_provider assignment and reject every startup/command/background cloud with_multimodal_provider injection, reqwest /embeddings, embedContent, x-goog-api-key, get_or_create_device_id and remote-send reachability."
+      ,"S56 evidence contains exactly 27 closed scenario IDs in each profile. The three successful canonical/sentinel-scrubbed cases prove the required-final C32 managed Command.spawn is registered before observable work, uses canonical Node/extract.mjs, env_clear zero-grant environment and bounded vault-contained execution; every prebirth rejection proves childBirths=0; every postbirth timeout/cancel/shutdown/generation-loss/output/exit fault proves one registered child followed by full process-tree cleanup; retained Command.output, unregistered/new replacement spawn, and missing, duplicate, substituted or extra scenario/profile receipts fail."
+      ,"The Worker `/config` producer, Rust PiProviderKeys serde aliases, Rust PI_PROVIDER_ENV/ProxyConfigResponse mapping, host manifest, pi-providers.mjs, pi-auth.mjs, IMPL-020 registry consumer, and this task's machine_readable_provider_contract agree exactly on Vercel and Azure identities. Tests enforce deep equality with the selected host-manifest rows, ASCII `^[!-~]{1,8192}$` keys; Vercel Worker-first/local-second selection; Azure byte-exact absent-vs-nonempty Worker classification; nonempty-Worker typed-unavailable behavior; the required same-source local key-plus-normalized-base-URL composite; strict dot-delimited Azure resource-subdomain matching with suffix apex forbidden; unsupported Azure environment exclusion; missing/invalid/cross-source/post-clear unavailability; and dirty-parent sentinel exclusion at every launch root."
+    ],
+    "verification_commands": [
+      "cargo test --manifest-path src-tauri/Cargo.toml --test sidecar_bootstrap_environment --test sidecar_login_shell_policy --test sidecar_launcher_generation --test sidecar_host_secret_schema --test device_credential_restart_order --test bot_credential_restart_order --test credential_hotswap_disabled --test auth_credential_generation_lifecycle --test cloud_embedding_zero_call --test memory_extractor_child_environment",
+      "npx vitest run orion-worker/test/authLifecycle.test.ts tests/unit/lib/firebase/auth-lifecycle.spec.ts tests/unit/hooks/useAuth-lifecycle.spec.ts tests/unit/stores/authStore-lifecycle.spec.ts tests/unit/sidecar/engine/pi-auth.spec.ts",
+      "cargo check --manifest-path src-tauri/Cargo.toml",
+      "git diff --check"
+    ],
+    "evidence": [
+      "complete environment/file/keychain HostCredentialExecutionViewV1 table, Worker alias identity, OAuth-store identities, observability disposition, all-launch-root env write guard, and host-compromise statement",
+      "GoogleGeminiCredential manifest/source equality, duplicate-key rejection, exact BYOK-over-pool-over-local precedence, shared Pi Google/media generation-version binding, mismatch disposition, and one-emission-per-root assertions",
+      "dirty-parent sentinel matrix",
+      "login-shell non-profile plus uv/node/agent-browser/Windows-Git-Bash zero-grant discovery matrix with malicious profile/PATH sentinels, canonical-path checks, and timeouts",
+      "sidecar_launcher_generation restart-before-ACK, descendant process-group exit, fresh-generation readiness, and stale-cache invalidation assertions",
+      "persistent Worker device create/reset/replacement and Telegram/Discord mutation restart-order matrix across registry, manager, cron, and bot",
+      "negative structural proof that auth.rs no longer produces credentialsApply/raw-key fanout and no launcher accepts process.env hot swap",
+      "VercelAIGatewayCredential and AzureOpenAIResponsesCredential machine_readable_provider_contract deep equality with selected host-manifest rows, source/consumer equality, and Worker-field translation. Vercel proves Worker-first then one explicit pre-clear validated-local fallback, with nonempty invalid Worker no-fallback. Azure proves every nonempty Worker azure field is typed unavailable with no fallback; absence is only missing/null/zero bytes/all-ASCII-HT-LF-VT-FF-CR-SP bytes; only that absence permits one same-source pre-clear local AZURE_OPENAI_API_KEY plus AZURE_OPENAI_BASE_URL composite; strict dot-delimited allowed-suffix resource subdomains are required and suffix apexes are forbidden; AZURE_OPENAI_RESOURCE_NAME, AZURE_OPENAI_API_VERSION, and AZURE_OPENAI_DEPLOYMENT_NAME_MAP remain unsupported. Both prove invalid local unavailable, restart/cache invalidation, and ambient-sentinel exclusion.",
+      "S55 Rust remote cloud/multimodal embedding zero-credential/zero-reqwest/zero-disclosure structural and runtime matrix, including AppState provider-slot, commands/memory.rs injection consumers, reindex_queue.rs::select_worker_indexer/with_multimodal_provider, and both indexer.rs::index_media_file/embed_multimodal final call branches",
+      "S56 C32 stable-site transition proof from baseline Command.output to required-final managed registered cancellable bounded Command.spawn, plus exact 27-scenario-per-profile matrix with canonical Node/helper, shell=false, env_clear zero-grant environment, vault-contained bounds, zero-birth prechecks, dirty-parent sentinel scrubbing, registered postbirth timeout/cancel/fault cleanup, and closed no-missing/no-extra scenario IDs"
+    ]
+  },
+  "proof_boundary": "Rust HIGH-TRUST host bootstrap, complete credential execution-view foundation, all-launch-root environment classification, local generation restart/birth-gate API, launcher identity, and descendant cleanup only; IMPL-020 owns OAuth mutations/target closure, provider-side invalidation is not proved, and live RuleDelta delivery is the sequential IMPL-010 handoff plus merged I2 proof.",
+  "meta": {
+    "type": "implementation",
+    "agent": "rust_bootstrap_security_worker",
+    "wave": "wave_1",
+    "status": "planned",
+    "implementation_authorized": false
+  }
+}

@@ -1,0 +1,11 @@
+# Spec 9 active-database authority/publication boundary
+/src-tauri/dormant-sidecar/active-database-dormancy-manifest.json @sidart10
+/src-tauri/sidecar/lib/active-database-authority.mjs @sidart10
+/src-tauri/sidecar/lib/active-database-authority.d.mts @sidart10
+/src-tauri/sidecar/query/query-profile-authority-ingress.mjs @sidart10
+/src-tauri/sidecar/scripts/verify-active-db-authority-dormancy.mjs @sidart10
+/src-tauri/src/db/active_database_publication.rs @sidart10
+/src-tauri/src/db/mod.rs @sidart10
+/src-tauri/src/sidecar/events.rs @sidart10
+/src-tauri/src/sidecar/types.rs @sidart10
+/src-tauri/tauri.conf.json @sidart10

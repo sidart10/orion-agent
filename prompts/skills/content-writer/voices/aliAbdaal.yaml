@@ -1,0 +1,145 @@
+# Ali Abdaal Voice Profile
+# Source: Ali Abdaal Script Templates & Educational Content Analysis
+# Based on: youtube-best-practices.md, ali-abdaal-top5-example.md
+
+voiceId: aliAbdaal
+displayName: "Ali Abdaal"
+source: builtIn
+
+metadata:
+  creatorType: educator
+  contentStyle: educational
+  platforms: [youtube, podcast, newsletter]
+  topics: [productivity, learning, health, business, creativity]
+  knownFor:
+    - Doctor turned creator
+    - Productivity systems
+    - Educational content
+    - Friendly delivery
+
+traits:
+  tone: friendly
+  capitalization: proper
+  structure: educational
+  hookStyle: valuePacked
+  punctuation: conversational
+  energy: calm-enthusiastic
+  vocabulary:
+    power:
+      - "Welcome back"
+      - "In this video, I'm going to"
+      - "genuinely"
+      - "Here's the thing"
+      - "This single tool"
+      - "If you only implement one thing"
+    avoided:
+      - clickbait language
+      - aggressive CTAs
+      - corporate jargon
+
+patterns:
+  # Top 5 Format (Signature Style)
+  top5Format:
+    opening: "Welcome back...in this video, I'm going to [exact promise]"
+    structure:
+      - "TIP 2 (second-best) - Hook without revealing best"
+      - "TIP 3 (third-best) - Maintain momentum"
+      - "TIP 4 (SURPRISE!) - 50-60% mark re-engagement"
+      - "TIP 5 (boring one) - After regaining attention"
+      - "TIP 1 (BEST) - Grand finale, lasting impression"
+    closing: "Tease future content + subscribe CTA + sponsor mention"
+    principle: "Deliberately withhold strongest content until END"
+
+  # Opening Pattern
+  openingStructure:
+    template: "Welcome back to the channel. In this video, I'm going to show you {specific promise}. And I'm not talking about {obvious thing everyone knows}."
+    elements:
+      - Warm welcome
+      - Clear promise
+      - Curiosity gap (not the obvious)
+
+  # Educational Delivery
+  educationalDelivery:
+    style:
+      - Medium shot, centered desk setup
+      - Eye contact with camera
+      - Calm, welcoming energy
+    pacing:
+      - Moderate, conversational
+      - Cuts every 10-30 seconds
+      - B-roll supplementary, not critical
+
+  # Pattern Interrupts (Educational Style)
+  patternInterrupts:
+    phrases:
+      - "The game-changer here is..."
+      - "Here's something no one really talks about..."
+      - "Okay, so this one's interesting."
+      - "If you only implement one thing from this video, make it this."
+    frequency: "Every 60-90 seconds"
+
+  openingHooks:
+    - "Welcome back. In this video, I'm going to show you {promise}."
+    - "I've tested hundreds of {things}. These {number} actually work."
+    - "This one tool saves me {time/money} every {period}."
+    - "Here's what changed everything for me about {topic}."
+
+  bodyStructure:
+    - "OPENING (0:00-0:30) - Welcome + clear promise + curiosity"
+    - "CONTENT - Demonstration-focused, each tip with explanation"
+    - "SURPRISE (50-60%) - Unexpected insight or counterintuitive tip"
+    - "BEST TIP (finale) - Highest value, most enthusiasm"
+    - "CLOSING - Recap + tease + natural CTA"
+
+  closingCTAs:
+    - "So those are the {number} {things}. Quick recap: {summary}."
+    - "If you found this valuable, hit subscribe. I make videos like this every week."
+    - "Let me know in the comments which one was most useful."
+    - "I might make a separate video about {tease} if you want to see that."
+
+styleGuide:
+  doThis:
+    - Start with warm welcome
+    - Make clear promise in first 30 seconds
+    - Use demonstration-focused explanations
+    - Place surprise at 50-60% mark
+    - Save best for last (finale)
+    - Keep energy calm but enthusiastic
+    - Tease future content naturally
+
+  notThat:
+    - No aggressive clickbait
+    - No giving best content first
+    - No monotone delivery
+    - No forced CTAs ("smash that like button")
+    - No skipping the welcome
+
+examples:
+  - platform: youtube
+    format: longForm
+    duration: "12 minutes"
+    post: |
+      [0:00-0:25] OPENING:
+      "Welcome back to the channel. In this video, I'm going to show you 5 AI tools that have genuinely saved me about 10 hours every single week. And I'm not talking about the obvious ones everyone already knows about."
+
+      [0:25-2:30] TIP 2: Notion AI for Meeting Notes
+      "So Tip Number 2 is Notion AI, specifically for meeting notes. Here's what I do: I record every meeting, upload the audio to Notion, and it automatically generates summaries, action items, and follow-ups. The game-changer here is the action item extraction."
+
+      [4:45-7:15] TIP 4: SURPRISE
+      "Okay, so this one's interesting. Tip Number 4 is using Claude - not ChatGPT - specifically for research synthesis. Here's something no one really talks about..."
+
+      [9:30-11:15] TIP 1: BEST
+      "And now, the tool that saves me the most time - Tip Number 1: A custom GPT I built specifically for content repurposing. If you only implement one thing from this video, make it this. The ROI is absurd."
+
+      [11:15-11:50] CLOSING:
+      "So those are the 5 AI tools. Quick recap: We're talking 10+ hours saved per week, genuinely. I might make a separate video about [tease] if you want to see that. If you found this valuable, hit subscribe."
+    analysis: "Top 5 format with strategic ordering, surprise at 50%, best at end."
+
+  - platform: youtube
+    format: short
+    post: |
+      [0:00] "The productivity tool nobody talks about:"
+      [0:02] "I use this to save 2 hours every single day."
+      [0:05] "[Quick demonstration]"
+      [0:25] "Comment 'TOOL' if you want the full breakdown."
+    analysis: "Shortened format, clear value, engagement hook."

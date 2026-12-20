@@ -1,0 +1,6 @@
+{
+  "type": "permissionAbort",
+  "requestId": "perm-1",
+  "id": "permission-abort-1",
+  "prepareToken": "tok-1"
+}

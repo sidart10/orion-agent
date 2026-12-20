@@ -1,0 +1,16 @@
+id: bg-red-to-orion-error
+language: tsx
+rule:
+  pattern:
+    context: '"$TEXT"'
+    selector: string_fragment
+constraints:
+  TEXT:
+    regex: 'bg-red-(400|500|600)(\/\d+)?'
+transform:
+  NEW_TEXT:
+    replace:
+      source: $TEXT
+      replace: 'bg-red-(400|500|600)(\/\d+)?'
+      by: 'bg-orion-error$2'
+fix: '$NEW_TEXT'

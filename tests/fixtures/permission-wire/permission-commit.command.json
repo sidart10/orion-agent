@@ -1,0 +1,8 @@
+{
+  "type": "permissionCommit",
+  "requestId": "perm-1",
+  "allowed": true,
+  "message": null,
+  "id": "permission-commit-1",
+  "prepareToken": "tok-1"
+}

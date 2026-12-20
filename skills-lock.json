@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "prune-tests": {
+      "source": "caldoai/skills",
+      "commit": "3f5e328b990fed2a1c1421fd993f87d570fb0adf",
+      "sourceType": "github",
+      "skillPath": "skills/prune-tests/SKILL.md",
+      "computedHash": "850b73938c43c392ec7bb3b5100f2bfae9b727eb4da4258ba2bea9efe9dd6e46"
+    },
+    "untangle-codebase": {
+      "source": "caldoai/skills",
+      "commit": "3f5e328b990fed2a1c1421fd993f87d570fb0adf",
+      "sourceType": "github",
+      "skillPath": "skills/untangle-codebase/SKILL.md",
+      "computedHash": "73791c30d4da2e001bc095732771966338b764e2e7b57bb30a81439cff85aef4"
+    }
+  }
+}

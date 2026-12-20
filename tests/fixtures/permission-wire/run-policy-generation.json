@@ -1,0 +1,29 @@
+{
+  "activeRules": [
+    {
+      "toolKey": "builtin::Bash",
+      "decision": "block",
+      "scopeKind": "global",
+      "projectPath": "__global__"
+    }
+  ],
+  "pathGrants": [
+    {
+      "resourcePath": "/Users/me/Pictures",
+      "capability": "write",
+      "kind": "directory",
+      "recursive": true,
+      "scopeKind": "global",
+      "projectPath": "__global__"
+    },
+    {
+      "resourcePath": "/Users/me/notes.md",
+      "capability": "read",
+      "kind": "file",
+      "recursive": false,
+      "scopeKind": "global",
+      "projectPath": "__global__"
+    }
+  ],
+  "ruleGeneration": "714a28a198ce7376a263808b6a9a1c3abbf7595cab44367e98aa583bdc1353e4"
+}

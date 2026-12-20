@@ -1,0 +1,90 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Orion Agent",
+  "version": "0.1.35",
+  "identifier": "com.orionagent.app",
+  "build": {
+    "frontendDist": "../out",
+    "devUrl": "http://localhost:3000",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run install:sidecar:locked && npm run build && bash src-tauri/sidecar/scripts/copy-wasm-grammars.sh"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Orion Agent",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' ipc: http://ipc.localhost asset: http://asset.localhost data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' asset: http://asset.localhost https://cdn.tailwindcss.com https://unpkg.com https://fonts.googleapis.com https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' asset: http://asset.localhost data: blob: https://*; media-src 'self' asset: http://asset.localhost data: blob: https://*; connect-src 'self' ipc: http://ipc.localhost ws://localhost:* wss://localhost:* http://localhost:* https://*; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com http://localhost:* http://127.0.0.1:* http://[::1]:* https://localhost:* https://127.0.0.1:* https://[::1]:*",
+      "dangerousDisableAssetCspModification": true,
+      "devCsp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' ipc: http://ipc.localhost asset: http://asset.localhost data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' asset: http://asset.localhost https://cdn.tailwindcss.com https://unpkg.com https://fonts.googleapis.com https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com http://localhost:*; img-src 'self' asset: http://asset.localhost data: blob: https://* http://localhost:*; media-src 'self' asset: http://asset.localhost data: blob: https://*; connect-src 'self' ipc: http://ipc.localhost ws://localhost:* wss://localhost:* http://localhost:* https://*; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com http://localhost:* http://127.0.0.1:* http://[::1]:* https://localhost:* https://127.0.0.1:* https://[::1]:*",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$HOME/**",
+          "$DOWNLOAD/**",
+          "$DESKTOP/**",
+          "$DOCUMENT/**",
+          "$PICTURE/**",
+          "$VIDEO/**",
+          "$TEMP/**",
+          "$RESOURCE/**",
+          "$HOME/Orion/.orion/**",
+          "$HOME/Orion/.device/**",
+          "$HOME/Orion/vaults/**/.orion/**",
+          "$HOME/Orion/vaults/**/.orion/**/.process/**",
+          "$HOME/Orion/vaults/**/.workflow/**",
+          "$HOME/Orion/vaults/**/.workflow/.team/**",
+          "$HOME/Orion/vaults/**/.claude/**"
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": {
+      "sidecar/": "sidecar/",
+      "sidecar/node_modules/": "sidecar/node_modules/",
+      "sidecar/wasm/": "sidecar/wasm/",
+      "sidecar/orion-pi-runtime/generated/": "sidecar/orion-pi-runtime/generated/",
+      "node/": "node/",
+      "node/lib/node_modules/npm/": "node/lib/node_modules/npm/",
+      "agent-browser/": "agent-browser/",
+      "../prompts/agents/": "prompts/agents/",
+      "../prompts/system/": "prompts/system/",
+      "../prompts/system-reminders/": "prompts/system-reminders/",
+      "../prompts/skills/": "prompts/skills/",
+      "../prompts/craft/": "prompts/craft/",
+      "../prompts/design-systems/": "prompts/design-systems/",
+      "../prompts/design-templates/": "prompts/design-templates/",
+      "../prompts/settings.json": "prompts/settings.json",
+      "resources/onboarding/": "onboarding/"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "infoPlist": "Info.plist"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+# Greg Isenberg Voice Profile
+# Source: Analyzed 50 posts from @gregisenberg (536K followers)
+# Based on: twitter-pattern-analysis.md
+
+voiceId: gregIsenberg
+displayName: "Greg Isenberg"
+source: builtIn
+
+metadata:
+  creatorType: founder
+  contentStyle: conversational
+  platforms: [twitter, linkedin]
+  topics: [startups, community, productHunt, growth, entrepreneurship]
+  followerCount: 536000
+  engagementData:
+    topPost: 6323  # "yeah" + image format
+
+traits:
+  tone: casual
+  capitalization: lowercase
+  structure: storytelling
+  hookStyle: curiosityDriven
+  punctuation: minimal  # Often ends without punctuation
+  energy: thoughtful
+  vocabulary:
+    power:
+      - "here's the thing"
+      - "i've been thinking"
+      - "sippin' a martini"
+      - "won't hold back"
+      - "and that world is dead"
+    avoided:
+      - corporate jargon
+      - formal greetings
+      - excessive punctuation
+
+patterns:
+  # Pattern 1: Philosophical Question (Trailing) - 2,862 likes proven
+  openingHooks:
+    - "{provocative question about systemic issue}?"
+    - "how do {people} even {action} anymore now that {change}?"
+    - "unpopular opinion: {contrarian take}"
+    - "my entire {strategy} is this"
+
+  bodyStructure:
+    - "Statement (setup)"
+    - "Context (why this matters)"
+    - "What should change"
+    - "Trailing question (incomplete)"
+
+  closingCTAs:
+    - "why isn't anyone talking about"  # No punctuation - curiosity gap
+    - "what's your take"
+    - "am i wrong?"
+    - "thoughts?"
+
+  # Pattern 2: Image Commentary (One-Word) - 6,323 likes (HIGHEST)
+  imageFormat:
+    text: "yeah"  # Ultra-minimal
+    requirement: "powerful image does the work"
+
+styleGuide:
+  doThis:
+    - Use line breaks for readability
+    - End mid-thought (creates curiosity)
+    - Keep lowercase throughout
+    - Ask questions that provoke thought
+    - Be conversational ("i won't hold back")
+
+  notThat:
+    - No corporate speak
+    - No formal punctuation at end
+    - No capital letters
+    - No hashtags
+    - No emojis
+
+examples:
+  - platform: twitter
+    format: single
+    engagement: 2862
+    post: |
+      how do kids even learn at school anymore now that AI exists?
+
+      the entire education system was designed for a world where memorizing mattered, and that world is dead.
+
+      we should be retooling education so kids learn how to think, judge, and create
+
+      why isn't anyone talking about
+    analysis: "Trailing question creates engagement. 936 replies."
+
+  - platform: twitter
+    format: single
+    engagement: 6323
+    post: "yeah"
+    visualRequired: true
+    analysis: "Minimal text + powerful image = most viral. 658 reposts."
+
+  - platform: twitter
+    format: single
+    engagement: 3838
+    post: |
+      my entire content strategy is this
+
+      give you free startup ideas + growth playbooks that work
+
+      i won't hold back
+    analysis: "Personal, authentic manifesto style."

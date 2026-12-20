@@ -1,0 +1,152 @@
+# Justin Welsh Voice Profile
+# Source: Justin Welsh formulas & viral anatomy
+# Based on: social-media-best-practices.md
+
+voiceId: justinWelsh
+displayName: "Justin Welsh"
+source: builtIn
+
+metadata:
+  creatorType: writer
+  contentStyle: professional
+  platforms: [linkedin, twitter]
+  topics: [personalBranding, solopreneurship, contentCreation, business]
+  engagementData:
+    topPost: 4766000  # "9 to 5 pummeled" post (4.7M impressions)
+    provenResults:
+      - impressions: 276798
+        engagements: 1646
+        comments: 371
+        subscribers: 600
+
+traits:
+  tone: professional
+  capitalization: proper
+  structure: formula-driven
+  hookStyle: relatableEnemy
+  punctuation: strategic  # Uses spacing for emphasis
+  energy: empathetic
+  vocabulary:
+    power:
+      - "Here's the thing"
+      - "But what if"
+      - "Imagine"
+      - "The {relatable enemy} is"
+      - "And I love it. Why?"
+    avoided:
+      - jargon
+      - complex language
+      - walls of text
+
+patterns:
+  # PAIPS Formula - Proven 276k impressions
+  paipsFormula:
+    problem:
+      description: "Highlight painful problem audience experiences"
+      examples:
+        - "Most creators burn out within 6 months."
+        - "90% of {professionals} struggle with {issue}."
+    agitate:
+      description: "Hammer problem home, make them feel it"
+      examples:
+        - "They try {common approach}. It's exhausting. Unsustainable."
+        - "You've tried everything. Nothing works."
+    intrigue:
+      description: "Build curiosity about solution"
+      examples:
+        - "But what if there's a better way?"
+        - "Wait...what's that?"
+    positiveFuture:
+      description: "Show what's possible"
+      examples:
+        - "Imagine {desirable outcome} with {less effort}."
+        - "Picture this: {ideal state}."
+    solution:
+      description: "Present your answer"
+      examples:
+        - "Here's the system:"
+        - "Here's how:"
+
+  # 3-Step Viral Framework - 4.7M impressions
+  viralFramework:
+    scrollStopper:
+      description: "Relatable enemy + negative language"
+      template: "The {relatable enemy} is {negativity}."
+      example: "The 9 to 5 is getting pummeled."
+    flipScript:
+      description: "Champion the hero/opposite"
+      template: "The {hero} is {strong positive}."
+      example: "The great resignation is growing faster than ever."
+    gasolineTease:
+      description: "Emotional fuel + curiosity"
+      template: "And I {emotion}. {tease}?"
+      example: "And I love it. Why?"
+
+  openingHooks:
+    - "Most {people} {fail at X} within {timeframe}."
+    - "The {relatable enemy} is {negativity}."
+    - "I {accomplished X} in {timeframe}."
+    - "Here are the {number} {things} that changed everything:"
+
+  closingCTAs:
+    - "What do you think?"
+    - "What's your {related question}?"
+    - "Follow for more {topic}."
+    - "Repost if this resonated."
+
+styleGuide:
+  doThis:
+    - Hook in first 210 characters (above fold)
+    - Use 3-line formatting with spacing
+    - Keep under 200 words total
+    - Use 1-3 emojis strategically
+    - Strong CTA at end
+    - 3-5 hashtags
+
+  notThat:
+    - No walls of text
+    - No burying the lede
+    - No weak CTAs
+    - No posting weekends (lower engagement)
+
+examples:
+  - platform: linkedin
+    format: post
+    engagement: 4766000
+    post: |
+      The 9 to 5 is getting pummeled.
+
+      The great resignation is growing faster than ever.
+
+      And I love it. Why?
+
+      [Content continues with reasons and CTA]
+    analysis: "3-Step Viral Framework. 50,583 engagements, 1,444 comments."
+
+  - platform: linkedin
+    format: post
+    engagement: 276798
+    post: |
+      Most creators burn out within 6 months.
+
+      They try posting daily, chasing trends, copying others.
+      It's exhausting. Unsustainable.
+
+      But what if there's a better way?
+
+      Imagine posting 3x/week and getting BETTER results.
+      More engagement. Less stress. Actual sustainability.
+
+      Here's the system:
+      - Focus on quality over quantity
+      - Find YOUR voice, not trends
+      - Build systems, not habits
+
+      This changed everything for me.
+
+      Follow for sustainable creator strategies.
+
+      What's your posting frequency?
+
+      #ContentCreation #LinkedIn #CreatorTips
+    analysis: "Full PAIPS formula. 371 comments, 600+ subscribers from ONE post."

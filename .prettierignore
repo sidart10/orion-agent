@@ -1,0 +1,4 @@
+# System prompts use <xml_style_tags> with underscores that prettier mangles.
+# The prompt body is intentionally structured; keep prettier out of it.
+prompts/system/
+prompts/system-reminders/

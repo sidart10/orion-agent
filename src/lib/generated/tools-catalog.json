@@ -1,0 +1,3429 @@
+{
+  "_meta": {
+    "generator": "scripts/generate-tools-catalog.mjs",
+    "doNotEdit": true,
+    "description": "Generated catalog of internal MCP tools + Pi runtime built-ins + the PascalCase compatibility aliases. Regenerate with `npm run generate:tools`. Composed at runtime with live IPC for external MCP / CLI / plugin tools.",
+    "sources": {
+      "internal": "src-tauri/sidecar/{memory/tools,ccw/orion-tools-mcp-server,canvas/canvas-tools}.mjs",
+      "builtin": "curated in scripts/lib/compat-alias-policy.mjs, drift-checked against engine/resolve-agent-tools.mjs::CLAUDE_TO_PI_TOOLS",
+      "piCore": "src-tauri/sidecar/engine/pi-tools.mjs + @earendil-works/pi-coding-agent built-in factories (DI-stub harvest)",
+      "orionCli": "src-tauri/sidecar/cli/commands/media-manifest.mjs (media) + curated group list from cli/orion-cli.mjs"
+    }
+  },
+  "servers": [
+    {
+      "key": "builtin",
+      "name": "Compatibility aliases",
+      "kind": "builtin",
+      "engine": "pi",
+      "namespace": null,
+      "locked": true,
+      "description": "Author-facing **aliases** kept for compatibility: agent and skill frontmatter may declare these PascalCase names (Read/Write/Edit/Glob/Grep/Bash/Agent/AskUserQuestion) and the runtime translates them to the real Pi tools under **Pi core** (read/write/edit/find/grep/bash/spawn_subagent/ask_user_question). TodoWrite is native on Pi under the same name. They are not a separate engine — every one executes as its Pi counterpart, with the same capability gating.",
+      "tools": [
+        {
+          "name": "Read",
+          "description": "Read a file from the local filesystem (text, images, PDFs, notebooks).",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Write",
+          "description": "Write a file to the filesystem, overwriting if it exists.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Edit",
+          "description": "Apply an exact string replacement to a file.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Glob",
+          "description": "Find files matching a glob pattern, sorted by modification time.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Grep",
+          "description": "Search file contents with a regular expression (ripgrep).",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Bash",
+          "description": "Execute a shell command in a persistent sandboxed session.",
+          "category": "Execution",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Agent",
+          "description": "Delegate a task to a subagent (alias: Task). Returns the subagent final result.",
+          "category": "Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "Task",
+          "description": "Alias for Agent. Delegate a task to a subagent and return the subagent final result.",
+          "category": "Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "AskUserQuestion",
+          "description": "Ask the user a structured multiple-choice question and wait for their answer.",
+          "category": "Interaction",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "TodoWrite",
+          "description": "Create and manage a structured task list for the current session.",
+          "category": "Planning",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        }
+      ]
+    },
+    {
+      "key": "pi-core",
+      "name": "Pi core",
+      "kind": "builtin",
+      "engine": "pi",
+      "namespace": null,
+      "locked": true,
+      "description": "Built-in tools of the **Pi engine** (`provider/model` routes, e.g. `google/gemini-2.5-flash`) — filesystem (read/write/edit/grep/find/ls), execution (bash), and the Orion-injected toolset (knowledge_search, spawn_subagent, agents_list, switch_model, the `mcp` proxy). Names are lowercase — these are the engine's real registered names; the PascalCase forms under **Compatibility aliases** resolve onto them. Availability is per-session: bash is gated by code-execution settings, write/edit by file-edit settings, switch_model by model-switch settings.",
+      "tools": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          }
+        },
+        {
+          "name": "write",
+          "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "path",
+              "content"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to write (relative or absolute)"
+              },
+              "content": {
+                "type": "string",
+                "description": "Content to write to the file"
+              }
+            }
+          }
+        },
+        {
+          "name": "edit",
+          "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "path",
+              "edits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to edit (relative or absolute)"
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ],
+                  "properties": {
+                    "oldText": {
+                      "type": "string",
+                      "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                    },
+                    "newText": {
+                      "type": "string",
+                      "description": "Replacement text for this targeted edit."
+                    }
+                  }
+                },
+                "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+              }
+            }
+          }
+        },
+        {
+          "name": "grep",
+          "description": "Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to 100 matches or 50KB (whichever is hit first). Long lines are truncated to 500 chars.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Search pattern (regex or literal string)"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory or file to search (default: current directory)"
+              },
+              "glob": {
+                "type": "string",
+                "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+              },
+              "ignoreCase": {
+                "type": "boolean",
+                "description": "Case-insensitive search (default: false)"
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "Treat pattern as literal string instead of regex (default: false)"
+              },
+              "context": {
+                "type": "number",
+                "description": "Number of lines to show before and after each match (default: 0)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of matches to return (default: 100)"
+              }
+            }
+          }
+        },
+        {
+          "name": "find",
+          "description": "Search for files by glob pattern. Returns matching file paths relative to the search directory. Respects .gitignore. Output is truncated to 1000 results or 50KB (whichever is hit first).",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory to search in (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of results (default: 1000)"
+              }
+            }
+          }
+        },
+        {
+          "name": "ls",
+          "description": "List directory contents. Returns entries sorted alphabetically, with '/' suffix for directories. Includes dotfiles. Output is truncated to 500 entries or 50KB (whichever is hit first).",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Directory to list (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of entries to return (default: 500)"
+              }
+            }
+          }
+        },
+        {
+          "name": "bash",
+          "description": "Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "category": "Execution",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Bash command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          }
+        },
+        {
+          "name": "knowledge_search",
+          "description": "Search the user's memory and knowledge base for relevant past context, learnings, and conversations. Use when you need to recall user preferences, find prior discussions, or search stored knowledge.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "query"
+            ],
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query for the knowledge base"
+              },
+              "maxResults": {
+                "type": "number",
+                "description": "Maximum number of results to return (default: 5)",
+                "default": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "spawn_subagent",
+          "description": "Delegate work to a subagent. Replicates the Claude SDK Agent/Task tool and adds `chain` (sequential pipeline) and `parallel` (bounded fan-out) modes.",
+          "category": "Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "prompt"
+            ],
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "description": "The task description / prompt. For single mode: the agent task. For chain/parallel: the original request context."
+              },
+              "agentName": {
+                "type": "string",
+                "description": "Agent name for single mode (e.g. \"architect\", \"scribe\"). Ignored in chain/parallel modes."
+              },
+              "systemPrompt": {
+                "type": "string",
+                "description": "System prompt override for single mode (overrides agent definition). Ignored in chain/parallel modes."
+              },
+              "mode": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "single"
+                  },
+                  {
+                    "type": "string",
+                    "const": "chain"
+                  },
+                  {
+                    "type": "string",
+                    "const": "parallel"
+                  }
+                ],
+                "description": "Execution mode. \"single\" (default): one agent, one task. \"chain\": sequential pipeline. \"parallel\": concurrent fan-out."
+              },
+              "chain": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "agent"
+                  ],
+                  "properties": {
+                    "agent": {
+                      "type": "string",
+                      "description": "Agent name to execute for this step"
+                    },
+                    "task": {
+                      "type": "string",
+                      "description": "Task template. Variables: {task}=original prompt, {previous}=prior step output, {chain_dir}=shared artifact folder. Required for first step; defaults to \"{previous}\" for subsequent."
+                    },
+                    "output": {
+                      "type": "string",
+                      "description": "Output filename to write in {chain_dir} (relative path)"
+                    },
+                    "reads": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Files to read from {chain_dir} before execution"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "Model override for this step (e.g. \"openrouter/google/gemini-2.0-flash\")"
+                    }
+                  }
+                },
+                "description": "Chain steps (required when mode=\"chain\"). Each step runs sequentially; output feeds next via {previous} template variable."
+              },
+              "parallel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "agent",
+                    "task"
+                  ],
+                  "properties": {
+                    "agent": {
+                      "type": "string",
+                      "description": "Agent name to invoke"
+                    },
+                    "task": {
+                      "type": "string",
+                      "description": "Task prompt to send"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "Model override for this task (e.g. \"openrouter/google/gemini-2.0-flash\")"
+                    },
+                    "cwd": {
+                      "type": "string",
+                      "description": "Working directory override for this task"
+                    }
+                  }
+                },
+                "description": "Parallel tasks (required when mode=\"parallel\"). Each task runs concurrently with bounded concurrency."
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "concurrency": {
+                    "type": "number",
+                    "description": "Max concurrent tasks for parallel mode (default: 4)"
+                  },
+                  "failFast": {
+                    "type": "boolean",
+                    "description": "Cancel remaining parallel tasks on first failure (default: false)"
+                  }
+                },
+                "description": "Execution options for parallel mode"
+              }
+            }
+          }
+        },
+        {
+          "name": "agents_list",
+          "description": "List all available agents with their names and descriptions. Use before spawn_subagent if you need to discover which agents are available.",
+          "category": "Agent",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "agent_info",
+          "description": "Get details for a specific agent by name. Returns the agent definition including system prompt body (AGENTS.md), tools, and configuration. Persona and seed memory are intentionally excluded — those belong to the agent's own session bootstrap.",
+          "category": "Agent",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Agent name (e.g. \"architect\", \"scribe\")"
+              }
+            }
+          }
+        },
+        {
+          "name": "ask_user_question",
+          "description": "Ask the user a question and wait for their response. Use this when you need clarification, confirmation, or input from the user before proceeding. Always provide multiple-choice options (minimum two), with optional multi-select and an 'Other / Something else' option when custom input is appropriate. Call it directly — do NOT write the question (or a preamble announcing it) as message text first; the question card renders the prompt and options itself. Write question, header, and option text as PLAIN sentences — no markdown (**, `, #, bullets): the card is styled UI, not a markdown document.",
+          "category": "Interaction",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "question",
+              "options"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "description": "The question to ask the user"
+              },
+              "header": {
+                "type": "string",
+                "description": "Optional header/title for the question"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "Option label shown to the user"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Additional description for this option"
+                    }
+                  }
+                },
+                "minItems": 2,
+                "description": "Required multiple-choice options. Provide at least two concrete options; include an 'Other / Something else' option when free text is appropriate."
+              },
+              "multiSelect": {
+                "type": "boolean",
+                "description": "Allow selecting multiple options (default: false)",
+                "default": false
+              }
+            }
+          }
+        },
+        {
+          "name": "TodoWrite",
+          "description": "Track progress on multi-step tasks by maintaining a structured todo list. Each call replaces the entire list. Include ALL items with their current status (pending, in_progress, completed). Use this to plan work, show progress, and keep track of what remains.",
+          "category": "Planning",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "todos"
+            ],
+            "properties": {
+              "todos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "content",
+                    "status"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Unique ID for this todo item (e.g., \"1\", \"task-auth\")"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "Description of the task"
+                    },
+                    "status": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "pending"
+                        },
+                        {
+                          "type": "string",
+                          "const": "in_progress"
+                        },
+                        {
+                          "type": "string",
+                          "const": "completed"
+                        }
+                      ],
+                      "description": "Current status of the task"
+                    }
+                  }
+                },
+                "description": "The full todo list. Each call replaces the entire list — include all items with their current status."
+              }
+            }
+          }
+        },
+        {
+          "name": "switch_model",
+          "description": "List available AI models, search by name or provider, or switch the active model for this conversation. Use when the user asks for a different model, wants something cheaper/faster/stronger, or you determine a different model would better serve the task.",
+          "category": "Session",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "list"
+                  },
+                  {
+                    "type": "string",
+                    "const": "search"
+                  },
+                  {
+                    "type": "string",
+                    "const": "switch"
+                  }
+                ],
+                "description": "Action: list available models, search by name/provider, or switch to a specific model"
+              },
+              "query": {
+                "type": "string",
+                "description": "Search query for \"search\" action, or \"provider/modelId\" for \"switch\" action"
+              },
+              "provider": {
+                "type": "string",
+                "description": "Provider name filter (e.g., \"google\", \"openai\")"
+              },
+              "modelId": {
+                "type": "string",
+                "description": "Exact model ID for \"switch\" action (e.g., \"gemini-2.5-flash\")"
+              }
+            }
+          }
+        },
+        {
+          "name": "mcp",
+          "description": "Proxy to connected external MCP servers — search, describe, and call their tools. The available servers depend on your `.mcp.json` and the active route.",
+          "category": "Delegation",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string",
+                "description": "Tool name to call (from search/describe results)"
+              },
+              "args": {
+                "type": "string",
+                "description": "Tool arguments as a JSON string"
+              },
+              "search": {
+                "type": "string",
+                "description": "Search for tools by keyword across all servers"
+              },
+              "describe": {
+                "type": "string",
+                "description": "Get full parameter schema for a specific tool"
+              },
+              "connect": {
+                "type": "string",
+                "description": "Connect to a specific server by name"
+              },
+              "server": {
+                "type": "string",
+                "description": "Filter to a specific server"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "orion-cli",
+      "name": "Orion CLI",
+      "kind": "orion-cli",
+      "engine": "pi",
+      "namespace": null,
+      "locked": true,
+      "description": "Orion's bundled command-line tool, invoked through the Bash tool (pre-approved in the sandbox as `orion:*`). Generate media (image / video / music / enhance / effects / avatar), manage PARA tasks, schedule cron jobs, search the knowledge base, and delegate to AI CLIs — all without writing code.",
+      "tools": [
+        {
+          "name": "media image generate",
+          "description": "Generate images from a text prompt.\n\n```\norion media image generate --prompt \"...\" [--model pro|fast] [--size 1K|2K|4K] [--aspect-ratio ...] [--count N] [--search] [--provider flux-kontext|ideogram-v3|midjourney|...]\n```",
+          "category": "Image",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media image edit",
+          "description": "Edit an existing image with a natural-language instruction.\n\n```\norion media image edit --input file --instruction \"...\" [--model pro|fast] [--size 1K|2K|4K] [--provider flux-kontext|...]\n```",
+          "category": "Image",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media image blend",
+          "description": "Blend multiple source images guided by an instruction.\n\n```\norion media image blend --inputs file1 file2 [...] --instruction \"...\" [--model pro|fast]\n```",
+          "category": "Image",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media image describe",
+          "description": "Describe or answer a question about an image.\n\n```\norion media image describe --input file [--question \"...\"] [--model pro|fast]\n```",
+          "category": "Image",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video generate",
+          "description": "Generate a video from a text prompt.\n\n```\norion media video generate --prompt \"...\" [--model quality|fast] [--duration 4|6|8] [--resolution 720p|1080p] [--provider kling|seedance|minimax|...]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video animate",
+          "description": "Animate a still image into a video.\n\n```\norion media video animate --image file --prompt \"...\" [--model quality|fast] [--duration 4|6|8] [--provider kling|...]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video extend",
+          "description": "Extend an existing video.\n\n```\norion media video extend --input file --prompt \"...\" [--model quality|fast]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video interpolate",
+          "description": "Interpolate between a start and end frame into a video.\n\n```\norion media video interpolate --start file --end file --prompt \"...\" [--model quality|fast]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video reference",
+          "description": "Generate a video conditioned on reference images.\n\n```\norion media video reference --prompt \"...\" --refs file1 file2 [--model quality|fast]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media video translate",
+          "description": "Translate / dub a video into another language.\n\n```\norion media video translate --input file --target-language <lang> [--provider kling|...]\n```",
+          "category": "Video",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media music generate",
+          "description": "Generate music from a prompt.\n\n```\norion media music generate --prompt \"...\" [--style jazz|electronic|...] [--vocal-gender male|female] [--instrumental]\n```",
+          "category": "Music",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media music remix",
+          "description": "Remix an existing track.\n\n```\norion media music remix --input file --prompt \"...\" [--style ...] [--audio-weight 0-1] [--weirdness 0-1] [--negative-tags ...]\n```",
+          "category": "Music",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media music extend",
+          "description": "Extend an existing track.\n\n```\norion media music extend --input file --prompt \"...\" [--style ...] [--continue-at <seconds>] [--instrumental] [--negative-tags ...]\n```",
+          "category": "Music",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media music sfx",
+          "description": "Generate short sound effects (MMAudio v2).\n\n```\norion media music sfx --prompt \"...\" [--duration <seconds>]\n```",
+          "category": "Music",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media enhance upscale",
+          "description": "Increase image resolution.\n\n```\norion media enhance upscale --input file\n```",
+          "category": "Enhance",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media enhance remove-bg",
+          "description": "Remove an image background.\n\n```\norion media enhance remove-bg --input file\n```",
+          "category": "Enhance",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media enhance face-swap",
+          "description": "Swap a face into an image.\n\n```\norion media enhance face-swap --input file --face file\n```",
+          "category": "Enhance",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media enhance colorize",
+          "description": "Colorize a black-and-white image.\n\n```\norion media enhance colorize --input file\n```",
+          "category": "Enhance",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media enhance product-shot",
+          "description": "Generate a product shot from a source image.\n\n```\norion media enhance product-shot --input file --prompt \"...\"\n```",
+          "category": "Enhance",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media effects video-effect",
+          "description": "Apply a motion/VFX effect to a video.\n\n```\norion media effects video-effect --input file [--effect ...] [--aspect-ratio ...] [--duration <seconds>] [--quality ...]\n```",
+          "category": "Effects",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media effects style",
+          "description": "Apply a style transfer to a video.\n\n```\norion media effects style --input file [--effect ghibli|...]\n```",
+          "category": "Effects",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media avatar create",
+          "description": "Create a talking avatar with lip-sync.\n\n```\norion media avatar create --image file --audio file [--prompt \"...\"]\n```",
+          "category": "Avatar",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow list-templates",
+          "description": "List available workflow templates.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow list-published",
+          "description": "List community-published workflows.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow list-mine",
+          "description": "List your saved workflow definitions.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow get",
+          "description": "Get a specific workflow definition.\n\n```\norion media workflow get --id <workflow-id>\n```",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow create",
+          "description": "Create a new workflow definition.\n\n```\norion media workflow create --name \"...\"\n```",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media workflow delete",
+          "description": "Delete a workflow definition.\n\n```\norion media workflow delete --id <workflow-id>\n```",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media agent create",
+          "description": "Create a hosted AI agent.\n\n```\norion media agent create --name \"...\" --system-prompt \"...\" [--description \"...\"] [--theme cosmic|...]\n```",
+          "category": "Hosted Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media agent get",
+          "description": "Get hosted-agent details.\n\n```\norion media agent get --id <agent-id>\n```",
+          "category": "Hosted Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media agent update",
+          "description": "Update a hosted agent.\n\n```\norion media agent update --id <agent-id> [--name \"...\"] [--system-prompt \"...\"] [--description \"...\"]\n```",
+          "category": "Hosted Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media agent delete",
+          "description": "Delete a hosted agent.\n\n```\norion media agent delete --id <agent-id>\n```",
+          "category": "Hosted Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "media agent chat",
+          "description": "Send a message to a hosted agent and wait for the reply.\n\n```\norion media agent chat --id <agent-id> --message \"...\"\n```",
+          "category": "Hosted Agent",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "session",
+          "description": "Session management — list, history, context, peek, active, spawn.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "para",
+          "description": "PARA entity & task management — list/create/update tasks, plan, queue, execute, discover.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "cron",
+          "description": "Cron job management — list, create, update, delete scheduled jobs.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "knowledge",
+          "description": "Knowledge base — search, store, list, get, extract, consolidate, jobs.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "feed",
+          "description": "Cross-project unified activity timeline (tasks, sessions, cron).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "delegate",
+          "description": "Background AI-CLI delegation — returns immediately with a delegationId.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "cli",
+          "description": "Foreground AI-CLI delegation (gemini / codex / claude / qwen / opencode).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "docs",
+          "description": "Documentation tools — generate module docs, DDD domain docs.",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "spec",
+          "description": "Project specs — load, init, index, keywords (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "context",
+          "description": "Codebase context packing & smart relevance selection (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "index",
+          "description": "CodexLens code index — init, sync, search, status, rebuild (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "modules",
+          "description": "Workspace module analysis (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "classify",
+          "description": "Classify files / directories (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "changes",
+          "description": "List recent changes (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "outline",
+          "description": "Code-structure outline of a file (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "edit",
+          "description": "Edit file content by path (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "write",
+          "description": "Write file content by path (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "read-many",
+          "description": "Read multiple files at once (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "deepwiki",
+          "description": "Code documentation analysis — symbols, stale (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        },
+        {
+          "name": "graph",
+          "description": "Dependency-graph analysis — nodes, edges, files, impact (CCW proxy).",
+          "category": "CLI groups",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": null
+        }
+      ]
+    },
+    {
+      "key": "orion",
+      "name": "orion",
+      "kind": "internal",
+      "engine": "pi",
+      "namespace": "mcp__orion__*",
+      "locked": false,
+      "description": "Orion's memory, knowledge, and PARA layer. Semantic memory search, the user profile, project selection, and CRUD over PARA tasks, entities, the inbox, and the knowledge graph — plus session history readback.",
+      "tools": [
+        {
+          "name": "knowledge_search",
+          "description": "Search memory and knowledge base for relevant past context, learnings, and conversations. Use when you need to recall user preferences, find prior discussions, or search stored knowledge.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "maxResults": {
+                "type": "number"
+              },
+              "source": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": "string"
+              },
+              "minImportance": {
+                "description": "Minimum importance threshold (0.0-1.0). Only return chunks with importance >= this value.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "topics": {
+                "description": "Topic filter. Chunks with matching topics get a relevance boost.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "includeConsolidations": {
+                "description": "Include synthesized cross-entity insights in results (1.2x relevance boost).",
+                "type": "boolean"
+              },
+              "includeRelated": {
+                "description": "Include 1-hop edge neighbors of the top hit's entity_id (via memory_edges, strength > 0.2). Appended after primary hits with 0.2x score boost.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        {
+          "name": "remember",
+          "description": "Durably remember a fact, decision, or learning in your own per-agent memory (a markdown store that persists across conversations). Use for stable knowledge worth recalling later — user preferences, decisions and their rationale, hard-won fixes — NOT for chit-chat or transient details. Reads come from knowledge_search; this is the WRITE side.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "description": "The durable fact, decision, or learning to remember (markdown allowed)."
+              },
+              "kind": {
+                "description": "'fact' for stable knowledge/decisions (default); 'episode' for a notable event in this session.",
+                "type": "string",
+                "enum": [
+                  "fact",
+                  "episode"
+                ]
+              },
+              "tags": {
+                "description": "Optional short tags for later retrieval (e.g. ['preference', 'auth']).",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "content"
+            ]
+          }
+        },
+        {
+          "name": "reindex",
+          "description": "Make a just-written or externally-dropped vault file searchable NOW by enqueueing it for (re)indexing into the knowledge base. Call it right after writing OUTSIDE the normal entity path: for a captured file (e.g. after `orion para capture-resource` files a new Resource, deduped:false) pass its `path` (default `scope: 'file'`); for a PARA folder-entity (e.g. after `orion para create-entity` creates a Resource) pass its bundle directory with `scope: 'entity'` so the whole bundle (manifest + body) is indexed. Path-scoped and fail-soft: it returns immediately and the content becomes searchable on the next query. It is NOT a full-vault rebuild (that is Settings → Memory → Reindex now).",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to (re)index. For `scope: 'file'` (default) this is the single file path the sink returned (e.g. from `orion para capture-resource`). For `scope: 'entity'` this is the entity's bundle directory — or its `_meta.yaml`/`index.md` — as returned by `orion para create-entity`."
+              },
+              "scope": {
+                "description": "What `path` points at. 'file' (default) = one written file (the capture-sink case); indexed as-is. 'entity' = a PARA folder-entity from `orion para create-entity` (a bundle of manifest + body); the whole bundle DIRECTORY is indexed recursively, so a `_meta.yaml`/`index.md` path is resolved to its directory first (the body is never missed).",
+                "type": "string",
+                "enum": [
+                  "file",
+                  "entity"
+                ]
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "user_profile",
+          "description": "Get consolidated user preferences, patterns, and context. Use to personalize responses.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "select_project",
+          "description": "Select a PARA project as the active context for this conversation.\nOn every first message, assess whether the user's request relates to an existing project (check the PARA snapshot for project names). If it likely matches a project — even if not an exact keyword match — call this tool to set the project context. The UI will auto-switch to show the project in the sidebar.\nPrefer making a reasonable guess over leaving the session unlinked. Most messages relate to an active project. Only skip if the message is truly generic (greetings, general questions).",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "projectSlug": {
+                "description": "Directory name (slug) of the project",
+                "type": "string"
+              },
+              "projectName": {
+                "description": "Display name of the project",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "query_para",
+          "description": "Query PARA data: projects, tasks, areas, or inbox. Returns pre-formatted text optimized for conversation.\nUse scope to select what to query. Use detail to control verbosity:\n- \"counts\": Just totals (fastest, smallest context)\n- \"summary\": Title + status + priority per item (default)\n- \"full\": All fields including notes, activity, dates\nUse filter to narrow results by project, status, assignee, priority, or due date.",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "projects",
+                  "tasks",
+                  "areas",
+                  "resources",
+                  "inbox",
+                  "overview"
+                ],
+                "description": "What to query"
+              },
+              "detail": {
+                "default": "summary",
+                "description": "Response verbosity",
+                "type": "string",
+                "enum": [
+                  "counts",
+                  "summary",
+                  "full"
+                ]
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "description": "Project ID or slug",
+                    "type": "string"
+                  },
+                  "areaId": {
+                    "description": "Area ID or slug",
+                    "type": "string"
+                  },
+                  "status": {
+                    "description": "Filter by status: todo, queued, in_progress, done, blocked",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "Filter by priority: 1-5 or urgent/high/medium/low/lowest",
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "assignee": {
+                    "description": "Filter by assignee: user, orion, collaborative",
+                    "type": "string"
+                  },
+                  "today": {
+                    "description": "Only tasks due/scheduled today",
+                    "type": "boolean"
+                  }
+                }
+              },
+              "limit": {
+                "description": "Max items (default: 20)",
+                "type": "number",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          }
+        },
+        {
+          "name": "manage_task",
+          "description": "Create, update, complete, or archive tasks. Returns a confirmation message.\n- create: requires title. Optional: priority, projectId, areaId, dueDate, doDate, assignee, notes, tags, blockedBy\n- update: requires taskId. Include only fields to change.\n- complete: requires taskId. Marks as done.\n- archive: requires taskId. Soft-deletes.",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "create",
+                  "update",
+                  "complete",
+                  "archive"
+                ]
+              },
+              "taskId": {
+                "description": "Required for update/complete/archive",
+                "type": "string"
+              },
+              "title": {
+                "description": "Task title (required for create)",
+                "type": "string"
+              },
+              "status": {
+                "description": "New status: todo, queued, in_progress, done, blocked",
+                "type": "string"
+              },
+              "priority": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "projectId": {
+                "description": "Project ID or slug to link task",
+                "type": "string"
+              },
+              "areaId": {
+                "description": "Area ID or slug",
+                "type": "string"
+              },
+              "dueDate": {
+                "description": "Due date YYYY-MM-DD",
+                "type": "string"
+              },
+              "doDate": {
+                "description": "Planned work date YYYY-MM-DD",
+                "type": "string"
+              },
+              "assignee": {
+                "description": "user, orion, or collaborative",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "blockedBy": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "manage_entity",
+          "description": "Create, update, or archive PARA entities (projects, areas, resources).\nReturns a confirmation message.\n- create: requires type + name. Optional: description, kind, priority, deadline, template ('full' for .claude/rules/ scaffold)\n- update: requires slug. Include only fields to change.\n- archive: requires slug. Moves to Archive/. If the project has OPEN tasks the archive is refused until you pass openTaskAction — ask the USER which they want first (never decide silently): 'archive' freezes the open tasks with the project; 'move' + moveToProjectId re-parents them to a successor project.",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "create",
+                  "update",
+                  "archive"
+                ]
+              },
+              "openTaskAction": {
+                "description": "Project archive only — what to do with OPEN tasks. Ask the user before choosing.",
+                "type": "string",
+                "enum": [
+                  "archive",
+                  "move"
+                ]
+              },
+              "moveToProjectId": {
+                "description": "Target project id (proj_xxx) for openTaskAction 'move'",
+                "type": "string"
+              },
+              "type": {
+                "description": "Entity type (required for create)",
+                "type": "string",
+                "enum": [
+                  "project",
+                  "area",
+                  "resource"
+                ]
+              },
+              "slug": {
+                "description": "Entity slug (required for update/archive)",
+                "type": "string"
+              },
+              "name": {
+                "description": "Display name (required for create)",
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "kind": {
+                "description": "software, writing, business, learning, creative, event, research, general",
+                "type": "string"
+              },
+              "deadline": {
+                "description": "YYYY-MM-DD",
+                "type": "string"
+              },
+              "template": {
+                "description": "'full' to scaffold .claude/rules/ (projects only)",
+                "type": "string"
+              },
+              "resourceType": {
+                "description": "Resource sub-type (resources only): bookmark|paper|transcript|note|collection",
+                "type": "string",
+                "enum": [
+                  "bookmark",
+                  "paper",
+                  "transcript",
+                  "note",
+                  "collection"
+                ]
+              },
+              "category": {
+                "description": "Resource category/topic (resources only)",
+                "type": "string"
+              },
+              "tags": {
+                "description": "Comma-separated tags (resources only)",
+                "type": "string"
+              },
+              "sourceUrl": {
+                "description": "Source URL for provenance + dedup (resources only)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "link_entities",
+          "description": "Link two PARA entities. Supports resource<->project and resource<->area bindings.\nProvide entity IDs (proj_xxx, res_xxx, area_xxx) or slugs.\nReturns confirmation of the link created.",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "fromId": {
+                "type": "string",
+                "description": "First entity ID or slug"
+              },
+              "toId": {
+                "type": "string",
+                "description": "Second entity ID or slug"
+              },
+              "relationship": {
+                "default": "related",
+                "description": "Relationship label",
+                "type": "string"
+              }
+            },
+            "required": [
+              "fromId",
+              "toId"
+            ]
+          }
+        },
+        {
+          "name": "knowledge_graph",
+          "description": "Read or grow the semantic memory graph (memory_edges). Two operations:\n- op='query' — return 1-hop or 2-hop neighbors of an entity. Use when surfacing related context during a reasoning step.\n- op='link' — create/update an edge between two entities (source is always 'agent'). Use sparingly — only when you have genuinely observed a meaningful relationship. Over-linking dilutes graph quality.\n\nThis is the semantic graph. For structural PARA parent/child bindings (resource<->project, task<->project) use link_entities instead.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "query",
+                  "link"
+                ]
+              },
+              "entity_id": {
+                "description": "Seed entity ID for op='query' (proj_*, area_*, res_*, task_*, etc.)",
+                "type": "string"
+              },
+              "depth": {
+                "description": "Graph traversal depth for op='query'. 1 = direct neighbors, 2 = neighbors-of-neighbors (deduped). Default 1.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "edge_types": {
+                "description": "Filter: only return edges whose edge_type is in this list (op='query').",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "min_strength": {
+                "description": "Filter: only return edges with strength >= this value (op='query').",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "from_id": {
+                "description": "Source entity ID for op='link'.",
+                "type": "string"
+              },
+              "to_id": {
+                "description": "Target entity ID for op='link'.",
+                "type": "string"
+              },
+              "edge_type": {
+                "description": "Edge type for op='link'. See synthesis section 2 for semantics.",
+                "type": "string",
+                "enum": [
+                  "belongs_to",
+                  "depends_on",
+                  "references",
+                  "related_to",
+                  "spawned_from",
+                  "uses"
+                ]
+              },
+              "strength": {
+                "description": "Edge strength for op='link' (0.0-1.0). Required on link. Typical: 0.4-0.5 for auto-inferred, 0.7+ for user-confirmed.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "conversation_id": {
+                "description": "Optional conversation ID for op='link' — provenance trail.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          }
+        },
+        {
+          "name": "manage_inbox",
+          "description": "Add items to inbox or process/triage existing items.\n- add: captures a quick thought, task, idea, reference, or note to inbox\n- process: marks an inbox item as processed, optionally filing it to an entity",
+          "category": "PARA",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "process"
+                ]
+              },
+              "type": {
+                "description": "Item type (for add)",
+                "type": "string",
+                "enum": [
+                  "task",
+                  "note",
+                  "idea",
+                  "reference",
+                  "capture"
+                ]
+              },
+              "content": {
+                "description": "Content for the inbox item (for add)",
+                "type": "string"
+              },
+              "title": {
+                "description": "Title for the inbox item",
+                "type": "string"
+              },
+              "itemId": {
+                "description": "Inbox item ID to process",
+                "type": "string"
+              },
+              "targetEntitySlug": {
+                "description": "Entity slug to file the item into",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "proactive_context",
+          "description": "Read-only: surfaces relevant user facts based on the current reasoning context. Use mid-task when you need background on entities, past decisions, or project state. Never writes — strictly a recall tool.\nTokenizes `context` into keywords (drops stopwords, top 10), runs memory_search, and optionally includes 1-hop edge neighbors of the top hit when `includeRelated` is true.",
+          "category": "Memory",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "context": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Free-form description of the current reasoning context (what you are thinking about, what the user asked, what you need to recall)."
+              },
+              "activeEntityId": {
+                "description": "Optional PARA entity ID (proj_*, area_*, res_*) to scope the search.",
+                "type": "string"
+              },
+              "timeHint": {
+                "description": "Optional temporal hint: 'recent' biases toward newer memories, 'all' searches the full corpus.",
+                "type": "string",
+                "enum": [
+                  "recent",
+                  "all"
+                ]
+              },
+              "includeRelated": {
+                "description": "If true, also fetch 1-hop edge neighbors of the top hit's entity_id (strength > 0.2, top 20, sorted by strength).",
+                "type": "boolean"
+              },
+              "maxResults": {
+                "description": "Max primary hits (default 10).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "required": [
+              "context"
+            ]
+          }
+        },
+        {
+          "name": "list_sessions",
+          "description": "List your active sessions for inspection. Filter by type (daily/project/inbox/adhoc) or project ID. Returns an array of session metadata sorted by last-active descending. Use this to find a session ID before calling session_transcript or session_summary, or to give the user an overview of recent work.",
+          "category": "Sessions",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "Filter by session type: daily, project, inbox, or adhoc.",
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "project",
+                  "inbox",
+                  "adhoc"
+                ]
+              },
+              "projectId": {
+                "description": "Filter to sessions linked to a specific project ID.",
+                "type": "string"
+              },
+              "limit": {
+                "description": "Max sessions to return (default 20, max 50).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "session_transcript",
+          "description": "Read a session's message history, paginated. Returns metadata + an ordered window of messages (role, content, timestamp, tool-call count). Secrets in message content are auto-scrubbed. Use this when the user asks \"what did we talk about in session X\" or when you need the actual messages from a prior conversation. Returns null if no session matches.",
+          "category": "Sessions",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sessionId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The session ID (from list_sessions)."
+              },
+              "offset": {
+                "description": "Message offset for pagination (default 0).",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "limit": {
+                "description": "Max messages to return (default 20, max 100).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "sessionId"
+            ]
+          }
+        },
+        {
+          "name": "session_summary",
+          "description": "Get a quick summary of a session: metadata, first/last user message, message counts by role, and the top 10 tool names by usage. Cheaper than session_transcript when you only need a high-level recap. Returns null if no session matches.",
+          "category": "Sessions",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sessionId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The session ID (from list_sessions)."
+              }
+            },
+            "required": [
+              "sessionId"
+            ]
+          }
+        },
+        {
+          "name": "peek_session",
+          "description": "Snapshot a live session — current state, current tool, last 3 messages. Combines the in-memory registry (running/idle/blocked/completed + currentTool) with the last 3 messages from the DB. Use when the user asks about an in-flight session (\"how's X going?\") and you want the live status, not the full history. Cheaper than session_transcript and shows the registry's currentTool/state which session_transcript does not.",
+          "category": "Sessions",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sessionId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The session ID (from list_sessions) — matches both the registry key and session_index.id."
+              }
+            },
+            "required": [
+              "sessionId"
+            ]
+          }
+        },
+        {
+          "name": "cross_project_feed",
+          "description": "See recent activity across projects — tasks, sessions, and automations — as a unified, provenance-tagged timeline. Use when the user asks \"what's been happening\", \"what did we do this week\", \"what's running\", or to recall context across multiple projects.\n\nDefault scope is the CALLER'S CURRENT PROJECT (inferred from the active session). Pass scope='global' to widen to all projects, or pass an explicit projectIds[] to scope arbitrarily. Pagination via {limit, beforeTs} (timestamp cursor — stable under inserts).\n\nEach row carries a 'provenance' tag: 'user' (interactive), 'agent' (Orion or sub-agent), or 'cron' (background automation). Filter via provenanceFilter to focus on one stream.",
+          "category": "Sessions",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "projectIds": {
+                "description": "Explicit project ID list. When provided, OVERRIDES scope inference.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sinceTs": {
+                "description": "Only include rows with timestamp (epoch ms) >= sinceTs. Use for time-window queries.",
+                "type": "number"
+              },
+              "provenanceFilter": {
+                "description": "Filter to a single provenance: user (interactive), agent (delegated), cron (background).",
+                "type": "string",
+                "enum": [
+                  "user",
+                  "agent",
+                  "cron"
+                ]
+              },
+              "limit": {
+                "default": 20,
+                "description": "Max rows to return (default 20, max 100).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "scope": {
+                "default": "current",
+                "description": "'current' (default): scope to caller's project (inferred from registry). 'global': all projects.",
+                "type": "string",
+                "enum": [
+                  "current",
+                  "global"
+                ]
+              },
+              "beforeTs": {
+                "description": "Pagination cursor: only include rows with timestamp (epoch ms) < beforeTs.",
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "name": "manage_task_run",
+          "description": "Inspect and control background task runs (para_task_runs rows).\n\nActions:\n  • list    — list recent runs, optionally filtered by taskId / agentId / status.\n  • get     — fetch a single run by id with full metadata.\n  • cancel  — transition a queued/dispatched/running run to 'cancelled'. Terminal states (completed/failed/cancelled) are left unchanged.\n\nUse when the user asks \"what agents are running\", \"cancel that background task\",\n\"show me the transcript for run X\", or when auditing autopilot activity.",
+          "category": "Tasks",
+          "annotations": {
+            "readOnly": false,
+            "destructive": true,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "list",
+                  "get",
+                  "cancel"
+                ],
+                "description": "Which operation to perform."
+              },
+              "runId": {
+                "description": "Run id (required for get / cancel).",
+                "type": "string"
+              },
+              "taskId": {
+                "description": "Filter: runs for this task.",
+                "type": "string"
+              },
+              "agentId": {
+                "description": "Filter: runs for this agent.",
+                "type": "string"
+              },
+              "status": {
+                "description": "Filter: runs in this status.",
+                "type": "string",
+                "enum": [
+                  "queued",
+                  "dispatched",
+                  "running",
+                  "completed",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              "limit": {
+                "default": 20,
+                "description": "Max rows for list (default 20, max 100).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "create_task_comment",
+          "description": "Post a markdown comment on a task. Use when an agent needs to leave a\nnote or status update tied to a task (not a free-form chat message).\n\nParameters:\n  • taskId    — target task id (required).\n  • bodyMd    — markdown body (required). @user / @agent:slug mentions are\n                parsed automatically and written to the inbox.\n  • kind      — 'comment' (default) | 'status_change' | 'run_summary' | 'system'.\n  • taskRunId — optional; link the comment to a specific task run.\n\nNOTE: threading is not supported in v1 — every comment is top-level.",
+          "category": "Tasks",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "description": "FK to para_tasks(id)."
+              },
+              "bodyMd": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Markdown body. Redacted for secrets before persist."
+              },
+              "kind": {
+                "default": "comment",
+                "description": "Comment kind (defaults to 'comment').",
+                "type": "string",
+                "enum": [
+                  "comment",
+                  "status_change",
+                  "run_summary",
+                  "system"
+                ]
+              },
+              "taskRunId": {
+                "description": "Optional FK to para_task_runs(id).",
+                "type": "string"
+              }
+            },
+            "required": [
+              "taskId",
+              "bodyMd"
+            ]
+          }
+        },
+        {
+          "name": "spawn_session",
+          "description": "Delegate work to a new session. Use ONLY when the user has explicitly asked you to hand something off to another agent (e.g. \"have the email-drafter handle this\", \"ask the architect to plan that\"). The spawned session runs independently with its own context — it does NOT inherit the current conversation history. After spawning, briefly tell the user what you delegated and to whom; the session is visible in the Command Center rail. Returns {sessionId, conversationId, mode} for follow-up reference.\n\nprojectId defaults to the parent session's projectId if omitted (PARA scope inheritance). Pass an explicit projectId to redirect, or null to detach.\n\nCaps: max 5 concurrent active children per parent, max 10 spawns per parent per 60 seconds.",
+          "category": "Spawn",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "agentId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Which agent to run in the spawned session (e.g. 'email-drafter', 'architect'). Must be an installed agent."
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "description": "First user message for the spawned session. The agent receives this as if a user typed it. Be specific — the spawned agent has no context from this conversation."
+              },
+              "projectId": {
+                "description": "PARA project to scope the spawned session to. Defaults to the parent session's projectId.",
+                "type": "string"
+              },
+              "displayName": {
+                "description": "Human-readable name shown in the Command Center session rail. Defaults to '{agentId} • {HH:MM}'.",
+                "type": "string"
+              },
+              "mode": {
+                "description": "'background' (default): spawned session runs independently, you keep talking to the user. 'foreground': UI focus may shift to the spawned session.",
+                "type": "string",
+                "enum": [
+                  "foreground",
+                  "background"
+                ]
+              }
+            },
+            "required": [
+              "agentId",
+              "prompt"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "orion-tools",
+      "name": "orion-tools",
+      "kind": "internal",
+      "engine": "pi",
+      "namespace": "mcp__orion-tools__*",
+      "locked": false,
+      "description": "Fast local file operations and CLI delegation. In-process editing, reading, and writing of files without sandbox overhead, plus forking expensive analysis to gemini, codex, qwen, or claude. Runs in-process alongside the main agent.",
+      "tools": [
+        {
+          "name": "edit_file",
+          "description": "Edit an existing file using text replacement or line-based operations. Supports single edits, batch edits, and dry-run preview.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to the file to edit"
+              },
+              "mode": {
+                "description": "Edit mode: update (text replacement) or line (position-based). Default: update",
+                "type": "string",
+                "enum": [
+                  "update",
+                  "line"
+                ]
+              },
+              "oldText": {
+                "description": "Text to find and replace (update mode)",
+                "type": "string"
+              },
+              "newText": {
+                "description": "Replacement text (update mode)",
+                "type": "string"
+              },
+              "edits": {
+                "description": "Array of {oldText, newText} pairs for batch edits (update mode)",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "oldText": {
+                      "type": "string"
+                    },
+                    "newText": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ]
+                }
+              },
+              "replaceAll": {
+                "description": "Replace all occurrences, not just the first (update mode)",
+                "type": "boolean"
+              },
+              "operation": {
+                "description": "Line operation (line mode)",
+                "type": "string",
+                "enum": [
+                  "insert_before",
+                  "insert_after",
+                  "replace",
+                  "delete"
+                ]
+              },
+              "line": {
+                "description": "Target line number, 1-based (line mode)",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "end_line": {
+                "description": "End line for range operations (line mode)",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "text": {
+                "description": "Text to insert or use as replacement (line mode)",
+                "type": "string"
+              },
+              "dryRun": {
+                "description": "Preview changes without writing to disk",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "write_file",
+          "description": "Create a new file or overwrite an existing file. Optionally creates parent directories and can make timestamped backups.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to the file to create or overwrite"
+              },
+              "content": {
+                "type": "string",
+                "description": "File content to write"
+              },
+              "createDirectories": {
+                "description": "Create parent directories if they do not exist (default: true)",
+                "type": "boolean"
+              },
+              "backup": {
+                "description": "Create timestamped backup before overwriting an existing file",
+                "type": "boolean"
+              },
+              "encoding": {
+                "description": "File encoding (default: utf8)",
+                "type": "string",
+                "enum": [
+                  "utf8",
+                  "utf-8",
+                  "ascii",
+                  "latin1",
+                  "binary",
+                  "hex",
+                  "base64"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ]
+          }
+        },
+        {
+          "name": "read_file",
+          "description": "Read a single file with optional line-based pagination. Returns file content with metadata.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute path to the file to read"
+              },
+              "offset": {
+                "description": "Start reading from this line number (0-based)",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "limit": {
+                "description": "Maximum number of lines to read",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "read_many_files",
+          "description": "Read multiple files or directories at once. Supports glob patterns, content filtering, and depth limits.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "paths": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "description": "Array of file/directory paths to read, or a single path string"
+              },
+              "pattern": {
+                "description": "Glob pattern to filter files (e.g., \"*.ts\", \"*.{md,json}\")",
+                "type": "string"
+              },
+              "contentPattern": {
+                "description": "Regex pattern to filter files by content",
+                "type": "string"
+              },
+              "maxDepth": {
+                "description": "Maximum directory traversal depth (default: 3)",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "includeContent": {
+                "description": "Include file contents in results (default: true)",
+                "type": "boolean"
+              },
+              "maxFiles": {
+                "description": "Maximum number of files to return (default: 50)",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "paths"
+            ]
+          }
+        },
+        {
+          "name": "read_outline",
+          "description": "Parse a source file into a structured symbol outline (functions, classes, methods) with 0-based line offsets. Pair with read_file(offset, limit) for token-efficient navigation. Supports TypeScript, JavaScript, Python, Rust, Go, Java, C, C++, C#, Ruby.",
+          "category": "Files",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Absolute or project-relative path to source file"
+              },
+              "language": {
+                "description": "Optional language hint (e.g. 'typescript'); auto-detected from extension if omitted",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "context_cache",
+          "description": "Manage a session-scoped in-memory context cache. Pack files into a cache entry identified by session_id, then read/page through them, check status, release, or run TTL cleanup. Useful for large file sets that need to be referenced across multiple tool calls without re-reading them.",
+          "category": "Context",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "pack"
+                  },
+                  "patterns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "@file or glob patterns to pack into cache"
+                  },
+                  "session_id": {
+                    "description": "Optional explicit session id; auto-generated if omitted",
+                    "type": "string"
+                  },
+                  "ttl_ms": {
+                    "description": "TTL in ms (default: 30 min)",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "maxDepth": {
+                    "description": "Max directory traversal depth",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "includeExtensions": {
+                    "description": "Only include files with these extensions",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "excludePatterns": {
+                    "description": "Glob patterns to exclude",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "patterns"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "read"
+                  },
+                  "session_id": {
+                    "type": "string",
+                    "description": "Cache session id to read"
+                  },
+                  "offset": {
+                    "description": "Byte offset to start reading from (default: 0)",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "limit": {
+                    "description": "Max bytes to return (default: 64KB)",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "op",
+                  "session_id"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "status"
+                  },
+                  "session_id": {
+                    "description": "If set, returns per-session status; otherwise returns global cache status",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "op"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "release"
+                  },
+                  "session_id": {
+                    "type": "string",
+                    "description": "Cache session id to release"
+                  }
+                },
+                "required": [
+                  "op",
+                  "session_id"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "cleanup"
+                  }
+                },
+                "required": [
+                  "op"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_modules_by_depth",
+          "description": "Scan a project directory and organize modules by directory depth (deepest first). Respects .gitignore patterns and excludes common system directories. Useful for understanding project structure before generating documentation.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Root directory to scan (absolute or project-relative)"
+              },
+              "format": {
+                "description": "Output format: list (default), grouped by depth, or json",
+                "type": "string",
+                "enum": [
+                  "list",
+                  "grouped",
+                  "json"
+                ]
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "classify_folders",
+          "description": "Categorize folders by type for documentation generation: 'code' (contains source files), 'navigation' (subdirectories only), or 'skip' (empty/irrelevant). Accepts a directory path or piped output from get_modules_by_depth.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "description": "Single directory path to classify",
+                "type": "string"
+              },
+              "input": {
+                "description": "Piped output from get_modules_by_depth (line-delimited or JSON)",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "detect_changed_modules",
+          "description": "Find modules affected by recent git changes (staged, unstaged, or last commit) or files modified in the last 24 hours as a fallback. Useful for targeted documentation updates.",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Git repo / project root path"
+              },
+              "format": {
+                "description": "Output format: paths (default), list, or grouped",
+                "type": "string",
+                "enum": [
+                  "list",
+                  "grouped",
+                  "paths"
+                ]
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "session_manager",
+          "description": "Manage workflow session lifecycle (9 ops: init, list, read, write, update, archive, mkdir, delete, stats). Uses vault-aware paths via getCcwProjectPaths/getCcwProjectPathsForRead. NOTE: destructive:true — write/archive/delete/mkdir/update mutate vault filesystem. Key params per op: init(session_id, metadata?), list(location?, include_metadata?), read(session_id, content_type, path_params?), write(session_id, content_type, content, path_params?), update(session_id, content_type, content, path_params?), archive(session_id, update_status?), mkdir(session_id, dirs), delete(session_id, file_path?), stats(session_id?).",
+          "category": "Workflow",
+          "annotations": {
+            "readOnly": false,
+            "destructive": true,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "init",
+                  "list",
+                  "read",
+                  "write",
+                  "update",
+                  "archive",
+                  "mkdir",
+                  "delete",
+                  "stats"
+                ],
+                "description": "Session lifecycle operation: init | list | read | write | update | archive | mkdir | delete | stats"
+              },
+              "session_id": {
+                "description": "Session identifier. Required by init/read/write/update/archive/mkdir/delete; optional for stats; unused by list.",
+                "type": "string"
+              },
+              "content_type": {
+                "description": "Content type key for read / write / update.",
+                "type": "string"
+              },
+              "content": {
+                "description": "Content body (string or object) for write / update."
+              },
+              "path_params": {
+                "description": "Dynamic path parameters for read / write / update.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "metadata": {
+                "description": "Session metadata object (init).",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "location": {
+                "description": "Location filter for list (e.g. 'both').",
+                "type": "string"
+              },
+              "include_metadata": {
+                "description": "Include metadata in list results.",
+                "type": "boolean"
+              },
+              "dirs": {
+                "description": "Directories to create (mkdir).",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "update_status": {
+                "description": "Whether to update status on archive (default true).",
+                "type": "boolean"
+              },
+              "file_path": {
+                "description": "Relative file path to delete (delete).",
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        {
+          "name": "team_msg",
+          "description": "Send and manage messages on the team coordination bus. Supports log, read, list, status, delete, clear, broadcast, and get_state operations.",
+          "category": "Messaging",
+          "annotations": {
+            "readOnly": false,
+            "destructive": true,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "log",
+                  "read",
+                  "list",
+                  "status",
+                  "delete",
+                  "clear",
+                  "broadcast",
+                  "get_state"
+                ],
+                "description": "Operation to perform on the team message bus"
+              },
+              "session_id": {
+                "type": "string",
+                "maxLength": 100,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "description": "Team session identifier (letters, digits, '-' and '_' only)"
+              },
+              "from": {
+                "description": "Sender role name (required for log/broadcast)",
+                "type": "string"
+              },
+              "to": {
+                "description": "Recipient role name (default: \"coordinator\")",
+                "type": "string"
+              },
+              "type": {
+                "description": "Message type (default: \"message\")",
+                "type": "string"
+              },
+              "summary": {
+                "description": "Message summary (auto-generated if omitted)",
+                "type": "string"
+              },
+              "data": {
+                "description": "Arbitrary data payload",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "id": {
+                "description": "Message ID for read/delete operations (e.g., \"MSG-001\")",
+                "type": "string"
+              },
+              "last": {
+                "description": "Number of recent messages to return (default: 20)",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "role": {
+                "description": "Role name to get state for (omit for all roles)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "session_id"
+            ]
+          }
+        },
+        {
+          "name": "delegate_to_cli",
+          "description": "Start a background delegation to an external CLI tool (Gemini, Codex, Claude, Qwen). Returns immediately with a delegationId — the user will be notified via toast and inline result when the delegation completes. Use this instead of `orion delegate` for background tasks.",
+          "category": "Delegation",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string",
+                "enum": [
+                  "gemini",
+                  "codex",
+                  "claude",
+                  "qwen",
+                  "opencode"
+                ],
+                "description": "CLI tool to delegate to"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "The prompt to send to the CLI tool"
+              },
+              "mode": {
+                "description": "Execution mode (default: analysis)",
+                "type": "string",
+                "enum": [
+                  "analysis",
+                  "write"
+                ]
+              },
+              "model": {
+                "description": "Model override",
+                "type": "string"
+              },
+              "dir": {
+                "description": "Working directory for the CLI tool",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool",
+              "prompt"
+            ]
+          }
+        },
+        {
+          "name": "execute_cli_inprocess",
+          "description": "Run an external CLI tool in-process inside the sidecar, stream orionCliOutput events through Rust IPC, and return the final result envelope when execution completes.",
+          "category": "Delegation",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string",
+                "enum": [
+                  "gemini",
+                  "codex",
+                  "claude",
+                  "qwen",
+                  "opencode"
+                ],
+                "description": "CLI tool to execute in-process"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "The prompt to send to the CLI tool"
+              },
+              "mode": {
+                "description": "Execution mode (default: analysis)",
+                "type": "string",
+                "enum": [
+                  "analysis",
+                  "write",
+                  "review"
+                ]
+              },
+              "model": {
+                "description": "Model override",
+                "type": "string"
+              },
+              "dir": {
+                "description": "Working directory for the CLI tool",
+                "type": "string"
+              },
+              "includeDirs": {
+                "description": "Additional directories to include in context",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rule": {
+                "description": "Optional rule or constraint context",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool",
+              "prompt"
+            ]
+          }
+        },
+        {
+          "name": "cancel_delegation",
+          "description": "Cancel a running background CLI delegation by its delegationId.",
+          "category": "Delegation",
+          "annotations": {
+            "readOnly": false,
+            "destructive": true,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "delegationId": {
+                "type": "string",
+                "description": "The delegation ID to cancel (returned from delegate_to_cli)"
+              }
+            },
+            "required": [
+              "delegationId"
+            ]
+          }
+        },
+        {
+          "name": "check_delegations",
+          "description": "List all active background delegations with their status and elapsed time. Use when the user asks about delegation progress or you need to check if a delegation is still running.",
+          "category": "Delegation",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ]
+    },
+    {
+      "key": "canvas",
+      "name": "canvas",
+      "kind": "internal",
+      "engine": "pi",
+      "namespace": "mcp__canvas__*",
+      "locked": false,
+      "description": "Render and control the canvas panel — widgets, documents, sheets, and media — so the agent can show work visually beside the chat.",
+      "tools": [
+        {
+          "name": "canvas",
+          "description": "Unified canvas panel control. Use the \"action\" field to specify what to do.\n\nCanvas renders generated visual artifacts as sandboxed HTML/CSS/JS. Use semantic\nHTML, responsive CSS, accessible controls, and the active design-template guidance\nfrom your system context. Dashboards, reports, decks, timelines, forms, prototypes,\nand interactive visualizations all belong in the HTML lane.\n\nActions:\n\n1. html — Render HTML/CSS/JS in the canvas as a sandboxed artifact.\n   Required: html (string). Optional: title.\n   Return a complete, polished artifact. Inline CSS and JavaScript are supported,\n   along with the libraries provided by the Canvas HTML runtime.\n\n2. open_file — Open a file in Orion's canvas editor panel for visual display.\n   Required: filePath (absolute path).\n   Supported: .md, .html/.htm, .txt/.log, code files (.ts, .py, .rs, .json, etc.), .pdf, .csv/.tsv/.xlsx, .pptx, images (.png, .jpg, .svg), videos (.mp4, .mov), audio (.mp3, .wav, .flac).\n   Call directly with the absolute path — do NOT search first. For binary office formats (.xls, .docx, .doc, .ppt), suggest the system default app.\n\n3. close — Close the canvas editor panel. Unsaved changes are auto-saved.\n   No additional params needed.\n\n4. save_artifact — Save the current HTML artifact as a named gallery item.\n   Required: name (string). Optional: html, description, tags, projectId.\n\n5. list_artifacts — List saved canvas artifacts.\n   Optional: search (filter string), projectId.\n\n6. load_artifact — Load a saved HTML artifact by name or ID.\n   Required: nameOrId (string).\n\nTo enumerate media files that already exist in the vault (so you can embed them in an \"html\" artifact with a ready-to-use asset URL), use the separate \"list_media\" tool — do NOT guess or fabricate media file paths.",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "html",
+                  "open_file",
+                  "close",
+                  "save_artifact",
+                  "list_artifacts",
+                  "load_artifact"
+                ]
+              },
+              "title": {
+                "description": "Title for html or save_artifact",
+                "type": "string"
+              },
+              "html": {
+                "description": "Raw HTML content for the html action",
+                "type": "string"
+              },
+              "filePath": {
+                "description": "Absolute file path for open_file",
+                "type": "string"
+              },
+              "name": {
+                "description": "Artifact name for save_artifact",
+                "type": "string"
+              },
+              "description": {
+                "description": "Artifact description for save_artifact",
+                "type": "string"
+              },
+              "tags": {
+                "description": "Comma-separated tags for save_artifact",
+                "type": "string"
+              },
+              "projectId": {
+                "description": "Project ID for save_artifact or list_artifacts",
+                "type": "string"
+              },
+              "search": {
+                "description": "Search filter for list_artifacts",
+                "type": "string"
+              },
+              "nameOrId": {
+                "description": "Artifact name or ID for load_artifact",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "sheet_operation",
+          "description": "Perform an operation on the spreadsheet open in canvas.\n\nOperations:\n- get_data: Read rows. Params: range?, columns?, limit?, offset?, sheetName?\n- set_cell: Set a cell value (A1 notation). Params: cell, value, sheetName?\n- add_row: Append a row. Params: data (column→value map), sheetName?\n- delete_rows: Delete rows by indices or filter. Params: indices?, filter?, confirm?, sheetName?\n- query: Filter rows. Params: conditions[], columns?, sortBy?, sortOrder?, limit?, sheetName?\n\nOperators for query: eq, ne, gt, lt, gte, lte, contains, startsWith, endsWith",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": false,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "get_data",
+                  "set_cell",
+                  "add_row",
+                  "delete_rows",
+                  "query"
+                ]
+              },
+              "sheetName": {
+                "description": "Sheet name (defaults to active sheet)",
+                "type": "string"
+              },
+              "range": {
+                "description": "Cell range for get_data, e.g. \"A1:C10\"",
+                "type": "string"
+              },
+              "columns": {
+                "description": "Columns to include/return",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limit": {
+                "description": "Max rows to return",
+                "type": "number"
+              },
+              "offset": {
+                "description": "Row offset for pagination",
+                "type": "number"
+              },
+              "cell": {
+                "description": "Cell reference for set_cell, e.g. \"B3\"",
+                "type": "string"
+              },
+              "value": {
+                "description": "Value for set_cell (prefix \"=\" for formulas)",
+                "type": "string"
+              },
+              "data": {
+                "description": "Column→value map for add_row",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "indices": {
+                "description": "Row indices for delete_rows (0-based)",
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "filter": {
+                "description": "Filter for delete_rows",
+                "type": "object",
+                "properties": {
+                  "column": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "column",
+                  "value"
+                ]
+              },
+              "confirm": {
+                "description": "Required when deleting >50% of rows",
+                "type": "boolean"
+              },
+              "conditions": {
+                "description": "Filter conditions for query (ANDed)",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "column": {
+                      "type": "string"
+                    },
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        "eq",
+                        "ne",
+                        "gt",
+                        "lt",
+                        "gte",
+                        "lte",
+                        "contains",
+                        "startsWith",
+                        "endsWith"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "column",
+                    "operator",
+                    "value"
+                  ]
+                }
+              },
+              "sortBy": {
+                "description": "Sort column for query",
+                "type": "string"
+              },
+              "sortOrder": {
+                "description": "Sort direction for query",
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          }
+        },
+        {
+          "name": "social_preview",
+          "description": "Fetch metadata for a social media URL to use in an HTML Canvas artifact.\n\nSupports:\n- tweet: Fetch tweet data by ID (uses Twitter syndication API)\n- youtube: Fetch video metadata by ID (uses YouTube oEmbed)\n- opengraph: Fetch Open Graph metadata from any URL\n\nReturns structured metadata that can be rendered as semantic HTML.",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": true
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "tweet",
+                  "youtube",
+                  "opengraph"
+                ]
+              },
+              "id": {
+                "description": "Tweet ID or YouTube video ID",
+                "type": "string"
+              },
+              "url": {
+                "description": "Full URL for opengraph fetching",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        {
+          "name": "list_media",
+          "description": "List media files that already exist in the active vault (Resources/media).\n\nUse this BEFORE embedding any image/video/audio in an \"html\" canvas artifact —\nnever guess or fabricate a media path. Each returned item includes an \"assetUrl\"\nyou can drop directly into <img src=\"...\">, <video src=\"...\">, or <audio src=\"...\">.\n\nParams:\n- category: 'images' | 'videos' | 'audio' | 'all' (required)\n- query: optional case-insensitive filename substring filter (e.g. \"logo\")\n- limit: optional max items, default 50, hard cap 200\n\nReturns { items: [ { name, path, assetUrl, sizeBytes, mtime, mimeType } ] },\nsorted most-recently-modified first.",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "images",
+                  "videos",
+                  "audio",
+                  "all"
+                ],
+                "description": "Which media category to list. \"all\" walks images, videos, and audio."
+              },
+              "query": {
+                "description": "Optional case-insensitive substring to filter filenames by.",
+                "type": "string"
+              },
+              "limit": {
+                "default": 50,
+                "description": "Max items to return (default 50, hard cap 200).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            },
+            "required": [
+              "category"
+            ]
+          }
+        },
+        {
+          "name": "canvas_screenshot",
+          "description": "Capture a screenshot of the live canvas and save it to a temp PNG file.\n\nUse this AFTER you render to the canvas with the \"html\" action\nto SEE what you produced so you can critique and iterate. Returns:\n  { path, width, height, sizeBytes }\nwhere \"path\" is an absolute path to a real PNG on disk — Read that path to\nvisually inspect the rendered output. It does NOT return the image bytes inline\n(that would be expensive); always Read the returned path instead.\n\nNo parameters — it captures whatever is currently rendered in the canvas.",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "canvas_snapshot",
+          "description": "Get a structured snapshot of the current canvas state (what is open right now).\n\nUse this to inspect what is currently rendered in the canvas WITHOUT a visual\ncapture — it is the cheap, structural diagnostic counterpart to canvas_screenshot\n(which is the expensive visual proof). Returns:\n  {\n    tabs: [{ id, mode, filePath, contentType, htmlContentLength }],\n    activeTabId,\n    dimensions,      // { width, height } of the canvas, or null\n    scrollPosition   // { x, y } of the canvas scroll, or null\n  }\nwhere each tab describes an open canvas tab: its mode (htmlpreview, code,\ndocument, …), backing file path, content type, and the length of its in-memory HTML\ncontent (0 when none). Call this to answer\n\"what is currently in the canvas?\" before deciding what to render or change.\n\nNo parameters — it reports whatever is currently open in the canvas.",
+          "category": "Canvas",
+          "annotations": {
+            "readOnly": true,
+            "destructive": false,
+            "openWorld": false
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}

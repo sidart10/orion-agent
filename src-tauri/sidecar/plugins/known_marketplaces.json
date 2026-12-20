@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "marketplaces": {
+    "orion-official": {
+      "repo": "sidart10/orion-marketplace",
+      "description": "Official Orion marketplace — curated plugins and skills",
+      "default": true
+    }
+  }
+}

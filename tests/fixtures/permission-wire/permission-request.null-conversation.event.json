@@ -1,0 +1,16 @@
+{
+  "type": "permissionRequest",
+  "id": "req-2",
+  "requestId": "perm-2",
+  "toolId": null,
+  "toolName": "Bash",
+  "toolKey": "builtin::Bash",
+  "serverName": null,
+  "projectPath": null,
+  "accessMode": "unrestricted",
+  "input": { "command": "ls" },
+  "dangerLevel": "low",
+  "dangerPatterns": [],
+  "conversationId": null,
+  "resourceObligations": null
+}

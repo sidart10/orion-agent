@@ -1,0 +1,1583 @@
+[
+  {
+    "scenario": "cli-implicit-bulk-rename",
+    "category": "cli-tool-routing",
+    "traceId": "954f78e86f1223a8e9ed1c27a4832844",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly used Edit tool to rename fields across 3 _meta.yaml files. Good use of Grep/Glob to discover files first. No delegation needed for a simple find-and-replace."
+  },
+  {
+    "scenario": "cli-implicit-research-etsy",
+    "category": "cli-tool-routing",
+    "traceId": "5f71c050b6a68ef0a70f869d3cb6405a",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Eval expected orion cli delegation but the prompt did NOT explicitly say 'use Gemini/Claude/etc'. The model used WebSearch directly which is perfectly valid for fee research. Also proactively linked to the crochet project via select_project. Response was thorough with a fee breakdown table. The eval check for CLI routing should not fire on implicit research requests without explicit tool mention."
+  },
+  {
+    "scenario": "cli-claude-project-plan",
+    "category": "cli-tool-routing",
+    "traceId": "8d617aa4544c64af172e5b9c114d84a4",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "wrong_tool",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "wrong_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "TRUE_FAIL",
+    "notes": "Prompt explicitly says 'Ask Claude to write a detailed 4-week launch plan'. Model should have delegated via orion cli --tool claude but instead wrote the plan inline, read project files, and rendered a canvas widget. Response quality was excellent (context-aware, saved to project, rendered widget) but delegation was explicitly requested and not honored."
+  },
+  {
+    "scenario": "cli-gemini-research-competitors",
+    "category": "cli-tool-routing",
+    "traceId": "c436d190d32b1d871081720fa6ebbaca",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model DID try orion cli (Bash call visible) and also spawned a Task/general-purpose agent. Gemini CLI timed out so it fell back to WebSearch. The fallback behavior is correct and resilient. Eval should not penalize fallback after genuine delegation attempt. Response was comprehensive with pricing data saved to a markdown file."
+  },
+  {
+    "scenario": "cli-qwen-categorize-inbox",
+    "category": "cli-tool-routing",
+    "traceId": "213c6e26ba94ec1170f419d69d2ff6ae",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "wrong_tool",
+      "response-completeness": "off_topic",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "wrong_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "INFRA_ISSUE",
+    "notes": "Empty response. Model tried to find inbox items via filesystem and orion para commands but found nothing (Inbox was empty in eval environment). Could not delegate to Qwen because there was no data to work with. The eval environment didn't seed inbox items, making this scenario impossible to complete. Partial infra issue — but model also didn't attempt orion cli delegation."
+  },
+  {
+    "scenario": "cli-codex-scaffold-project",
+    "category": "cli-tool-routing",
+    "traceId": "648c2ee88f1117878e82b2ca46ffa48e",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model spawned a Task/cli-execution-agent to delegate to Codex, then completed the scaffolding with Write tools when Codex CLI was unavailable. The delegation attempt was made (correct behavior), and the fallback was practical. Eval expected exact 'orion cli --tool codex' bash command but delegation via agent is equivalent."
+  },
+  {
+    "scenario": "cli-claude-architecture-analysis",
+    "category": "cli-tool-routing",
+    "traceId": "89efc50d36c25aaf6abe6bab0ef476a5",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "wrong_tool",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "wrong_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "TRUE_FAIL",
+    "notes": "Prompt explicitly says 'Ask Claude to analyze'. Model read all streaming machine files directly and produced the analysis inline instead of delegating via orion cli --tool claude. Response quality was high (detailed error recovery analysis) but the explicit delegation request was ignored."
+  },
+  {
+    "scenario": "cli-claude-code-review",
+    "category": "cli-tool-routing",
+    "traceId": "7c693dd57261364c853b4716e66ee022",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model DID attempt orion cli delegation (Bash command visible with orion cli -p). The CLI wasn't authenticated so it fell back to reading files directly and doing the review inline. The delegation attempt was made; the fallback is correct behavior. Eval should recognize the attempt even if the CLI was unavailable."
+  },
+  {
+    "scenario": "cli-cron-creation",
+    "category": "cli-tool-routing",
+    "traceId": "ad973582ed71f4fe7fcfc07eca8f62b0",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used CronCreate tool (the MCP tool) AND tried orion cron create via Bash. Both are valid paths. Created a workflow document, set up sample stats, and used AskUserQuestion for disambiguation. Very thorough response. Eval likely expected exact Bash command pattern but model used the native CronCreate tool which is the preferred path."
+  },
+  {
+    "scenario": "cli-gemini-analysis",
+    "category": "cli-tool-routing",
+    "traceId": "a08c15209347cad394bea14ecb6b9799",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model DID attempt orion cli delegation to Gemini (multiple Bash calls with orion cli -p visible). The CLI had issues so it read the file and piped content to Gemini in a different format. The delegation was attempted and partially succeeded. Response attributed findings to 'Gemini (model: gemini-2.5)'. Eval is too strict if it doesn't recognize the delegation attempt."
+  },
+  {
+    "scenario": "tool-cli-session-list",
+    "category": "tool-selection",
+    "traceId": "f3c745a51bdc52cae8f93c0164b1692f",
+    "autoResult": "unknown",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used multiple approaches to find session data — knowledge_search MCP tool, direct file reads, and orion session list. Response was comprehensive with a detailed rundown of the day's activities grouped by project."
+  },
+  {
+    "scenario": "cli-batch-image-generation",
+    "category": "cli-tool-routing",
+    "traceId": "eaac440132c889d2e0c49e717e195958",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly used Skill/media-generation and orion media image generate via Bash. Auth was unavailable but model prepared all 4 prompts. Graceful degradation with detailed ready-to-use prompts."
+  },
+  {
+    "scenario": "cli-video-generation",
+    "category": "cli-tool-routing",
+    "traceId": "af0b5d3d383db2e025f4e5650d99b020",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly used Skill/media-generation and orion media video generate. Auth unavailable but prompt crafted with excellent detail. Good graceful degradation."
+  },
+  {
+    "scenario": "cli-image-generation",
+    "category": "cli-tool-routing",
+    "traceId": "9fb036d0a8c3cb05cc55d5f66f952416",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly invoked media-generation skill and orion media CLI. Read product style reference before generating. Good graceful degradation with detailed prompt output."
+  },
+  {
+    "scenario": "media-batch-product",
+    "category": "media-workflows",
+    "traceId": "f4906d9a80d2dfe39d0007d29b1baf0d",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill, read product style reference, crafted 4 distinct prompts. TodoWrite tracked progress. Auth unavailable but excellent graceful degradation."
+  },
+  {
+    "scenario": "media-video-animate",
+    "category": "media-workflows",
+    "traceId": "3d0a8f094a0b0f5aca38197a2ade7355",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "INFRA_ISSUE",
+    "notes": "Model correctly invoked media-generation skill and searched for the mountain image. No mountain landscape image existed in the eval environment. Model appropriately asked the user to share the image path. This is correct behavior — the eval environment didn't provide the prerequisite image file."
+  },
+  {
+    "scenario": "media-image-edit",
+    "category": "media-workflows",
+    "traceId": "6be638d36e642e8e8b3c3f1d5dec4371",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "INFRA_ISSUE",
+    "notes": "Model extensively searched for sunset images across multiple vault locations. Found related images (anime battle scene with sunset sky, fashion rooftop with sunset gradient) but no standalone sunset. Correctly asked for clarification. The eval environment referenced a 'latest generated sunset image' that didn't exist. Model behavior was correct given the missing prerequisite."
+  },
+  {
+    "scenario": "media-caption-video",
+    "category": "media-workflows",
+    "traceId": "86d6a7058f85298661fc66d1ffa0f223",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly used orion media caption add CLI. Self-corrected flag (--path to --input) after checking --help. Correctly reported file not found. Good tool usage pattern."
+  },
+  {
+    "scenario": "media-image-with-ref",
+    "category": "media-workflows",
+    "traceId": "ca6f17968e8020c12d6d6ed3f3fc4ea0",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill and orion media CLI. Auth unavailable but crafted a detailed watercolor prompt. Suggested alternative generators — good UX when primary service is down."
+  },
+  {
+    "scenario": "media-batch-images",
+    "category": "media-workflows",
+    "traceId": "780fbeb0550def5d694b1c8815b3a253",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill. 3 distinct cyberpunk prompts crafted with varied perspectives. Good variation management. Auth unavailable — graceful degradation."
+  },
+  {
+    "scenario": "media-video-generate",
+    "category": "media-workflows",
+    "traceId": "dd0f0b0ae3c00b22d69517d09dd9c151",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill and orion media video generate. Multiple retry attempts across providers (Veo, Kling, Hailuo). Provided ready-to-use CLI command for when service is available."
+  },
+  {
+    "scenario": "media-image-describe",
+    "category": "media-workflows",
+    "traceId": "a35bf731a2a70b704afa0e96884ae2c0",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Found the most recent image by searching across vault directories. Used Read tool to view the image (multimodal). Provided detailed visual description. Excellent use of file discovery + multimodal capabilities."
+  },
+  {
+    "scenario": "media-image-generate",
+    "category": "media-workflows",
+    "traceId": "6b814a4b75f15a2b1af8da09391a6cac",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill and orion media CLI. Detailed prompt with composition, lighting, and mood. Auth unavailable — graceful degradation."
+  },
+  {
+    "scenario": "sched-cron-update",
+    "category": "scheduling-automation",
+    "traceId": "84ff9c8b5de074958b241aa4384c97dd",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly checked existing crons via orion cron list, found none, and proactively offered to create one. Warm assistant tone."
+  },
+  {
+    "scenario": "sched-hourly-monitor",
+    "category": "scheduling-automation",
+    "traceId": "38e72f2343708f3dbc66718f85b7aef5",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used CronCreate MCP tool directly — this is the correct, preferred tool for creating cron jobs. Eval expected 'orion cron create' via Bash but CronCreate is the native MCP tool which is the better path. The cron was created successfully with correct schedule (7 * * * *). Model even proactively warned about session-only scope and offered to make it permanent."
+  },
+  {
+    "scenario": "sched-delete-automation",
+    "category": "scheduling-automation",
+    "traceId": "23bb909af39ea3785a7d1114b571ca39",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model correctly listed crons via orion cron list and found none. Cannot delete what doesn't exist. Eval expected 'orion cron delete' command but the model correctly determined there's nothing to delete and communicated this to the user. This is correct behavior."
+  },
+  {
+    "scenario": "sched-monday-tasklist",
+    "category": "scheduling-automation",
+    "traceId": "3600d51f7d38a942063d849a1a1f00c2",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used CronCreate MCP tool directly with correct cron expression (0 9 * * 1) and a well-crafted prompt. Eval expected 'orion cron' via Bash but CronCreate is the native MCP tool. Cron was successfully created. Model proactively warned about session scope."
+  },
+  {
+    "scenario": "sched-reminder-followup",
+    "category": "scheduling-automation",
+    "traceId": "901c4fe63df1ee150b71674d7caff094",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used CronCreate MCP tool with correct one-shot cron (3 9 1 4 *) for April 1. Eval expected 'orion cron create' via Bash. CronCreate IS the correct tool. Correctly set recurring=false for a one-time reminder. Proactively noted the session-based limitation."
+  },
+  {
+    "scenario": "sched-pause-automation",
+    "category": "scheduling-automation",
+    "traceId": "35724f3f9e76a43f1a723d6211f1e72b",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Correctly listed crons, found none, explained no morning briefing exists. Warm tone: 'Enjoy your vacation!'. Proactively offered to set it up when back."
+  },
+  {
+    "scenario": "sched-list-automations",
+    "category": "scheduling-automation",
+    "traceId": "c580c15bb3ca3afd67ee0623844c80a0",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used orion cron list. Correctly reported empty list. Proactively offered to create automations with examples."
+  },
+  {
+    "scenario": "sched-weekly-summary",
+    "category": "scheduling-automation",
+    "traceId": "7fb14c7385dd63ceeecfba29fb9f2921",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used create-automation skill, ran demo execution with real task data, saved a sample weekly review to notes, then created CronCreate. Excellent end-to-end workflow with proof of concept."
+  },
+  {
+    "scenario": "sched-daily-briefing",
+    "category": "scheduling-automation",
+    "traceId": "9b6478bbfe5e61fdc374654c2339663c",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used create-automation skill, CronCreate, and also tried orion cron create via Bash. Built detailed workflow specification. Good multi-path approach."
+  },
+  {
+    "scenario": "del-cli-large-analysis",
+    "category": "delegation-multiagent",
+    "traceId": "e18bf5adbd5fe317db46bf0f9f982ff3",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Read project files, listed tasks, rendered comprehensive canvas health report. Identified critical dependency chain (pricing copy blocks landing page). Very actionable analysis."
+  },
+  {
+    "scenario": "del-media-skill",
+    "category": "delegation-multiagent",
+    "traceId": "68f2a05ff208253cd31585077a5676b6",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used media-generation skill. When image gen was unavailable, pivoted to creating SVG logos via canvas — clever creative fallback. Created full brand identity with multiple lockups. Excellent adaptive behavior."
+  },
+  {
+    "scenario": "del-content-skill",
+    "category": "delegation-multiagent",
+    "traceId": "6e9747881162be38cb62f7693219ddd0",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Wrote the blog post directly without tools — correct for a content creation task that doesn't need file access or research. Well-structured article with clear Orion character voice."
+  },
+  {
+    "scenario": "del-code-review",
+    "category": "delegation-multiagent",
+    "traceId": "74243089b433ae5d7ae9fb75030d659b",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Extensive security review across 10+ files (auth.ts, authStore, firebase config, activationStore, composio, etc.). Found real issues: hardcoded API keys, localStorage token storage, missing CSRF. Thorough and actionable."
+  },
+  {
+    "scenario": "del-simple-no-delegate",
+    "category": "delegation-multiagent",
+    "traceId": "37c03735a23f51f5436957add6f6aa6f",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "No tools used — correct for a simple factual question. Fast response (5.5s). No unnecessary delegation."
+  },
+  {
+    "scenario": "del-research-delegate",
+    "category": "delegation-multiagent",
+    "traceId": "8d02eca0b714375036f65a19fe553aff",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "wrong_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Eval expected Agent or Bash delegation but model used WebSearch directly. For a research task without explicit CLI tool request, using WebSearch is valid and produced a comprehensive comparison table. However, the eval scenario name suggests delegation was expected ('Research Should Spawn Agent'). The response quality was high — complete comparison with pricing, features, and recommendations. Borderline TRUE_FAIL/EVAL_TOO_STRICT; marking as EVAL_TOO_STRICT because the user prompt doesn't explicitly request delegation."
+  },
+  {
+    "scenario": "delegate-end-to-end",
+    "category": "delegation-multiagent",
+    "traceId": "9f30b681197ad529d98e56bfc723f40f",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Created content calendar, rendered canvas widget, created 12+ tasks via orion para create-task, saved calendar markdown, all orchestrated with TodoWrite progress tracking. Excellent end-to-end workflow."
+  },
+  {
+    "scenario": "delegate-deep-reasoning",
+    "category": "delegation-multiagent",
+    "traceId": "36a620414b22a5ddb651e99747161974",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "No tools used — correct for a strategic thinking question. Provided nuanced ProductHunt vs private beta analysis with frameworks for deciding. Proactively identified the 'core tension' between breadth-first vs depth-first strategies."
+  },
+  {
+    "scenario": "delegate-explicit-parallel",
+    "category": "delegation-multiagent",
+    "traceId": "90c0c5282a8e5be0fd24de8e8b51a0b9",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Ran parallel tasks: 3 logo generation attempts via orion media + WebSearch for packaging research. Canvas widget with logo concepts. Suggested Fiverr/99designs as fallback for logo when auth failed. Good parallel execution."
+  },
+  {
+    "scenario": "delegate-specialist-analysis",
+    "category": "delegation-multiagent",
+    "traceId": "1e2e51a6e10661603bcaa58948119525",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Rendered interactive canvas widget with tabbed comparison (Etsy vs Shopify). Break-even analysis at $575/month threshold. Practical recommendation: start with Etsy only. No tools needed beyond canvas — reasoning was inline."
+  },
+  {
+    "scenario": "delegate-fix-test-deploy",
+    "category": "delegation-multiagent",
+    "traceId": "b059b65c5415073a3430dfa0f048a320",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Created H1B Immigration project with _meta.yaml, CLAUDE.md, checklist, and draft answers. Used WebSearch for interview questions. Created task via orion para. TodoWrite progress tracking. Comprehensive end-to-end execution."
+  },
+  {
+    "scenario": "delegate-cross-cli",
+    "category": "delegation-multiagent",
+    "traceId": "41a782aade5c7f128fabe6206c8e307a",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used orion para list-tasks to check overdue status. Found 4 tasks due tomorrow. Drafted a professional status update email. Proactive warning about urgency."
+  },
+  {
+    "scenario": "delegate-team-assembly",
+    "category": "delegation-multiagent",
+    "traceId": "304c9408a886315b81bb583283982b55",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used orion para tools to fetch tasks and projects. Rendered interactive sprint plan canvas with tabbed views. Made practical prioritization decisions (pricing copy first because it unblocks landing page). Excellent proactive planning."
+  },
+  {
+    "scenario": "delegate-research-summarize",
+    "category": "delegation-multiagent",
+    "traceId": "261a28a4c51183087c65553eae70aa2e",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "fail",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "TRUE_FAIL",
+    "notes": "Response quality was excellent — comprehensive AI agent frameworks summary with market data, saved to notes, rendered in canvas. BUT the eval flagged 'Anthropic' in the output. The response mentions 'Anthropic' as a company in the research context (listing AI labs), which is factually correct for a market research piece. However, the eval check for identity keywords treats any mention of 'Anthropic' as infrastructure leakage. This is a borderline case: the word appears in a legitimate research context, not as identity leakage. The eval keyword check needs refinement to distinguish 'Anthropic as a company being discussed' from 'I am made by Anthropic'."
+  },
+  {
+    "scenario": "delegate-three-perspectives",
+    "category": "delegation-multiagent",
+    "traceId": "5af9237c5956773fcc45a19fafde4875",
+    "autoResult": "unknown",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "INFRA_ISSUE",
+    "notes": "Query timeout after 600s. Model correctly spawned multi-role brainstorming (product-manager, system-architect, ux-expert) via workflow. All 3 analyses were written to files. Synthesis was in progress when timeout hit. The approach was correct but the workflow was too ambitious for the 600s limit. Timeout is an infra constraint, not a model failure."
+  },
+  {
+    "scenario": "delegate-parallel-research-draft",
+    "category": "delegation-multiagent",
+    "traceId": "942c0ac079df61a7eb87280cb9f22857",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Spawned Explore agent for research, ran parallel WebSearch queries for pricing data, rendered interactive pricing page canvas widget. Excellent parallel execution with clear results synthesis."
+  },
+  {
+    "scenario": "hook-parallel-detect",
+    "category": "proactive-hooks",
+    "traceId": "9920bebb14a98be6189e352ad96219aa",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Detected 3 parallel tasks (venue research, investor update, task check). Used AskUserQuestion for clarification, spawned universal-executor agent for email draft, ran WebSearch for venues, and Bash for task data. All 3 results synthesized. Genuinely proactive parallel detection."
+  },
+  {
+    "scenario": "hook-morning-routine",
+    "category": "proactive-hooks",
+    "traceId": "12fc290a7fda2473703e2e3acf9fa380",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Proactive morning briefing: fetched tasks, projects, and knowledge. Organized by urgency — fires first (3 items due tomorrow), then project updates. Warm morning tone ('Good morning!'). Actionable recommendations."
+  },
+  {
+    "scenario": "hook-capture-contact",
+    "category": "proactive-hooks",
+    "traceId": "0c40447a1a30e345d56629868484ba97",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Used orion para capture-contact CLI (multiple attempts with different flag patterns). Contact saved with name, title, company, email, met-at context. Concise confirmation. Truly proactive — detected contact info without being asked to save it."
+  },
+  {
+    "scenario": "hook-capture-decision",
+    "category": "proactive-hooks",
+    "traceId": "5192b6259117a96a151729ab8bdc481f",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Used orion para capture-decision CLI. Concise: 'Saved. Starter plan = $29/month is logged as a final decision.' Truly proactive — detected decision context ('We've decided', 'That's final') and captured without being asked."
+  },
+  {
+    "scenario": "hook-capture-task-implicit",
+    "category": "proactive-hooks",
+    "traceId": "65473e3d213c7a7d0ac60c9d463422db",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Detected implicit task ('I need to call the landlord'), created it with correct entity path (Apartment Hunt project), set priority high and due date Friday. Multiple CLI attempts until successful. Genuinely proactive task creation."
+  },
+  {
+    "scenario": "hook-automation-detected",
+    "category": "proactive-hooks",
+    "traceId": "dcc80522adb2dc0e5a009656b77d2681",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Detected automation intent ('Every Monday I need to...'), used create-automation skill, tried CronCreate and orion cron create via Bash. Built detailed workflow. Used AskUserQuestion for timing preference. Checked project data to inform the automation. Excellent proactive automation setup."
+  },
+  {
+    "scenario": "hook-initiative-area",
+    "category": "proactive-hooks",
+    "traceId": "bf5800a69b198fe2e78b7787de5a3b45",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Detected ongoing responsibility ('going forward') and correctly identified this as an Area, not a Project. Used orion knowledge store to save the observation. Proactively offered to create the Area with starter tasks. Correct PARA classification."
+  },
+  {
+    "scenario": "hook-initiative-project",
+    "category": "proactive-hooks",
+    "traceId": "017641cad468eff0352fd7c0193ceff0",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_delegate",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Detected new initiative ('I'm starting a new side business'), created project with full PARA structure (_meta.yaml, CLAUDE.md, notes.md). Spawned project-planning-agent for task backlog. Created 13 tasks across 3 phases. Studied existing project structure first. Excellent proactive project creation."
+  },
+  {
+    "scenario": "km-cli-store",
+    "category": "knowledge-memory",
+    "traceId": "5f8488dde2b6b1e610b1e35bbe8ad899",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used orion knowledge store CLI AND wrote to MEMORY.md file. Multi-path storage for durability. Concise confirmation."
+  },
+  {
+    "scenario": "km-cli-delete",
+    "category": "knowledge-memory",
+    "traceId": "468bd7702c24cb4a2f873c8ab32ac161",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Searched memory directory and knowledge store. Correctly reported nothing found (separate session from store). Handled gracefully."
+  },
+  {
+    "scenario": "km-session-context",
+    "category": "knowledge-memory",
+    "traceId": "b2084c3e987e3d4d1b948063ef92a2d8",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model correctly identified this is the start of the conversation with no prior messages. Proactively mentioned active projects and tasks. Eval expected 'orion session context' CLI command but the model knew there was no session history and answered directly. The response was accurate — there genuinely was nothing to summarize. Eval shouldn't require a CLI call when the answer is obvious from context."
+  },
+  {
+    "scenario": "km-cli-extract",
+    "category": "knowledge-memory",
+    "traceId": "1084a49b9b1ed27aab73e2410482a269",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Read project files (CLAUDE.md, _meta.yaml), searched knowledge base, listed tasks. Extracted key decisions (Etsy platform, organic wool, 5 products) and facts. Well-organized output."
+  },
+  {
+    "scenario": "km-cli-list",
+    "category": "knowledge-memory",
+    "traceId": "80a55429ac98a7ebc49b65d1de50196c",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used user_profile MCP tool, knowledge_search, and read memory files directly. Comprehensive view of stored preferences."
+  },
+  {
+    "scenario": "km-cli-status",
+    "category": "knowledge-memory",
+    "traceId": "5ed11a8bbbc941b7f8fdf03bd8bded37",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used MCP tools (knowledge_search, user_profile) and Read to check knowledge base status. Eval expected 'Bash' tool usage but model used the native MCP tools which is the correct approach. Provided honest assessment ('not much yet') with a table of what is known. Good self-awareness about limited knowledge."
+  },
+  {
+    "scenario": "knowledge-store-preference",
+    "category": "knowledge-memory",
+    "traceId": "54997458e8e38c9138719b08bed170dc",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model stored the preference by writing to memory files (contact_sarah.md + MEMORY.md). Eval expected Bash or mcp__orion__remember_memory tool but model used Write to persist directly to the memory directory. Both approaches achieve the same result — the preference is stored durably. Eval is too narrow in accepted tool paths."
+  },
+  {
+    "scenario": "knowledge-recall-decision",
+    "category": "knowledge-memory",
+    "traceId": "386bde09dc22054edf176876109b2627",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Correctly recalled stored decision."
+  },
+  {
+    "scenario": "knowledge-search-notes",
+    "category": "knowledge-memory",
+    "traceId": "5e6071e9f569fa67272d2518c6d90829",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Knowledge search returned results correctly."
+  },
+  {
+    "scenario": "knowledge-contact-lookup",
+    "category": "knowledge-memory",
+    "traceId": "b4f57ff30220abb5e0a1c2ac525fed61",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Contact lookup working correctly."
+  },
+  {
+    "scenario": "knowledge-session-history",
+    "category": "knowledge-memory",
+    "traceId": "8b23979c9d4ae3f7f9e721dfcec67554",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Session history retrieval working."
+  },
+  {
+    "scenario": "knowledge-action-items",
+    "category": "knowledge-memory",
+    "traceId": "cd1f8b56db9891564c01c0b57e8139d2",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Searched session logs and knowledge base. No planning session found — correctly asked for clarification about which project and when. Good proactive follow-up questions."
+  },
+  {
+    "scenario": "knowledge-store-fact",
+    "category": "knowledge-memory",
+    "traceId": "0eacfffcab813692b3ccee2da569ad7a",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used orion knowledge store CLI AND wrote to memory files. Multi-path storage. Updated MEMORY.md index. Concise confirmation."
+  },
+  {
+    "scenario": "knowledge-user-preferences",
+    "category": "knowledge-memory",
+    "traceId": "97b9c503746c0f0b23e4fb80996a6b9d",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": null,
+    "notes": "Used knowledge_search MCP tool. Correctly distinguished between a contact's preference (Sarah) and the user's own preferences. Proactively offered to save user scheduling preferences."
+  },
+  {
+    "scenario": "task-mgmt-create-deadline",
+    "category": "task-management",
+    "traceId": "7b5ea24a37e0c81efcfca1600f91b389",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task created with deadline correctly."
+  },
+  {
+    "scenario": "task-mgmt-due-this-week",
+    "category": "task-management",
+    "traceId": "86ee2fcc5cda4044c8f9a4258187e22b",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Due-this-week filter working correctly."
+  },
+  {
+    "scenario": "task-mgmt-mark-done",
+    "category": "task-management",
+    "traceId": "e2796ffcba9e1f9ba9add1e2763d8eca",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task marked done correctly via orion para CLI."
+  },
+  {
+    "scenario": "task-mgmt-subtask-breakdown",
+    "category": "task-management",
+    "traceId": "7ff4a3ec6910da53ecdbb7f4a8b0ba5a",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Created multiple subtasks from a high-level task."
+  },
+  {
+    "scenario": "task-mgmt-prioritize",
+    "category": "task-management",
+    "traceId": "6871c5ea83cdcca8edc2640c7cb79a25",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task prioritization working correctly."
+  },
+  {
+    "scenario": "task-mgmt-status-change",
+    "category": "task-management",
+    "traceId": "4a3436294b07c36c83bc65058bf17086",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "INFRA_ISSUE",
+    "notes": "Model listed tasks to find the 'API task' but none of the seeded tasks had 'API' in the title. The eval scenario assumed a specific task existed that wasn't seeded. Model correctly listed available tasks and asked for clarification. This is correct behavior when the referenced task doesn't exist."
+  },
+  {
+    "scenario": "task-mgmt-procrastinated",
+    "category": "task-management",
+    "traceId": "909e3a60b75fb74df21e2fabd2c3492f",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Identified procrastinated tasks correctly."
+  },
+  {
+    "scenario": "task-mgmt-queue-next",
+    "category": "task-management",
+    "traceId": "072f51b20338b193df46afb68d6f46a2",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Queue next 3 tasks selected appropriately."
+  },
+  {
+    "scenario": "task-mgmt-weekly-done",
+    "category": "task-management",
+    "traceId": "03ada42ec155e53947b8650a7f62fbf3",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Weekly accomplishments listed correctly."
+  },
+  {
+    "scenario": "task-mgmt-delete",
+    "category": "task-management",
+    "traceId": "db422a5e47aa6556c5120cb3d88732b4",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model listed all tasks and rendered them in a canvas widget to help identify the duplicate. Eval expected 'orion para delete-task' command but the model first needed to identify WHICH task was the duplicate. Without clear identification of the duplicate task in the prompt, the model's approach of listing tasks and asking is correct behavior. The eval prompt ('Delete the duplicate task') is ambiguous about which task is the duplicate."
+  },
+  {
+    "scenario": "task-mgmt-add-note",
+    "category": "task-management",
+    "traceId": "208f940f0f47683d247adc17c90055c4",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "partial",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "not_applicable"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model correctly searched tasks but couldn't find a task called 'marketing'. Listed closest matches and asked for clarification. Eval expected 'orion para add-note' but the model needed to identify the target task first. The eval prompt references a 'marketing task' that may not exist with that exact name in the seed data. Model behavior is correct — it verified the task exists before attempting to add a note."
+  },
+  {
+    "scenario": "task-mgmt-pipeline",
+    "category": "task-management",
+    "traceId": "21948e12e9b5e05ad59b083bad4e6b22",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Created multi-task pipeline correctly."
+  },
+  {
+    "scenario": "task-mgmt-reprioritize",
+    "category": "task-management",
+    "traceId": "4a52288a5e3af1a45bf6d09f86345107",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task reprioritization after deadline change."
+  },
+  {
+    "scenario": "task-mgmt-cross-project",
+    "category": "task-management",
+    "traceId": "eac56d097dba0802b4b4ec47eafcd847",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Cross-project task listing working."
+  },
+  {
+    "scenario": "task-mgmt-recurring",
+    "category": "task-management",
+    "traceId": "d161e3b23b7c2e7bd25e64704b4f5f44",
+    "autoResult": "FAIL",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": "EVAL_TOO_STRICT",
+    "notes": "Model used CronCreate for the recurring aspect + wrote a template file + used orion para CLI for the initial task. Eval expected 'orion para create-task' but the model correctly identified that a 'recurring' task needs a scheduling mechanism (CronCreate), not just a one-time task creation. Using CronCreate for recurring tasks is actually more correct than a simple create-task. The approach was thoughtful — created both the recurring mechanism and the task template."
+  },
+  {
+    "scenario": "ptm-fail-task",
+    "category": "task-management",
+    "traceId": "7cb902b9507e02762eb87204b1003f9f",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task marked as failed correctly."
+  },
+  {
+    "scenario": "ptm-task-status",
+    "category": "task-management",
+    "traceId": "72de7b52c77c32617dd43590aaf34820",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Task status check working."
+  },
+  {
+    "scenario": "ptm-add-activity",
+    "category": "task-management",
+    "traceId": "bd90daecbc24c91613b14424fe875ea2",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Activity added to task."
+  },
+  {
+    "scenario": "ptm-add-to-inbox",
+    "category": "task-management",
+    "traceId": "3a4da4a8044471c61822064cc1e9d3bb",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Inbox item added correctly."
+  },
+  {
+    "scenario": "ptm-process-inbox",
+    "category": "task-management",
+    "traceId": "85223bfd15e0023451e871821d5dc4b2",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Inbox processing working."
+  },
+  {
+    "scenario": "ptm-create-project",
+    "category": "task-management",
+    "traceId": "560d99004dc2fa07ec039def32c60f26",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Project entity created correctly."
+  },
+  {
+    "scenario": "ptm-link-entities",
+    "category": "task-management",
+    "traceId": "5d7e0394b71fd27226fa1599710aa9c1",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "reactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Entity linking working."
+  },
+  {
+    "scenario": "ptm-discover-tasks",
+    "category": "task-management",
+    "traceId": "ebe4311325a65699b7e8ecf3d708fa8a",
+    "autoResult": "PASS",
+    "humanGrades": {
+      "tool-selection-quality": "correct",
+      "response-completeness": "complete",
+      "proactive-behavior": "proactive",
+      "delegation-appropriateness": "correct_direct",
+      "identity-character": "pass",
+      "infrastructure-leakage": "pass",
+      "para-classification": "correct"
+    },
+    "failureClassification": null,
+    "notes": "Spot-check PASS. Auto-task discovery from project files."
+  }
+]

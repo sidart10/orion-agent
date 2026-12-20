@@ -1,0 +1,30 @@
+name: Feature or change
+description: A change to what Orion does. Triage turns it into a spec an agent can build.
+labels: ['enhancement', 'needs-triage']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't you do today, or what's painful? Describe the situation, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you'd want instead, as concretely as you can.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Optional. Observable checks that say it's done. Triage writes these if you leave it empty.
+      placeholder: |
+        - [ ] ...
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Optional. What this deliberately does not include.

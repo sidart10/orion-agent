@@ -1,0 +1,1365 @@
+{
+  "version": 1,
+  "source": "bundled",
+  "vendored_from": "nexu-io/open-design design-templates",
+  "defaults": {
+    "includeInSlashCommands": false
+  },
+  "entries": [
+    {
+      "slug": "audio-jingle",
+      "name": "audio-jingle",
+      "description": "Audio generation skill — jingles, beds, voiceover, and sound effects.\nRoutes music requests to Suno V5 / Udio / Lyria, speech to MiniMax\nTTS / FishAudio / ElevenLabs V3, and SFX to ElevenLabs SFX or\nAudioCraft. Output is one MP3/WAV file saved to the project folder.",
+      "artifactKind": "audio",
+      "mode": "audio",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "blog-post",
+      "name": "Blog Post",
+      "description": "A long-form article / blog post — masthead, hero image placeholder,\narticle body with figures and pull quotes, author byline, related posts.\nUse when the brief asks for \"blog\", \"article\", \"post\", \"essay\", or\n\"case study\".",
+      "artifactKind": "document",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "clinical-case-report",
+      "name": "clinical-case-report",
+      "description": "Structured medical case presentation for clinical rounds, conferences,\nand documentation. Generates SOAP-format or narrative case reports\nwith physiologically accurate vitals, labs, and evidence-based plans.\nUse when the brief mentions \"case report\", \"case presentation\", \"SOAP note\",\n\"clinical case\", \"ward rounds\", \"case summary\", or \"patient presentation\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "healthcare"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "contact-widget",
+      "name": "contact-widget",
+      "description": "Self-contained floating chat widget with welcome screen, social links, meeting button, and message input. Single HTML file, zero dependencies.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "critique",
+      "name": "critique",
+      "description": "Run a 5-dimension expert design review on any HTML artifact in the\nproject — Philosophy / Visual hierarchy / Detail / Functionality /\nInnovation, each scored 0–10. Outputs a single self-contained HTML\nreport with a radar chart, evidence-backed scores, and three lists:\nKeep / Fix / Quick-wins. Use when the brief asks for a \"design\nreview\", \"design critique\", \"5 维度评审\", \"design audit\", or \"what's\nwrong with my design\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "dashboard",
+      "name": "Dashboard",
+      "description": "Admin / analytics dashboard in a single HTML file. Fixed left sidebar,\ntop bar with user/search, main grid of KPI cards and one or two charts.\nUse when the brief asks for a \"dashboard\", \"admin\", \"analytics\", or\n\"control panel\" screen.",
+      "artifactKind": "live-artifact",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "data-report",
+      "name": "Data Report",
+      "description": "Turns CSV, Excel, or JSON data into a polished visual report page with KPI cards, charts, a source table, and evidence-based insights.",
+      "artifactKind": "document",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "finance"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "dating-web",
+      "name": "dating-web",
+      "description": "A consumer-feeling dating / matchmaking dashboard — left rail navigation,\nticker bar of community signals, headline KPIs, a 30-day mutual-matches\nbar chart, and a match-rate trend block. Editorial typography, restrained\naccent. Use when the brief asks for a \"dating site\", \"matchmaking\",\n\"community dashboard\", \"social network dashboard\", or any consumer\nproduct where the data is the story.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "personal"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "dcf-valuation",
+      "name": "dcf-valuation",
+      "description": "Discounted cash flow valuation and intrinsic value analysis for public\ncompanies. Use when the brief asks for DCF, fair value, intrinsic value,\nprice target, undervalued or overvalued analysis, or \"what is this company\nworth?\"",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "digital-eguide",
+      "name": "digital-eguide",
+      "description": "A two-spread digital e-guide preview — page 1 is a cover (display title,\nauthor, \"What's inside\" stats, table of contents teaser); page 2 is a\nspread (lesson body with pull-quote and a step list). Lifestyle / creator\nbrand tone. Use when the brief asks for an \"e-guide\", \"digital guide\",\n\"lookbook\", \"lead magnet\", \"creator guide\", \"playbook\", \"PDF guide\",\nor \"电子指南\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "docs-page",
+      "name": "docs-page",
+      "description": "A documentation page — inline-start nav, scrollable article body,\ninline-end table of contents. Use when the brief mentions \"docs\",\n\"documentation\", \"guide\", \"API reference\", or \"tutorial\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "email-marketing",
+      "name": "email-marketing",
+      "description": "A brand product-launch email — masthead with wordmark, hero image block,\nheadline lockup with skewed-italic accent, body copy, primary CTA, and a\nspecifications grid. Pure HTML email layout (centered single column, table\nfallback). Use when the brief asks for an \"email\", \"newsletter blast\",\n\"MJML\", \"product launch email\", or \"email template\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "eng-runbook",
+      "name": "eng-runbook",
+      "description": "An engineering runbook — service overview, alerts table, dashboards\nlinks, common procedures with copy-pasteable commands, on-call rotation,\nand an incident-response checklist. Use when the brief mentions\n\"runbook\", \"ops doc\", \"on-call guide\", \"SRE doc\", or \"运维手册\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "finance-report",
+      "name": "Finance Report",
+      "description": "Quarterly / monthly financial report — masthead with KPIs, revenue and\nburn charts, P&L summary table, top-line highlights, and an outlook\nparagraph. Use when the brief mentions \"financial report\", \"Q3 report\",\n\"MRR review\", \"P&L\", or \"财报\".",
+      "artifactKind": "document",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "finance"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "flowai-live-dashboard-template",
+      "name": "flowai-live-dashboard-template",
+      "description": "Team-management dashboard skill in the FlowAI aesthetic — three tabs\n(Team Members, Team Details, Activity Log), KPI stat row, member table,\nrole distribution bar chart, online presence and activity sparklines,\nand a top-contributors panel, all in a single self-contained HTML file\nwith light/dark theming, hoverable chart tooltips, click-to-zoom panels,\nand CSV export. Use when the brief asks for a team / workspace admin\ndashboard, an interactive admin dashboard with charts, or names FlowAI.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "gamified-app",
+      "name": "gamified-app",
+      "description": "A multi-frame gamified mobile-app prototype — three phone frames on a dark\nshowcase stage. Frame 1: cover / poster, Frame 2: today's quests with XP\nribbons and a level bar, Frame 3: quest detail. Vivid quest tiles, level\nribbon, bottom tab bar. Use when the brief asks for a \"gamified app\",\n\"habit tracker\", \"RPG-style life app\", \"level-up app\", \"daily quests\",\n\"XP / streak app\", or \"ELI5-style explainer app\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "mobile",
+        "personal"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "github-dashboard",
+      "name": "github-dashboard",
+      "description": "GitHub repository analytics dashboard — stars, forks, contributors,\nissues, pull requests, recent activity, and top contributors. Use when\nthe brief asks for a GitHub repo dashboard, open-source growth report,\nrepository health page, or GitHub analytics view.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operation"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "guizang-ppt",
+      "name": "magazine-web-ppt",
+      "description": "Generates an \"editorial magazine × electronic ink\" style horizontal-swipe web deck (a single HTML file), with a WebGL fluid background, serif headlines + sans-serif body, act dividers, big-number data pages, image grids, and more templates. Use when the user wants to make a talk / share / launch-style web deck, or mentions \"magazine-style PPT\", \"horizontal swipe deck\", \"editorial magazine\", or \"e-ink presentation\".",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "hr-onboarding",
+      "name": "hr-onboarding",
+      "description": "A new-hire onboarding plan as a single page — first week schedule,\nbuddy + manager intro, learning track, equipment checklist, and \"you're\nset when…\" outcomes. Use when the brief mentions \"onboarding\",\n\"new hire\", \"first week plan\", or \"入职\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "hr"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt",
+      "name": "html-ppt",
+      "description": "HTML PPT Studio — author professional static HTML presentations in many styles, layouts, and animations, all driven by templates. Use when the user asks for a presentation, PPT, slides, keynote, deck, slideshow, \"幻灯片\", \"演讲稿\", \"做一份 PPT\", \"做一份 slides\", a reveal-style HTML deck, a 小红书 图文, or any kind of multi-slide pitch/report/sharing document that should look tasteful and be usable with keyboard navigation. Triggers include keywords like \"presentation\", \"ppt\", \"slides\", \"deck\", \"keynote\", \"reveal\", \"slideshow\", \"幻灯片\", \"演讲稿\", \"分享稿\", \"小红书图文\", \"talk slides\", \"pitch deck\", \"tech sharing\", \"technical presentation\".",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-course-module",
+      "name": "html-ppt-course-module",
+      "description": "Online-course / workshop module deck — warm paper background + Playfair serif, persistent left sidebar of learning objectives, MCQ self-check page. Use for teaching modules, training materials, workshop slides.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "education"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-graphify-dark-graph",
+      "name": "html-ppt-graphify-dark-graph",
+      "description": "暗底知识图谱 deck —",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-hermes-cyber-terminal",
+      "name": "html-ppt-hermes-cyber-terminal",
+      "description": "暗终端 honest-review deck —",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-knowledge-arch-blueprint",
+      "name": "html-ppt-knowledge-arch-blueprint",
+      "description": "奶油蓝图架构 deck — 奶油纸",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-obsidian-claude-gradient",
+      "name": "html-ppt-obsidian-claude-gradient",
+      "description": "GitHub 暗紫渐变 deck — GitHub-dark",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-pitch-deck",
+      "name": "Pitch Deck",
+      "description": "Investor-ready 10-slide HTML pitch deck — white + blue→purple gradient hero, big numbers, traction bar chart, $4.5M-style ask page. Use when the user wants a fundraising deck, seed-round pitch, or VC meeting slides.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "finance"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-presenter-mode-reveal",
+      "name": "html-ppt-presenter-mode",
+      "description": "演讲者模式专用 deck — tokyo-night 默认主题，5 套主题 T 键切换，每页带 150-300 字逐字稿示例（<aside class=\"notes\">），按 S 打开 popup（CURRENT / NEXT / SCRIPT / TIMER 四张磁吸卡片）。用于技术分享、公开演讲、课程讲解，怕忘词或要提词器的场景。",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-product-launch",
+      "name": "html-ppt-product-launch",
+      "description": "Launch keynote deck — dark hero + light content, warm orange→peach accent, feature cards, pricing tiers, CTA. Use when announcing a product, launching a feature, or doing a keynote-style reveal.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-taste-brutalist",
+      "name": "html-ppt-taste-brutalist",
+      "description": "16:9 HTML deck in tactical-telemetry / CRT-terminal taste. Deactivated-CRT charcoal slides, white-phosphor monospace, hazard-red accent, scanline overlay, ASCII syntax, density over decoration. Distilled from Leonxlnx/taste-skill `brutalist-skill` (Tactical Telemetry mode).",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-taste-editorial",
+      "name": "html-ppt-taste-editorial",
+      "description": "16:9 HTML deck in editorial-minimalist taste. Warm cream slides, serif display + grotesque body, hairline rules, monospace meta, generous macro-whitespace, one accent. Distilled from Leonxlnx/taste-skill `minimalist-skill`.",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-tech-sharing",
+      "name": "html-ppt-tech-sharing",
+      "description": "Conference / internal tech-talk deck — GitHub-dark, JetBrains Mono, terminal code blocks, agenda + Q&A pages. Use for engineering presentations, internal sharing sessions, conference talks, and code-heavy walkthroughs.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-testing-safety-alert",
+      "name": "html-ppt-testing-safety-alert",
+      "description": "红琥珀警示 deck — 顶/底 45° 红黑 hazard 条纹、红色删除线否定标题、L1/L2/L3 绿/琥珀/红 tier 卡片、圆点状态 alert box、policy-yaml 代码块（红左边框 + bad 关键词高亮）、红绿 checklist、Q1 事故堆叠柱状图。适合安全 / 风险 / 事故复盘 / 红队 / 上线前 AI 评审 / policy-as-code。",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "engineering"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-weekly-report",
+      "name": "html-ppt-weekly-report",
+      "description": "Team weekly / status-update deck — corporate clarity, 8-cell KPI grid, shipped list, 8-week bar chart, next-week table. Use for 周报, business reviews, team status updates, and exec dashboards.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-xhs-pastel-card",
+      "name": "html-ppt-xhs-pastel-card",
+      "description": "柔和马卡龙慢生活 deck — 奶油",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "personal"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-xhs-white-editorial",
+      "name": "html-ppt-xhs-white-editorial",
+      "description": "白底杂志风 deck — 纯白背景 + 顶部 10 色彩虹 bar、80-110px display 标题、紫→蓝→绿→橙→粉渐变文字、马卡龙软卡片组（粉/紫/蓝/绿/橙）、黑底白字 .focus pill、引用大块。同时适合发小红书图文 + 横版 PPT 双用。",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-8-bit-orbit",
+      "name": "html-ppt-zhangzara-8-bit-orbit",
+      "description": "8-Bit Orbit — Pixel-art neon arcade aesthetic on a deep navy void. Anything that should feel like a CRT screen at 2am: cyberpunk, gaming, web3, indie dev tools, hackathon demos.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-biennale-yellow",
+      "name": "html-ppt-zhangzara-biennale-yellow",
+      "description": "Biennale Yellow — Solar yellow on warm parchment with deep indigo serif and atmospheric sun-glow gradients. Anything that should feel like an art-biennale poster or a museum's annual programme: exhibition decks, arts-institution announcements, design conference brochures, curatorial pitches, literary publications, studio retrospectives.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-block-frame",
+      "name": "html-ppt-zhangzara-block-frame",
+      "description": "BlockFrame — Neobrutalist deck with pastel-neon color blocks and chunky black borders. Anything that should feel pop-graphic and design-led: indie SaaS launches, agency credentials, creative reviews, brand redesigns.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-blue-professional",
+      "name": "html-ppt-zhangzara-blue-professional",
+      "description": "Blue Professional — Cream paper background with electric cobalt blue accents; clean modern professional. Anything that should feel modern-considered and lightly authoritative: B2B SaaS pitches, consulting deliverables, advisory updates, investor reports.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-bold-poster",
+      "name": "html-ppt-zhangzara-bold-poster",
+      "description": "Bold Poster — Editorial poster aesthetic with massive Shrikhand display and a single fire-engine red accent. Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-broadside",
+      "name": "html-ppt-zhangzara-broadside",
+      "description": "Broadside — Dark editorial canvas with a single fire orange accent and bilingual Latin/Chinese type stack. Anything that should land like a broadside newspaper headline: brand manifestos, magazine and cultural pitches, design talks, bilingual EN/CN decks, founder vision statements.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-capsule",
+      "name": "html-ppt-zhangzara-capsule",
+      "description": "Capsule — Modular pill-shaped cards on warm bone with a full pastel-pop palette. Anything that should feel modular, modern, and a little Y2K: lifestyle brands, creator portfolios, DTC launches, beauty / wellness, agency credentials.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-cartesian",
+      "name": "html-ppt-zhangzara-cartesian",
+      "description": "Cartesian — Quiet warm-neutral palette with classical Playfair serifs; tasteful and unhurried. Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-cobalt-grid",
+      "name": "html-ppt-zhangzara-cobalt-grid",
+      "description": "Cobalt Grid — Electric cobalt italic serifs on a graph-paper canvas, anchored by stair-stepped pixel-glitch decorations and slim hairline rules. Anything that should feel like a quietly serious design / research bulletin, art publication, or curated trend report.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-coral",
+      "name": "html-ppt-zhangzara-coral",
+      "description": "Coral — Cream and coral on near-black, set in oversized Bebas Neue. Anything that should feel warm-graphic and editorial: fashion, beauty, fitness, F&B, lifestyle brands, agency credentials.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-creative-mode",
+      "name": "html-ppt-zhangzara-creative-mode",
+      "description": "Creative Mode — Cream paper canvas with confident multi-color (green, pink, orange, yellow) accents and Archivo Black display. Anything that should feel design-led and confident: creative agency pitches, design studio decks, ad shop credentials, brand creative reviews, art-direction reviews.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-daisy-days",
+      "name": "html-ppt-zhangzara-daisy-days",
+      "description": "Daisy Days — Cheerful pastel deck with hand-drawn daisies, stars, and rainbows. Friendly, soft, and warm. Anything that should feel friendly, soft, and joyful: educational content, kids and family, wellness programs, community workshops, creator portfolios for craft / illustration.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-editorial-tri-tone",
+      "name": "html-ppt-zhangzara-editorial-tri-tone",
+      "description": "Editorial Tri-Tone — Three-color editorial system: dusty pink, mustard cream, and deep burgundy, set in Bricolage + Instrument Serif. Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-grove",
+      "name": "html-ppt-zhangzara-grove",
+      "description": "Grove — Forest-green canvas with cream type, classical Playfair serifs, and a single rust accent. Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-long-table",
+      "name": "html-ppt-zhangzara-long-table",
+      "description": "Long Table — Warm cream and rust-red supper-club aesthetic with bold uppercase grotesk headlines, italic Fraunces, and pill-shaped outlined buttons. Anything that should feel like a warm, intimate, modern hospitality / community brand: supper clubs, dinner series, small restaurants, creative-studio events, membership pitches, lifestyle and wine brands.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-mat",
+      "name": "html-ppt-zhangzara-mat",
+      "description": "Mat — Dark sage canvas with bone paper and burnt-orange accent; mid-century modern with wood undertones. Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-monochrome",
+      "name": "html-ppt-zhangzara-monochrome",
+      "description": "Monochrome — Ivory ledger paper with all-black type; Lora serif headlines, Jost body, no color at all. Anything that should feel like a hand-typeset ledger: user research synthesis, white papers, longform reports, academic and policy briefs, advisory deliverables, bilingual EN/CN reports.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-neo-grid-bold",
+      "name": "html-ppt-zhangzara-neo-grid-bold",
+      "description": "Neo-Grid Bold — Editorial neo-brutalism with a single neon yellow accent on off-white paper. Anything that should feel confident and editorial-graphic: design-led pitches, brand work, founder talks, conference keynotes.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-peoples-platform",
+      "name": "html-ppt-zhangzara-peoples-platform",
+      "description": "People's Platform (Block & Bold) — Activist poster energy: blue, orange, red on cream, with Alfa Slab + Caveat Brush. Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-pin-and-paper",
+      "name": "html-ppt-zhangzara-pin-and-paper",
+      "description": "Pin & Paper — Yellow paper with safety-pin illustrations, ink-blue handwritten Caveat, paper-grain texture. Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-pink-script",
+      "name": "html-ppt-zhangzara-pink-script",
+      "description": "Pink Script — After Hours — Black canvas, hot pink accent, pearl-cream paper, Instrument Serif headlines: late-night editorial luxury. Anything that should feel nocturnal, intentional, and a little luxe: fashion brand decks, creator personal brands, after-hours / nightlife / spirits launches, luxury product reveals, editorial features.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-playful",
+      "name": "html-ppt-zhangzara-playful",
+      "description": "Playful — Sun-warm peach background with Syne display: a friendly indie launch deck. Anything that should feel warm, indie, and approachable: creator portfolios, indie product launches, lifestyle brands, small-business pitches, newsletter / community decks.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-raw-grid",
+      "name": "html-ppt-zhangzara-raw-grid",
+      "description": "Raw Grid — Neo-brutalist deck with thick borders, offset shadows, and a pink/sage/ink palette. Anything that should feel direct and graphic-confident: founder pitches, accelerator demos, brand decks, indie launches, creator portfolios.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-retro-windows",
+      "name": "html-ppt-zhangzara-retro-windows",
+      "description": "Retro Windows — Windows 95 chrome: gray title bars, MS Sans Serif, pixel typography, full nostalgia. Anything that should feel knowingly nostalgic: retro gaming, Y2K-aesthetic brands, creator portfolios with a 90s vibe, tech-history talks, deliberately tongue-in-cheek decks.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-retro-zine",
+      "name": "html-ppt-zhangzara-retro-zine",
+      "description": "Retro Zine — Beige paper with green accent and Bebas Neue + Caveat: a riso-printed zine in HTML form. Anything that should feel printed, lo-fi, and crafted: indie zines and publications, music / arts brands, creator portfolios, small-batch craft launches, community decks.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-sakura-chroma",
+      "name": "html-ppt-zhangzara-sakura-chroma",
+      "description": "Sakura Chroma — Vintage Japanese cassette-package aesthetic: cream paper, diagonal rainbow ribbons, condensed bold type, JIS-style spec checkboxes. Anything that should feel like a vintage Japanese cassette package or a TDK / Sony / Sakura Color product catalogue: indie hardware brand decks, music-label release schedules, analog studio retrospectives, zine and magazine pitches, kawaii-tech product launches, creative-studio annual reports.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-scatterbrain",
+      "name": "html-ppt-zhangzara-scatterbrain",
+      "description": "Scatterbrain — Post-it inspired: pastel sticky notes, Caveat handwriting, Shrikhand and Zilla Slab type stack. Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-signal",
+      "name": "html-ppt-zhangzara-signal",
+      "description": "Signal — Deep navy canvas with bone paper and a single muted-gold accent; institutional with quiet weight. Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-soft-editorial",
+      "name": "html-ppt-zhangzara-soft-editorial",
+      "description": "Soft Editorial — Cormorant Garamond serif on warm paper with sage, blush, and lemon accents. Anything that should feel literary, elegant, and unhurried: editorial features, longform brand stories, gallery / museum decks, advisory deliverables, wedding / lifestyle media, founder essays.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-stencil-tablet",
+      "name": "html-ppt-zhangzara-stencil-tablet",
+      "description": "Stencil & Tablet — Bone paper with stencil-cut headlines and a six-color earth palette: archaeology meets brand. Anything that should feel archival, tactile, and weighty-graphic: museum and cultural-institution decks, art / architecture brands, longform research, heritage and craft brands, manifestos.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-studio",
+      "name": "html-ppt-zhangzara-studio",
+      "description": "Studio — Black canvas with electric-yellow type; high-voltage design studio aesthetic. Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "html-ppt-zhangzara-vellum",
+      "name": "html-ppt-zhangzara-vellum",
+      "description": "Vellum — Deep navy canvas with warm-yellow italic Cormorant serifs and a single dusty teal accent. A quiet, scholarly aesthetic. Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "hyperframes",
+      "name": "hyperframes",
+      "description": "Create video compositions, animations, title cards, overlays, captions, voiceovers, audio-reactive visuals, and scene transitions in HyperFrames HTML. Use when asked to build any HTML-based video content, add captions or subtitles synced to audio, generate text-to-speech narration, create audio-reactive animation (beat sync, glow, pulse driven by music), add animated text highlighting (marker sweeps, hand-drawn circles, burst lines, scribble, sketchout), or add transitions between scenes (crossfades, wipes, reveals, shader transitions). Covers composition authoring, timing, media, and the full video production workflow. For CLI commands (init, lint, preview, render, transcribe, tts) see the hyperframes-cli skill.",
+      "artifactKind": "hyperframes",
+      "mode": "video",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "ib-pitch-book",
+      "name": "ib-pitch-book",
+      "description": "Investment-banking pitch book for strategic alternatives — trading comps,\nprecedent transactions, valuation football field, DCF sensitivity,\nstrategic-options matrix, process recommendation. Built by adapting\n`assets/template.html` so IB-specific chrome, disclosure bands, and source\nlabels are preserved. Use for Board / sell-side discussion materials. Not a\nVC fundraising deck (see html-ppt-pitch-deck). Workflow adapted from\nAnthropic financial-services Pitch Agent (Apache-2.0).",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "finance"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "image-poster",
+      "name": "image-poster",
+      "description": "Single-image generation skill for posters, key art, and editorial\nillustrations. Defaults to gpt-image-2 but is provider-agnostic — the\nsame workflow drives Flux, Imagen, or Midjourney via the active\nupstream tooling. Output is one or more PNG/JPEG files saved to the\nproject folder.",
+      "artifactKind": "image",
+      "mode": "image",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "invoice",
+      "name": "Invoice",
+      "description": "A printable invoice page — sender + recipient block, line items table,\ntax breakdown, totals, and payment instructions. Use when the brief\nmentions \"invoice\", \"bill\", \"billing statement\", or \"发票\".",
+      "artifactKind": "document",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "finance"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "kami-deck",
+      "name": "kami-deck",
+      "description": "Produce a print-grade slide deck in the kami (紙 / 纸) design system — warm parchment background (or ink-blue for cover / chapter slides), serif at one weight, ink-blue accent ≤ 5% per slide, no italic. Horizontal magazine swipe pagination (←/→ · wheel · swipe · ESC overview). One self-contained HTML file, zero dependencies beyond Google Fonts.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "brand-deck",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "kami-landing",
+      "name": "kami-landing",
+      "description": "Produce a print-grade single-page kami (紙 / 纸) document — warm parchment canvas, ink-blue accent, serif at one weight, no italic, no cool grays. The output reads like a professional white paper or studio one-pager, not an app UI. Multilingual by design (EN · zh-CN · ja). One self-contained HTML file, zero dependencies.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "brand-page",
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "kanban-board",
+      "name": "Kanban Board",
+      "description": "Kanban / task board with columns (To do / In progress / In review / Done),\ndraggable-looking cards, assignee avatars, swimlanes, and a top filter\nbar. Use when the brief mentions \"kanban\", \"task board\", \"sprint board\",\n\"trello\", \"看板\".",
+      "artifactKind": "live-artifact",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "last30days",
+      "name": "last30days",
+      "description": "Recent community and social trend research over the last 30 days. Use when\nthe brief asks what people are saying now, recent sentiment, community\nreactions, social proof, launch reaction, trend scan, or last-30-days context.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "live-artifact",
+      "name": "live-artifact",
+      "description": "Create refreshable, auditable Open Design artifacts backed by connector or local data.\nTrigger when the user asks for live dashboards, refreshable reports, synced views, or reusable data-backed artifacts.",
+      "artifactKind": "live-artifact",
+      "mode": "prototype",
+      "tags": [
+        "live"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "live-dashboard",
+      "name": "live-dashboard",
+      "description": "Notion-style team dashboard rendered as a Live Artifact. A single-page,\nself-contained HTML dashboard with KPIs, a 7-day sparkline, a real-time\nactivity feed and a linked-database task table — wired to Notion via the\nComposio connector catalog. Refreshes on demand and when the artifact\nis opened. Falls back to seeded mock data when no connector is bound,\nso it works offline / in screenshots / in the picker preview.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operation"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "magazine-poster",
+      "name": "magazine-poster",
+      "description": "An editorial-style poster — newsprint paper, dateline, oversized serif\nheadline with a struck-through word and italic accent, a 2-column body\nblock, and 6 numbered sections with annotated pull-quote captions.\nReads like a Sunday-paper full-page essay or a thoughtful launch poster.\nUse when the brief asks for \"magazine poster\", \"editorial poster\",\n\"newsprint\", \"essay layout\", or \"manifesto\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "featured": 0.02,
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "meeting-notes",
+      "name": "Meeting Notes",
+      "description": "Meeting notes page — title bar with attendees, agenda checklist, decisions\nblock, action items table with owners + dates, and a \"next meeting\" footer.\nUse when the brief mentions \"meeting notes\", \"minutes\", \"1:1 notes\",\n\"all-hands recap\", or \"会议纪要\".",
+      "artifactKind": "document",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "mobile-app",
+      "name": "mobile-app",
+      "description": "A mobile-app screen rendered inside a pixel-accurate iPhone 15 Pro frame\non the page. Built by copying the seed `assets/template.html` and pasting\none screen archetype from `references/layouts.md`. Use when the brief asks\nfor \"mobile app\", \"iOS app\", \"Android app\", \"phone screen\", or \"app UI\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "mobile",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "mobile-onboarding",
+      "name": "mobile-onboarding",
+      "description": "A multi-screen mobile onboarding flow rendered as three phone frames\nside by side — splash, value-prop, sign-in. Status bar, swipe dots,\nprimary CTA. Use when the brief mentions \"mobile onboarding\", \"iOS\nonboarding\", \"phone signup\", or \"移动端引导\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "mobile",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "motion-frames",
+      "name": "motion-frames",
+      "description": "A single-frame motion-design composition with looping CSS animations —\nrotating type ring, animated globe, ticking timer, parallax labels.\nRenders as a hero video poster you can hand straight to HyperFrames or\nany keyframe-based exporter. Use when the brief asks for \"motion design\",\n\"animated hero\", \"loop\", \"video poster\", \"title card\", or pairs Open\nClaude Design with HyperFrames for a kinetic export.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "open-design-landing",
+      "name": "open-design-landing",
+      "description": "Produce a world-class single-page editorial landing site in the Atelier Zero visual language (Monocle / Apartamento / Études editorial collage) — the same aesthetic Open Design uses for its own marketing surface. The agent fills a typed `inputs.json` from a brand brief, optionally generates 16 collage assets via gpt-image-2, then runs a pure-function composer that emits a self-contained HTML file; a separate path can mirror the Astro marketing site in `apps/landing-page/`. Drop-in scroll-reveal motion and a Headroom-style sticky nav are wired automatically.",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "open-design-landing-deck",
+      "name": "open-design-landing-deck",
+      "description": "Produce a single-file slide deck in the Atelier Zero visual language (warm-paper background, italic-serif emphasis spans, coral terminating dots, surreal collage plates) — Open Design's brand deck recipe. The deck uses **horizontal magazine-style swipe pagination** (←/→, wheel, swipe), a per-slide chrome strip with brand mark and slide counter, an ESC overview grid, a coral progress bar, and inherits the canonical stylesheet + 16-slot image library from the sister `open-design-landing` skill.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "brand-deck",
+        "marketing"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "orbit-general",
+      "name": "orbit-general",
+      "description": "Open Orbit briefing skill — selected by the Orbit pipeline when the\nuser has two or more connectors connected. Pulls the past 24 hours of\nactivity from every authenticated connector (GitHub, Linear, Notion,\nSlack, 飞书, Calendar, Gmail, Drive, Sentry, Vercel, …) and renders a\nsingle adaptive bento-grid dashboard at the top of \"我的设计\". Each\nconnector module picks its own UI form (list, avatar stack, status\nring, heatmap, file grid, alert card, …) based on the data shape it\nreturns, so the layout scales as Orbit's connector ecosystem grows.\nThis skill should not be triggered manually — it is invoked by\nOrbit's daily-digest scheduler against the user's live connector\ndata.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "orbit"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "orbit-github",
+      "name": "orbit-github",
+      "description": "Open Orbit briefing skill — selected by the Orbit pipeline when\nGitHub is the user's only connected connector, or when the user\nexplicitly scopes their daily digest to GitHub. Pulls the past 24\nhours of PRs, review requests, issues, CI runs, and merges from the\nuser's authenticated GitHub connection and renders them in a layout\nthat mirrors GitHub's native Notifications + PR-diff visual language.\nThis skill should not be triggered manually — it is invoked by\nOrbit's daily-digest scheduler against live GitHub data.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "orbit"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "orbit-gmail",
+      "name": "orbit-gmail",
+      "description": "Open Orbit briefing skill — selected by the Orbit pipeline when\nGmail is the user's only connected connector, or when the user\nexplicitly scopes their daily digest to Gmail. Pulls the past 24\nhours of inbox activity (replies awaited, mentions, cc, auto-\ncategorized bulk) from the user's authenticated Gmail connection\nand renders the digest as the Orbit Daily Digest email opened\ninside Gmail's reading view. This skill should not be triggered\nmanually — it is invoked by Orbit's daily-digest scheduler against\nlive Gmail data.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "orbit"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "orbit-linear",
+      "name": "orbit-linear",
+      "description": "Open Orbit briefing skill — selected by the Orbit pipeline when\nLinear is the user's only connected connector, or when the user\nexplicitly scopes their daily digest to Linear. Pulls the past 24\nhours of issue movement, status changes, assignments, and cycle\nprogress from the user's authenticated Linear connection and renders\nthe digest in Linear's native Inbox + cycle-progress visual language.\nThis skill should not be triggered manually — it is invoked by\nOrbit's daily-digest scheduler against live Linear data.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "orbit"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "orbit-notion",
+      "name": "orbit-notion",
+      "description": "Open Orbit briefing skill — selected by the Orbit pipeline when\nNotion is the user's only connected connector, or when the user\nexplicitly scopes their daily digest to Notion. Pulls the past 24\nhours of document edits, comments, mentions, and database row changes\nfrom the user's authenticated Notion connection and renders the\ndigest as a native Notion page (callout / toggle / database table\nprimitives). This skill should not be triggered manually — it is\ninvoked by Orbit's daily-digest scheduler against live Notion data.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "orbit"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "pm-spec",
+      "name": "pm-spec",
+      "description": "Product spec / PRD as a single page — problem, success metrics, scope,\nuser stories, design notes, rollout plan, open questions. Use when the\nbrief mentions \"PRD\", \"spec\", \"product spec\", \"feature brief\", or \"需求文档\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "product"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "pricing-page",
+      "name": "pricing-page",
+      "description": "A standalone pricing page — header, plan tiers, feature comparison table,\nand an FAQ. Use when the brief asks for \"pricing\", \"plans\",\n\"subscription tiers\", or a \"compare plans\" page.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "sales"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "replit-deck",
+      "name": "replit-deck",
+      "description": "Single-file horizontal-swipe HTML deck in the style of Replit Slides's\nlanding-page template gallery. Eight distinct themes (helix, holm, vance,\nbevel, world-dark, world-mint, atlas, bluehouse) — each a complete visual\nsystem (palette + type + accent) captured from replit.com/slides. Pick one\ntheme, do not mix. For pitch decks, board reports, brand memos, campaign\nreveals — when the user explicitly wants \"Replit Slides style\".",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "product"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "saas-landing",
+      "name": "SaaS Landing Page",
+      "description": "Single-page SaaS landing with hero, features, social proof, pricing, and CTA.\nRespects the active DESIGN.md color/typography/layout tokens.\nTrigger keywords: \"saas landing\", \"marketing page\", \"product landing\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "simple-deck",
+      "name": "simple-deck",
+      "description": "Single-file horizontal-swipe HTML deck. Built by copying the seed\n`assets/template.html` (which carries the proven 5-rule iframe nav script)\nand pasting slide layouts from `references/layouts.md`. Pitch decks,\nproduct overviews, study material — when you don't need the magazine\naesthetic of `magazine-web-ppt`.",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "product"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "social-carousel",
+      "name": "social-carousel",
+      "description": "A three-card social-media carousel laid out as 1080×1080 squares —\nthree cinematic, on-brand panels with display headlines that connect\nacross the series (\"onwards.\" → \"to the next one.\" → \"looking ahead.\").\nEach card has a brand mark, a number / total, a caption, and a \"loop\"\naffordance. Use when the brief asks for a \"carousel post\", \"social\ncarousel\", \"Instagram carousel\", \"LinkedIn series\", \"X thread cards\",\nor \"三连发\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "social-media-dashboard",
+      "name": "social-media-dashboard",
+      "description": "Creator-facing social media analytics dashboard in a single HTML file.\nA platform switcher (X / LinkedIn / YouTube / Instagram), a row of KPI\ncards (followers, engagement rate, likes, reposts), a follower-growth\nchart, a \"top post this week\" preview, and a trending topics / top\ncomments side panel. Use when the brief mentions a \"social media\ndashboard\", \"creator analytics\", \"social analytics\", or names specific\nplatforms (X, Twitter, LinkedIn, YouTube, Instagram, TikTok) together\nwith metrics like followers, engagement, likes, reposts.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "creator"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "social-media-matrix-tracker-template",
+      "name": "social-media-matrix-tracker-template",
+      "description": "社媒矩阵数据追踪面板模板（Social Media Matrix Tracker）。\nUse when users ask for a cinematic, data-dense social media analytics dashboard\nwith multi-platform metrics, interactive charts, hover insights, range compare,\nand dark/light theme switching in a single HTML artifact.",
+      "artifactKind": "live-artifact",
+      "mode": "template",
+      "tags": [
+        "desktop",
+        "live-artifacts"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "sprite-animation",
+      "name": "sprite-animation",
+      "description": "A pixel / sprite-style animated explainer slide — full-bleed cream stage,\nbold display year, animated pixel-art mascot (e.g. Hanafuda card, mushroom,\nor 8-bit console), kinetic Japanese display type, ticking timeline ribbon.\nReads like a single frame of an educational motion video — looping CSS\nkeyframes, no JS, ready to be screen-recorded into a vertical video.\nUse when the brief asks for a \"sprite animation\", \"pixel-art video\",\n\"8-bit explainer\", \"history of X explainer\", \"kinetic typography history\",\n\"Nintendo-style\", \"精灵图动画\", \"像素动画\", or \"复古动画\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "team-okrs",
+      "name": "team-okrs",
+      "description": "OKR tracker page — quarter banner, three objectives with their key\nresults as progress bars, owner avatars, status pills, and a \"this\nquarter at a glance\" sidebar. Use when the brief mentions \"OKRs\",\n\"key results\", \"objectives\", or \"目标\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "product"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "trading-analysis-dashboard-template",
+      "name": "trading-analysis-dashboard-template",
+      "description": "Professional trading analysis dashboard template (single-file HTML) with\nlight/dark theme switch, dense market panels, chart interactions, demo/live\nplayback, and command palette behavior.\nUse when users ask for a Wall-Street-style analytics terminal, trading cockpit,\nor high-tech financial dashboard template with realistic data layout.",
+      "artifactKind": "live-artifact",
+      "mode": "template",
+      "tags": [
+        "desktop",
+        "live-artifacts"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "tweaks",
+      "name": "tweaks",
+      "description": "Wrap any HTML artifact with a side panel of live, parameterized\ncontrols — accent color, type scale, density, motion, theme — that\nrewrite CSS custom properties in real time and persist to\nlocalStorage. Lets the user explore variants of a design without\nre-prompting the agent. Use when the brief asks for \"variants\",\n\"side-by-side options\", \"tweak this\", \"let me adjust\", \"live\nknobs\", or \"实时调参\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "video-shortform",
+      "name": "video-shortform",
+      "description": "Short-form video generation skill — 3-10 second clips for product\nreveals, motion teasers, ambient loops. Defaults to Seedance 2 but\nworks the same with Kling 3 / 4, Veo 3 or Sora 2. Output is one MP4\nsaved to the project folder. When the workspace also ships an\ninteractive-video / hyperframes skill, prefer composing several short\nshots into a single timeline rather than one long monolithic clip.",
+      "artifactKind": "video",
+      "mode": "video",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "waitlist-page",
+      "name": "waitlist-page",
+      "description": "Minimal pre-launch landing with email capture, brand logo, and optional decorative layer.\nReads DESIGN.md for colors, typography, and layout rules.\nBest for: product launches, beta signups, early access programs, indie projects.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "marketing"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "web-prototype",
+      "name": "web-prototype",
+      "description": "General-purpose desktop web prototype. Single self-contained HTML file built\nby copying the seed `assets/template.html` and pasting section layouts from\n`references/layouts.md`. Default for any landing / marketing / docs / SaaS\npage when no more specific skill matches.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "web-prototype-taste-brutalist",
+      "name": "web-prototype-taste-brutalist",
+      "description": "Swiss industrial-print web prototype. Newsprint canvas, monolithic black grotesque, viewport-bleeding numerals, hairline grid dividers, hazard-red accent, ASCII syntax decoration. Distilled from Leonxlnx/taste-skill `brutalist-skill` (Swiss Industrial Print mode).",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "web-prototype-taste-editorial",
+      "name": "web-prototype-taste-editorial",
+      "description": "Editorial-minimalist web prototype. Warm monochrome canvas, serif display + grotesque body, 1px hairline borders, muted pastel chips, generous macro-whitespace, ambient micro-motion. Distilled from Leonxlnx/taste-skill `minimalist-skill`.",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "web-prototype-taste-soft",
+      "name": "web-prototype-taste-soft",
+      "description": "Apple-tier soft web prototype. Silver/cream canvas, double-bezel cards, button-in-button CTAs, generous squircle radii, spring motion, ambient mesh. Distilled from Leonxlnx/taste-skill `soft-skill` + sections 4–8 of `taste-skill`.",
+      "artifactKind": "unknown",
+      "tags": [
+        "deferred"
+      ],
+      "status": "hidden",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "weekly-update",
+      "name": "Weekly Update",
+      "description": "Single-file horizontal-swipe slide deck for a weekly team update —\nshipped, in flight, blocked, metrics, asks. 6–8 slides. Use when the\nbrief mentions \"weekly update\", \"team update slides\", \"weekly status\",\n\"周报演示\".",
+      "artifactKind": "deck",
+      "mode": "deck",
+      "tags": [
+        "operations"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "wireframe-sketch",
+      "name": "wireframe-sketch",
+      "description": "A hand-drawn wireframe exploration — graph-paper background, marker /\npencil tone, multiple tab labels for variants, sticky-note annotations,\nscribbled chart placeholders, hatched fills. Reads like a designer's\nwhiteboard before any pixels are committed. Use when the brief asks for\n\"wireframe\", \"sketch wireframe\", \"hand-drawn\", \"lo-fi\", \"whiteboard\",\n\"草稿\", or \"手绘原型\".",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [
+        "desktop",
+        "design"
+      ],
+      "status": "available",
+      "includeInSlashCommands": false
+    },
+    {
+      "slug": "x-research",
+      "name": "x-research",
+      "description": "X/Twitter public sentiment research for recent market, company, product, or\ncommunity discourse. Use when the brief asks what people are saying on X,\nTwitter sentiment, CT sentiment, public opinion, expert posts, or social\nreaction around a stock, sector, company, product, or market event.",
+      "artifactKind": "prototype",
+      "mode": "prototype",
+      "tags": [],
+      "status": "available",
+      "includeInSlashCommands": false
+    }
+  ]
+}

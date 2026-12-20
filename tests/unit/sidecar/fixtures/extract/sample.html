@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample Resource Page</title>
+    <meta name="description" content="A test HTML document for extraction." />
+    <style>.noise { color: red; }</style>
+    <script>console.log('should be stripped');</script>
+  </head>
+  <body>
+    <nav>Navigation chrome that should be dropped</nav>
+    <main>
+      <h1>Knowledge Substrate</h1>
+      <p>This paragraph mentions <strong>readdown</strong> converting HTML into markdown.</p>
+      <ul>
+        <li>First bullet point</li>
+        <li>Second bullet point</li>
+      </ul>
+    </main>
+    <footer>Footer chrome</footer>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "promote-collection",
+  "name": "Promote Collection skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the promote-collection skill (R7 topic spine): promote a tag/topic into a durable `collection` resource. Gathers members from BOTH shapes (folder-entities + light capture files), proposes name + members + rollup, and only on the user's accept mints a collection via `orion para create-entity` (resourceType=collection) that references members BY PATH (never link-entities — unsupported for resource<->resource + light files have no id). Provenance + user-initiated promotion.",
+  "skill": "prompts/skills/promote-collection/SKILL.md",
+  "primitive": "orion para create-entity (resourceType=collection)",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/promote-collection/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (create-entity collection / members-by-path / no-link-entities / propose-accept / provenance / bare-names)" }
+  ]
+}

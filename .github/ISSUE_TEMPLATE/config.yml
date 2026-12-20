@@ -1,0 +1,3 @@
+# Blank issues stay enabled: agents and `gh issue create` file issues without a form.
+# The triage-label workflow adds `needs-triage` to those, so nothing skips the queue.
+blank_issues_enabled: true

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "src-tauri",
+    "tests",
+    "tests/api",
+    "orion-worker",
+    "prompts",
+    "src/**/*.stories.tsx"
+  ]
+}

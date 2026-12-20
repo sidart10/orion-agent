@@ -1,0 +1,8 @@
+# SDK write artifacts — created when CLAUDE_CONFIG_DIR falls back to prompts/
+# These should live in appDataDir/sdk-sessions/, not here.
+projects/
+session-env/
+context/
+
+# SDK auto-memory (disabled via settings but may still create dir)
+agent-memory/

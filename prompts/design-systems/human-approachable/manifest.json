@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "human-approachable",
+  "name": "Human / approachable — Airbnb / Duolingo",
+  "category": "Direction",
+  "description": "Built-in design direction — Airbnb / Duolingo school. Friendly and tactile without the generic cozy canvas.",
+  "source": {
+    "type": "bundled",
+    "origin": "Orion built-in direction (5 schools)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css"
+  },
+  "usage": "USAGE.md",
+  "importMode": "normalized",
+  "importedAt": "2026-06-20T00:00:00.000Z",
+  "craft": {
+    "applies": [],
+    "suggested": [
+      "color",
+      "anti-ai-slop"
+    ],
+    "exemptions": []
+  }
+}

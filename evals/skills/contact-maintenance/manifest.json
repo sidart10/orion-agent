@@ -1,0 +1,17 @@
+{
+  "id": "contact-maintenance",
+  "name": "Contact Maintenance skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the contact-maintenance skill: the maintain loop over orion para list-contacts (dedup) + capture-contact (merge). Resolves to the card's canonical name, proposes a merge diff, never silently mutates, handles no-match as a new contact, dual-engine bare names. CLI behavior (list + no-duplicate merge upsert) covered offline by tests/unit/sidecar/cli/lib/para-db-contacts.spec.ts.",
+  "skill": "prompts/skills/contact-maintenance/SKILL.md",
+  "primitive": "orion para list-contacts + orion para capture-contact",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/contact-maintenance/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (dedup/canonical-name/merge/propose-seam/no-silent/bare-names)" }
+  ]
+}

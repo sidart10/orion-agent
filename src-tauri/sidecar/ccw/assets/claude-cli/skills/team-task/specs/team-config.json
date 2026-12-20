@@ -1,0 +1,70 @@
+{
+  "team_name": "task",
+  "team_display_name": "Task Resolution",
+  "description": "Unified team skill for task processing pipeline (plan → queue → execute). Task creation handled by task-discover, CRUD by task-manage.",
+  "version": "1.0.0",
+
+  "roles": {
+    "coordinator": {
+      "task_prefix": null,
+      "responsibility": "Pipeline orchestration, mode selection, task chain creation, progress monitoring",
+      "message_types": ["task_assigned", "pipeline_update", "escalation", "shutdown", "error"]
+    },
+    "explorer": {
+      "task_prefix": "EXPLORE",
+      "responsibility": "Task context analysis, codebase exploration, dependency identification, impact assessment",
+      "message_types": ["context_ready", "impact_assessed", "error"],
+      "reuses_agent": "cli-explore-agent"
+    },
+    "planner": {
+      "task_prefix": "SOLVE",
+      "responsibility": "Solution design, task decomposition via task-plan-agent",
+      "message_types": ["solution_ready", "multi_solution", "error"],
+      "reuses_agent": "task-plan-agent"
+    },
+    "reviewer": {
+      "task_prefix": "AUDIT",
+      "responsibility": "Solution review, technical feasibility validation, risk assessment",
+      "message_types": ["approved", "rejected", "concerns", "error"],
+      "reuses_agent": null
+    },
+    "integrator": {
+      "task_prefix": "MARSHAL",
+      "responsibility": "Queue formation, conflict detection, execution order optimization via task-queue-agent",
+      "message_types": ["queue_ready", "conflict_found", "error"],
+      "reuses_agent": "task-queue-agent"
+    },
+    "implementer": {
+      "task_prefix": "BUILD",
+      "responsibility": "Code implementation, test verification, result submission via code-developer",
+      "message_types": ["impl_complete", "impl_failed", "error"],
+      "reuses_agent": "code-developer"
+    }
+  },
+
+  "pipelines": {
+    "quick": {
+      "description": "Simple tasks, skip review",
+      "task_chain": ["EXPLORE-001", "SOLVE-001", "MARSHAL-001", "BUILD-001"]
+    },
+    "full": {
+      "description": "Complex tasks, with CP-2 review cycle (max 2 rounds)",
+      "task_chain": ["EXPLORE-001", "SOLVE-001", "AUDIT-001", "MARSHAL-001", "BUILD-001"]
+    },
+    "batch": {
+      "description": "Batch processing 5-100 tasks with parallel exploration and execution",
+      "task_chain": "EXPLORE-001..N(batch≤5) → SOLVE-001..N(batch≤3) → AUDIT-001 → MARSHAL-001 → BUILD-001..M(DAG parallel)"
+    }
+  },
+
+  "collaboration_patterns": ["CP-1", "CP-2", "CP-3", "CP-5"],
+
+  "session_dirs": {
+    "base": ".orion/ccw/.team-plan/task/",
+    "context": ".orion/ccw/.team-plan/task/context-{taskId}.json",
+    "audit": ".orion/ccw/.team-plan/task/audit-report.json",
+    "queue": ".orion/ccw/tasks/queue/execution-queue.json",
+    "solutions": ".orion/ccw/tasks/solutions/",
+    "messages": ".orion/ccw/.team-msg/task/"
+  }
+}

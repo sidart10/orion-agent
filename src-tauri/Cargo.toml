@@ -1,0 +1,191 @@
+[package]
+name = "orion-butler"
+version = "0.1.35"
+description = "Orion Agent — Local-first AI Second Brain for personal productivity"
+authors = ["Orion Agent Team"]
+edition = "2021"
+rust-version = "1.88"
+
+[lib]
+name = "orion_butler_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+# Tilde-pinned: `tauri build` requires this crate and npm `@tauri-apps/api`
+# (package.json, exact-pinned) to share major.minor. Bump BOTH together —
+# CI enforces the pairing via scripts/check-tauri-pairing.mjs.
+tauri = { version = "~2.10", features = ["protocol-asset"] }
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1", features = ["time", "process", "io-util", "sync", "macros", "rt-multi-thread"] }
+uuid = { version = "1.0", features = ["v4"] }
+dirs = "5.0"
+same-file = "1.0.6"
+log = "0.4"
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-system-info = "=2.0.5"
+tauri-plugin-updater = "2.10"
+tauri-plugin-process = "2"
+tauri-plugin-localhost = "2"
+tauri-plugin-dialog = "2"
+# Dev-only AI-agent control bridge — exposes HTTP API at localhost:9876
+# for snapshot/click/fill/eval/screenshot. Gated to debug builds via
+# #[cfg(debug_assertions)] in the plugin itself AND at the .plugin() call site
+# in lib.rs. Stripped from release builds. See README at:
+# https://github.com/Palanikannan1437/tauri-plugin-agent-control
+tauri-plugin-agent-control = "0.1"
+dotenvy = "0.15"
+rusqlite = { version = "0.31", features = ["bundled"] }
+sqlite-vec = "0.1.7-alpha.2"
+zerocopy = { version = "0.7", features = ["derive"] }
+sha2 = "0.10"
+hmac = "0.12"
+crypto_box = { version = "0.9", features = ["std", "salsa20"] }
+aes-gcm = "0.10"
+rand = "0.8"
+base64 = "0.22"
+hex = "0.4"
+thiserror = "2"
+# keyring: cross-platform secret storage. Both native backends are enabled so
+# BYOK keys persist on macOS (apple-native) AND Windows (windows-native).
+# Without windows-native a Windows build silently falls through to a
+# non-persistent mock store and loses every key on restart.
+keyring = { version = "3.6", features = ["apple-native", "windows-native"] }
+
+fastembed = "5"
+sentry = { version = "0.42", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
+tauri-plugin-sentry = "0.5"
+reqwest = { version = "0.12", features = ["json", "native-tls", "blocking"], default-features = false }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+url = "2"
+serde_yaml = "0.9"
+urlencoding = "2"
+shellexpand = "3"
+sysinfo = "0.32"
+fix-path-env = { git = "https://github.com/tauri-apps/fix-path-env-rs", rev = "c4c45d503ea115a839aae718d02f79e7c7f0f673" }
+flate2 = "1.0"
+tar = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+regex = "1"
+tempfile = "3"
+portable-pty = "0.9"
+tauri-plugin-os = "2"
+# Semver parsing for Node 22+ gate (commands::onboarding::detect_system_deps).
+# Already transitive via tauri-plugin-updater; promoted to direct dep for explicit API use.
+semver = "1"
+
+# Optional — gated behind the `pdf_rasterization` feature (ISS-20260418-003).
+# Pure-Rust PDF → PNG rasterizer for the indexer's MediaKind::Pdf branch.
+# Default OFF: zero bundle-size hit for users / CI builds that don't opt in.
+lopdf = { version = "0.40", default-features = false, optional = true }
+resvg = { version = "0.47", optional = true }
+usvg = { version = "0.47", optional = true }
+tiny-skia = { version = "0.12", optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[features]
+# v1 first-page-only PDF rasterization (ISS-20260418-003).
+# Replaces the `FeatureDisabled` stub in `src-tauri/src/memory/pdf_rasterizer.rs`
+# with the real page-1 rasterizer and enables its call in `index_media_file`
+# (memory/indexer.rs). `index_file` routes PDFs to text extraction first, so this
+# path is not reached for .pdf files. OFF by default; without the feature,
+# `index_media_file` skips a PDF with a warning.
+pdf_rasterization = ["dep:lopdf", "dep:resvg", "dep:usvg", "dep:tiny-skia"]
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt", "time", "rt-multi-thread", "test-util"] }
+tauri = { version = "~2.10", features = ["protocol-asset", "test"] }
+mockito = "1"
+hex = "0.4"
+crypto_box = { version = "0.9", features = ["std", "salsa20"] }
+reqwest = { version = "0.12", features = ["json"], default-features = false }
+urlencoding = "2"
+
+[[test]]
+name = "memory_indexer"
+path = "tests/memory_indexer.rs"
+
+[[test]]
+name = "memory_search"
+path = "tests/memory_search.rs"
+
+[[test]]
+name = "memory_live_index"
+path = "tests/memory_live_index.rs"
+
+[[test]]
+name = "crypto_hkdf"
+path = "tests/crypto_hkdf.rs"
+
+[[test]]
+name = "crypto_nacl_box"
+path = "tests/crypto_nacl_box.rs"
+
+[[test]]
+name = "crypto_aes_gcm"
+path = "tests/crypto_aes_gcm.rs"
+
+[[test]]
+name = "crypto_integration"
+path = "tests/crypto_integration.rs"
+
+[[test]]
+name = "socket_parsers"
+path = "tests/socket_parsers.rs"
+
+[[test]]
+name = "socket_conformance"
+path = "tests/socket_conformance.rs"
+
+[[test]]
+name = "protocol_raw_record"
+path = "tests/protocol_raw_record.rs"
+
+[[test]]
+name = "auth_integration"
+path = "tests/auth_integration.rs"
+
+[[test]]
+name = "task_invoke"
+path = "tests/task_invoke.rs"
+
+[[test]]
+name = "windows_compat"
+path = "tests/windows_compat.rs"
+
+[[test]]
+name = "cli_tools"
+path = "tests/cli_tools.rs"
+
+[[test]]
+name = "memory_recall_bench"
+path = "tests/memory_recall_bench.rs"
+
+[[test]]
+name = "memory_pdf_rasterizer"
+path = "tests/memory_pdf_rasterizer.rs"
+
+[[test]]
+name = "onboarding_detect_deps"
+path = "tests/onboarding_detect_deps.rs"
+
+[[test]]
+name = "memory_query_composer"
+path = "tests/memory_query_composer.rs"
+
+[[test]]
+name = "memory_edges_audit"
+path = "tests/memory_edges_audit.rs"

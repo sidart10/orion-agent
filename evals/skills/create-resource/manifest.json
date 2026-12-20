@@ -1,0 +1,22 @@
+{
+  "id": "create-resource",
+  "name": "Create Resource skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Regression gate for the create-resource skill: drives the real `orion para create-entity` CLI for the 5 decision cases against an isolated fixture vault, asserting typed para_resources rows (type/tags/source_url) + _meta.yaml frontmatter, dedup detectability, and the SKILL.md AI-WITH-YOU/dual-engine contract.",
+  "skill": "prompts/skills/create-resource/SKILL.md",
+  "primitive": "orion para create-entity",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": true, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/create-resource/run.mjs",
+  "scenarios": [
+    { "id": "case-1-article-bookmark", "name": "Article URL -> bookmark" },
+    { "id": "case-2-arxiv-paper", "name": "arXiv link -> paper" },
+    { "id": "case-3-youtube-transcript", "name": "YouTube 'save transcript' -> transcript" },
+    { "id": "case-4-freetext-note", "name": "Free-text note -> note (no sourceUrl)" },
+    { "id": "case-5-duplicate-skip", "name": "URL already saved -> skip duplicate" },
+    { "id": "skill-contract", "name": "SKILL.md contract (vocab/seam/dedup/bare-names)" }
+  ]
+}

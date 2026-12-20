@@ -1,0 +1,5 @@
+#!/bin/sh
+# CCW CLI wrapper — delegates to ccw-cli.mjs using the Node.js on PATH.
+# This script is added to PATH by config.rs so the SDK Bash tool can invoke
+# `ccw cli -p "..." --tool gemini` etc. by bare command name.
+exec node "$(dirname "$0")/../ccw/cli/ccw-cli.mjs" "$@"

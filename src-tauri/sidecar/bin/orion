@@ -1,0 +1,5 @@
+#!/bin/sh
+# Orion CLI wrapper — delegates to orion-cli.mjs using the Node.js on PATH.
+# This script is added to PATH by config.rs so the SDK Bash tool can invoke
+# `orion media image generate ...` etc. by bare command name.
+exec node "$(dirname "$0")/../cli/orion-cli.mjs" "$@"

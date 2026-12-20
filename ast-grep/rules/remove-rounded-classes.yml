@@ -1,0 +1,25 @@
+id: remove-rounded-classes
+language: tsx
+rule:
+  all:
+    - pattern:
+        context: '"$TEXT"'
+        selector: string_fragment
+    - not:
+        regex: 'animate-spin'
+constraints:
+  TEXT:
+    regex: '(^|\s)rounded(-(sm|md|lg|xl|2xl|full|none))?(\s|$)'
+transform:
+  STEP1:
+    replace:
+      source: $TEXT
+      replace: '(^|\s)rounded(-(sm|md|lg|xl|2xl|full|none))?(\s|$)'
+      by: '$1$4'
+  STEP2:
+    replace:
+      source: $STEP1
+      replace: '\s{2,}'
+      by: ' '
+fix: '$STEP2'
+message: 'Orion uses border-radius: 0 globally (animate-spin carve-out exempted)'

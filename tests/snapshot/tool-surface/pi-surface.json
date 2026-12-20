@@ -1,0 +1,318 @@
+{
+  "bridged_proxy_off": [
+    {
+      "name": "knowledge_search",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "spawn_subagent",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "agents_list",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "agent_info",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "ask_user_question",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "TodoWrite",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "switch_model",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__remember",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__reindex",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__user_profile",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__select_project",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__query_para",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__manage_task",
+      "source": "pi:bridged_proxy_off",
+      "status": "compat"
+    },
+    {
+      "name": "mcp__orion__manage_entity",
+      "source": "pi:bridged_proxy_off",
+      "status": "compat"
+    },
+    {
+      "name": "mcp__orion__link_entities",
+      "source": "pi:bridged_proxy_off",
+      "status": "compat"
+    },
+    {
+      "name": "mcp__orion__knowledge_graph",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__manage_inbox",
+      "source": "pi:bridged_proxy_off",
+      "status": "compat"
+    },
+    {
+      "name": "mcp__orion__proactive_context",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__list_sessions",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__session_transcript",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__session_summary",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__peek_session",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__cross_project_feed",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__manage_task_run",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion__create_task_comment",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__canvas",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__sheet_operation",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__social_preview",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__list_media",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__canvas_screenshot",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__canvas__canvas_snapshot",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__edit_file",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__write_file",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__read_file",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__read_many_files",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__read_outline",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__context_cache",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__get_modules_by_depth",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__classify_folders",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__detect_changed_modules",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__session_manager",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__team_msg",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__delegate_to_cli",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__execute_cli_inprocess",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__cancel_delegation",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp__orion-tools__check_delegations",
+      "source": "pi:bridged_proxy_off",
+      "status": "canonical"
+    }
+  ],
+  "bridged_proxy_on": [
+    {
+      "name": "knowledge_search",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "spawn_subagent",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "agents_list",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "agent_info",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "ask_user_question",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "TodoWrite",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "switch_model",
+      "source": "pi:bridged_proxy_on",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp",
+      "source": "pi:bridged_proxy_on",
+      "status": "internal"
+    }
+  ],
+  "direct": [
+    {
+      "name": "knowledge_search",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "spawn_subagent",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "agents_list",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "agent_info",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "ask_user_question",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "TodoWrite",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "switch_model",
+      "source": "pi:direct",
+      "status": "canonical"
+    },
+    {
+      "name": "mcp",
+      "source": "pi:direct",
+      "status": "internal"
+    }
+  ]
+}

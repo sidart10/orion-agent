@@ -1,0 +1,1455 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * WARNING: TAILWIND v4 LAYER REQUIREMENT — DO NOT ADD UNLAYERED ELEMENT SELECTORS
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * All element selectors (h1, h2, button, input, a, etc.) MUST be wrapped in
+ * @layer base { ... }. Without this, unlayered styles beat ALL Tailwind
+ * utility classes (per CSS spec: unlayered > layered).
+ *
+ * CORRECT:   @layer base { h1 { font-size: 2rem; } }
+ * WRONG:     h1 { font-size: 2rem; }  <- will override text-sm, text-lg, etc.
+ *
+ * CSS custom properties on :root do NOT need @layer (variables don't cascade).
+ * See: docs/design/reference/tailwind-v4-conventions.md
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Orion Design System - Global Styles
+ *
+ * Imported by src/app/globals.css with a relative path, ahead of themes.css
+ * and tailwindcss:
+ * @import "../../design-system/styles/globals.css";
+ *
+ * No path alias resolves to design-system/.
+ */
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * 4-BLOCK CSS CUSTOM PROPERTY ARCHITECTURE — READ BEFORE EDITING
+ * ════════════════════════════════════════════════════════════════════════════
+ *
+ * This file maintains FOUR separate blocks of CSS custom properties.
+ * Their duplication is architecturally REQUIRED — do not try to collapse them.
+ *
+ * Block 1 — :root { ... }
+ *   Base / light-mode token declarations. Every theme token originates here.
+ *
+ * Block 2 — @media (prefers-color-scheme: dark) { :root { ... } }
+ *   Dark-mode overrides applied automatically when the OS reports dark mode.
+ *   Only tokens that differ in dark mode are listed here.
+ *
+ * Block 3 — html.dark { ... }
+ *   Manual dark-mode toggle. Must be a COMPLETE, IDENTICAL copy of Block 2.
+ *   WHY: CSS class selectors and media queries cannot share definitions.
+ *        When the user manually enables dark mode (class toggle), Block 2
+ *        does not fire because the media query condition may be false.
+ *
+ * Block 4 — html.light { ... }
+ *   Manual light-mode toggle. Must be a COMPLETE copy of all theme-sensitive
+ *   tokens from Block 1 (all --orion-* colours + shadcn variables).
+ *   WHY: When OS=dark AND the user manually selects light mode, Block 2's
+ *        @media rule fires and overrides :root. Adding .light to html does
+ *        NOT suppress that media query. html.light re-declares everything
+ *        so its higher specificity wins over the @media dark :root override.
+ *        There is no pure-CSS mechanism to "cancel" a media query via a
+ *        class selector without redeclaring the affected properties.
+ *
+ * SYNC GUARD: tests/unit/design-system/css-token-sync.spec.ts
+ *   Automatically verifies that Block 3 = Block 2 and Block 4 ⊇ Block 1
+ *   (theme-sensitive tokens). Run `npm run test:unit` after any edit to
+ *   these blocks to catch drift early.
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ============================================
+   CSS Custom Properties
+   ============================================ */
+
+:root {
+  /* ==========================================
+     Colors - Light Mode (Story 1.3 AC#1)
+     ========================================== */
+
+  /* Primary Colors */
+  --orion-gold: #D4AF37;
+  /* Darker gold for UI elements on light backgrounds (2.64:1 on --orion-bg #FAF8F5, WCAG relative luminance) - Story 1.18 */
+  --orion-gold-accessible: #B8972F;
+  --orion-primary: #D4AF37;
+  --orion-primary-muted: rgba(212, 175, 55, 0.12);
+  --orion-primary-light: rgba(212, 175, 55, 0.05);
+
+  /* Background Colors */
+  --orion-bg: #FAF8F5;
+  --orion-surface: #FFFFFF;
+  --orion-surface-elevated: #FFFFFF;
+  --orion-bg-white: #FFFFFF;
+  --orion-bg-muted: rgba(249, 248, 246, 0.95);
+
+  /* Foreground Colors */
+  --orion-fg: #1A1A1A;
+  --orion-fg-muted: #6B6B6B;
+  --orion-fg-subtle: rgba(26, 26, 26, 0.4);
+  --orion-fg-faint: rgba(26, 26, 26, 0.2);
+
+  /* Border Colors */
+  --orion-border: #E5E5E5;
+  --orion-border-muted: rgba(26, 26, 26, 0.15);
+  --orion-border-subtle: rgba(26, 26, 26, 0.1);
+  --orion-border-faint: rgba(26, 26, 26, 0.05);
+
+  /* Status Colors */
+  --orion-blue: #5ba3cf;
+  --orion-success: #6ecf8e;
+  --orion-error: #cf6b6b;
+
+  /* Message Colors */
+  --orion-user-bubble: #D5D0C7;
+
+  /* Badge Colors */
+  --orion-badge-bg: #E5E1DA;
+
+  /* Code Block Colors */
+  --orion-code-bg: #3A3A3A;
+  --orion-code-border: #4A4A4A;
+  --orion-code-fg: #E8E8E8;
+
+  /* Scrollbar */
+  --orion-scrollbar: #CCCCCC;
+
+  /* Extended Background Colors */
+  --orion-bg-primary: #FAF8F5;
+  --orion-bg-secondary: #F3F0EB;
+  --orion-bg-tertiary: #EAE6DF;
+
+  /* === orion.design.md fg/bg spec-name ALIASES (TASK-001, lower-blast-radius) === */
+  --orion-fg-2: var(--orion-fg-muted); /* spec fg-2 = secondary text */
+  --orion-fg-3: var(--orion-fg-subtle); /* spec fg-3 = tertiary text */
+  --orion-fg-4: var(--orion-fg-faint); /* spec fg-4 = faint text */
+  --orion-bg-2: var(--orion-bg-tertiary); /* spec bg-2 = input/elevated fill */
+  --orion-bg-quaternary: #E0DCD5;
+  --orion-bg-elevated: #FFFFFF;
+  --orion-bg-raised: #FFFFFF;
+
+  /* Extended Text Colors */
+  --orion-text-primary: #1A1A1A;
+  --orion-text-secondary: #6B6B6B;
+  --orion-text-tertiary: #9CA3AF;
+  --orion-fg-secondary: #6B6B6B;
+
+  /* Extended Status & Semantic Colors */
+  --orion-warning: #d4a574;
+  --orion-info: #5ba3cf;
+  --orion-accent: #D4AF37;
+  --orion-muted: #9CA3AF;
+  --orion-gold-bright: #e5c04e;
+
+  /* Agent identity colors (DF4 — chat-v3-subagent-streaming).
+     Fixed across light/dark (identity, not theme); the dark blocks don't
+     override them, so this base :root definition resolves in every theme.
+     `--orion-agent-identity` = the generic live-state/identity carrier
+     (purple), distinct from app gold. Grounded in config.yaml color: fields. */
+  --orion-agent-identity: #8b7ec8;
+  --orion-agent-purple: #8b7ec8;
+  --orion-agent-red: #cf6b6b;
+  --orion-agent-teal: #6ec8c0;
+  --orion-agent-orange: #d4a574;
+  --orion-agent-green: #6ecf8e;
+  --orion-agent-blue: #5ba3cf;
+  --orion-agent-yellow: #d4c574;
+  --orion-agent-cyan: #6ec8d4;
+  --orion-agent-magenta: #c87ec0;
+
+  /* ==========================================
+     Spacing - 4px Base Unit (Story 1.3 AC#2)
+     ========================================== */
+
+  /* Base unit: 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ==========================================
+     Layout Dimensions (Story 1.3 AC#2)
+     ========================================== */
+
+  --orion-header-height: 80px;
+  --orion-header-height-compact: 70px;
+  --orion-sidebar-width: 240px; /* same width as --width-sidebar in the src/app/globals.css @theme block */
+  --orion-sidebar-collapsed: 72px;
+  --orion-rail-width: 64px;
+  --orion-rail-width-hover: 80px;
+  --orion-content-max-width: 850px;
+  --orion-canvas-width: 480px;
+  --orion-context-width: 320px;
+  --orion-chat-width: 480px;
+  --orion-chat-min-width: 400px;
+  --orion-grid-size: 40px;
+  --orion-grid-opacity: 0.03;
+  --orion-scrollbar-width: 4px;
+
+  /* ==========================================
+     Responsive Breakpoints (Story 1.10, 1.11)
+     ========================================== */
+
+  --orion-breakpoint-desktop: 1280px;
+  --orion-breakpoint-laptop: 1024px;  /* Story 1.11: Laptop breakpoint */
+  --orion-breakpoint-tablet: 768px;   /* Placeholder for Story 1.12 */
+
+  /* Story 1.11: Icon-only sidebar width at laptop breakpoint */
+  --orion-sidebar-icon-only: 48px;
+
+  /* ==========================================
+     Border Radius - Editorial Luxury (Story 1.3 AC#3)
+     Sharp corners throughout
+     ========================================== */
+
+  --orion-radius: 0;
+  --radius: 0rem;
+
+  /* ==========================================
+     Animation Timing (Story 1.3 AC#4)
+     ========================================== */
+
+  /* Duration tokens */
+  --duration-entrance: 200ms;
+  --duration-exit: 150ms;
+  --duration-state: 100ms;
+  --duration-canvas: 300ms;
+  --duration-pulse: 1500ms;
+  --duration-spinner: 1000ms;
+
+  /* Easing tokens */
+  --easing-luxury: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-in: ease-in;
+  --easing-out: ease-out;
+
+  /* Legacy easing (keep for backward compatibility) */
+  --orion-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --orion-easing-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --orion-easing-elegant: cubic-bezier(0.19, 1, 0.22, 1);
+  --orion-duration-fast: 150ms;
+  --orion-duration-normal: 300ms;
+  --orion-duration-medium: 500ms;
+  --orion-duration-slow: 700ms;
+  --orion-duration-slowest: 1200ms;
+  --orion-delay-1: 200ms;
+  --orion-delay-2: 400ms;
+  --orion-delay-3: 600ms;
+
+  /* ==========================================
+     Typography (Story 1.3 AC#1)
+     ========================================== */
+
+  --orion-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Cardo KILLED 2026-07-04 — serif token resolves to Inter (Sid's call). */
+  --orion-font-serif: 'Inter', system-ui, -apple-system, sans-serif;
+  --tracking-luxury: 0.15em;
+  --tracking-widest: 0.1em;
+  --orion-tracking-editorial: 0.25em;
+  --orion-tracking-ultra: 0.4em;
+
+  /* Typography scale */
+  --orion-text-display: 32px;
+
+  /* ==========================================
+     Shadows
+     ========================================== */
+
+  --orion-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --orion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --orion-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --orion-shadow-luxury: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  --orion-shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  --orion-shadow-focus: 0 0 0 2px rgba(212, 175, 55, 0.2);
+
+  /* ==========================================
+     Color Scheme Support (Story 1.13 AC#1)
+     ========================================== */
+
+  color-scheme: light dark;
+
+  /* ==========================================
+     shadcn/ui CSS Variable Overrides (Story 1.3 AC#1, AC#3)
+     ========================================== */
+
+  --background: 38 33% 97%;
+  --foreground: 0 0% 10%;
+  --primary: 43 65% 52%;
+  --primary-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 10%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 43 65% 52%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 59% 39%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 43 65% 52%;
+}
+
+/* ==========================================
+   Dark Mode (Story 1.3 AC#1)
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode color overrides */
+    --orion-bg: #121212;
+    --orion-surface: #1A1A1A;
+    --orion-surface-elevated: #242424;
+    --orion-fg: #e8e6e3;
+    --orion-fg-muted: #9CA3AF;
+    --orion-fg-subtle: rgba(250, 248, 245, 0.4);
+    --orion-fg-faint: rgba(250, 248, 245, 0.2);
+    --orion-border: #2D2D2D;
+    --orion-border-muted: rgba(250, 248, 245, 0.15);
+    --orion-border-subtle: rgba(250, 248, 245, 0.1);
+    --orion-border-faint: rgba(250, 248, 245, 0.05);
+    --orion-scrollbar: #333333;
+    --orion-success: #6ecf8e;
+    --orion-error: #cf6b6b;
+    --orion-badge-bg: #3D3D3D;
+    --orion-user-bubble: #262524;
+
+    /* Extended dark overrides */
+    --orion-bg-white: #1A1A1A;
+    --orion-bg-muted: rgba(30, 30, 30, 0.95);
+    --orion-bg-primary: #121212;
+    --orion-bg-secondary: #1E1E1E;
+    --orion-bg-tertiary: #2A2A2A;
+
+  /* === orion.design.md fg/bg spec-name ALIASES (dark, TASK-001) === */
+  --orion-fg-2: var(--orion-fg-muted);
+  --orion-fg-3: var(--orion-fg-subtle);
+  --orion-fg-4: var(--orion-fg-faint);
+  --orion-bg-2: var(--orion-bg-tertiary);
+    --orion-bg-quaternary: #333333;
+    --orion-bg-elevated: #242424;
+    --orion-bg-raised: #1E1E1E;
+    --orion-text-primary: #FAF8F5;
+    --orion-text-secondary: #9CA3AF;
+    --orion-text-tertiary: #6B7280;
+    --orion-fg-secondary: #9CA3AF;
+    --orion-warning: #d4a574;
+    --orion-info: #5ba3cf;
+    --orion-accent: #D4AF37;
+    --orion-muted: #6B7280;
+    --orion-gold-bright: #e5c04e;
+
+    /* shadcn/ui dark overrides */
+    --background: 0 0% 7%;
+    --foreground: 38 33% 97%;
+    --card: 0 0% 10%;
+    --card-foreground: 38 33% 97%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 38 33% 97%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 38 33% 97%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 61%;
+    --accent: 43 65% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+  }
+}
+
+/* ==========================================
+   Manual Theme Toggle Classes (Story 1.14)
+   Class-based overrides take precedence over media query
+   ========================================== */
+
+/* Manual dark mode toggle class */
+html.dark {
+  --orion-bg: #121212;
+  --orion-surface: #1A1A1A;
+  --orion-surface-elevated: #242424;
+  --orion-fg: #e8e6e3;
+  --orion-fg-muted: #9CA3AF;
+  --orion-fg-subtle: rgba(250, 248, 245, 0.4);
+  --orion-fg-faint: rgba(250, 248, 245, 0.2);
+  --orion-border: #2D2D2D;
+  --orion-border-muted: rgba(250, 248, 245, 0.15);
+  --orion-border-subtle: rgba(250, 248, 245, 0.1);
+  --orion-border-faint: rgba(250, 248, 245, 0.05);
+  --orion-scrollbar: #333333;
+  --orion-success: #6ecf8e;
+  --orion-error: #cf6b6b;
+  --orion-badge-bg: #3D3D3D;
+  --orion-user-bubble: #262524;
+
+  /* Extended dark overrides */
+  --orion-bg-white: #1A1A1A;
+  --orion-bg-muted: rgba(30, 30, 30, 0.95);
+  --orion-bg-primary: #121212;
+  --orion-bg-secondary: #1E1E1E;
+  --orion-bg-tertiary: #2A2A2A;
+
+  /* === orion.design.md fg/bg spec-name ALIASES (TASK-001) === */
+  --orion-fg-2: var(--orion-fg-muted);
+  --orion-fg-3: var(--orion-fg-subtle);
+  --orion-fg-4: var(--orion-fg-faint);
+  --orion-bg-2: var(--orion-bg-tertiary);
+  --orion-bg-quaternary: #333333;
+  --orion-bg-elevated: #242424;
+  --orion-bg-raised: #1E1E1E;
+  --orion-text-primary: #FAF8F5;
+  --orion-text-secondary: #9CA3AF;
+  --orion-text-tertiary: #6B7280;
+  --orion-fg-secondary: #9CA3AF;
+  --orion-warning: #d4a574;
+  --orion-info: #5ba3cf;
+  --orion-accent: #D4AF37;
+  --orion-muted: #6B7280;
+  --orion-gold-bright: #e5c04e;
+
+  /* shadcn/ui dark overrides */
+  --background: 0 0% 7%;
+  --foreground: 38 33% 97%;
+  --card: 0 0% 10%;
+  --card-foreground: 38 33% 97%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 38 33% 97%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 38 33% 97%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 61%;
+  --accent: 43 65% 52%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+}
+
+/* Manual light mode toggle class (Story 1.14 AC#2)
+   COMPLETE mirror of :root — prevents @media dark fallthrough
+   when OS=dark + manual=light */
+html.light {
+  /* Primary Colors (match :root) */
+  --orion-gold: #D4AF37;
+  --orion-gold-accessible: #B8972F;
+  --orion-primary: #D4AF37;
+  --orion-primary-muted: rgba(212, 175, 55, 0.12);
+  --orion-primary-light: rgba(212, 175, 55, 0.05);
+
+  /* Background Colors */
+  --orion-bg: #FAF8F5;
+  --orion-surface: #FFFFFF;
+  --orion-surface-elevated: #FFFFFF;
+  --orion-bg-white: #FFFFFF;
+  --orion-bg-muted: rgba(249, 248, 246, 0.95);
+
+  /* Foreground Colors */
+  --orion-fg: #1A1A1A;
+  --orion-fg-muted: #6B6B6B;
+  --orion-fg-subtle: rgba(26, 26, 26, 0.4);
+  --orion-fg-faint: rgba(26, 26, 26, 0.2);
+
+  /* Border Colors */
+  --orion-border: #E5E5E5;
+  --orion-border-muted: rgba(26, 26, 26, 0.15);
+  --orion-border-subtle: rgba(26, 26, 26, 0.1);
+  --orion-border-faint: rgba(26, 26, 26, 0.05);
+
+  /* Status Colors */
+  --orion-blue: #5ba3cf;
+  --orion-success: #6ecf8e;
+  --orion-error: #cf6b6b;
+
+  /* Message Colors */
+  --orion-user-bubble: #D5D0C7;
+
+  /* Badge Colors */
+  --orion-badge-bg: #E5E1DA;
+
+  /* Code Block Colors — intentionally dark in both themes.
+     Code blocks use a dark background regardless of light/dark mode. */
+  --orion-code-bg: #3A3A3A;
+  --orion-code-border: #4A4A4A;
+  --orion-code-fg: #E8E8E8;
+
+  /* Scrollbar */
+  --orion-scrollbar: #CCCCCC;
+
+  /* Extended Background Colors */
+  --orion-bg-primary: #FAF8F5;
+  --orion-bg-secondary: #F3F0EB;
+  --orion-bg-tertiary: #EAE6DF;
+
+  /* === orion.design.md fg/bg spec-name ALIASES (TASK-001) === */
+  --orion-fg-2: var(--orion-fg-muted);
+  --orion-fg-3: var(--orion-fg-subtle);
+  --orion-fg-4: var(--orion-fg-faint);
+  --orion-bg-2: var(--orion-bg-tertiary);
+  --orion-bg-quaternary: #E0DCD5;
+  --orion-bg-elevated: #FFFFFF;
+  --orion-bg-raised: #FFFFFF;
+
+  /* Extended Text Colors */
+  --orion-text-primary: #1A1A1A;
+  --orion-text-secondary: #6B6B6B;
+  --orion-text-tertiary: #9CA3AF;
+  --orion-fg-secondary: #6B6B6B;
+
+  /* Extended Status & Semantic Colors */
+  --orion-warning: #d4a574;
+  --orion-info: #5ba3cf;
+  --orion-accent: #D4AF37;
+  --orion-muted: #9CA3AF;
+  --orion-gold-bright: #e5c04e;
+
+  /* Agent identity colors (fixed across light/dark; match :root) */
+  --orion-agent-identity: #8b7ec8;
+  --orion-agent-purple: #8b7ec8;
+  --orion-agent-red: #cf6b6b;
+  --orion-agent-teal: #6ec8c0;
+  --orion-agent-orange: #d4a574;
+  --orion-agent-green: #6ecf8e;
+  --orion-agent-blue: #5ba3cf;
+  --orion-agent-yellow: #d4c574;
+  --orion-agent-cyan: #6ec8d4;
+  --orion-agent-magenta: #c87ec0;
+
+  /* shadcn/ui light overrides */
+  --background: 38 33% 97%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 10%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 43 65% 52%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 59% 39%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 43 65% 52%;
+}
+
+/* Backdrop opacity adjustments for manual dark mode class (Story 1.14) */
+html.dark .backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   Theme Transition (Story 1.13 AC#5)
+   200ms crossfade for smooth theme switching
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+/* Disable transitions for reduced motion (Story 1.13 AC#7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+/* Overlay surfaces — dropdowns, listboxes, menus, comboboxes, popovers, and
+   tooltips — round their corners app-wide (the "new design" rounded edges).
+   Same unlayered attribute-selector mechanism as the carve-outs below:
+   `[role="…"]` (0,1,0) beats the universal `* { border-radius: 0 }` (0,0,0)
+   under equal importance, so every ARIA overlay rounds automatically with no
+   per-component class. 8px == the command-palette / `rounded-card` canonical.
+   Placed BEFORE the `rounded-N` carve-outs so a component can still opt into a
+   different radius with an explicit `rounded-N` class (equal specificity →
+   later source rule wins). `role="dialog"` is intentionally EXCLUDED — that role
+   often sits on a full-screen modal backdrop rather than the rounded content
+   box; dialog content rounds via its own `rounded-card`. `role="combobox"` is
+   also excluded — that role marks the trigger input/button, not the dropdown
+   surface (the surface carries its own `role="listbox"`). */
+[role="listbox"],
+[role="menu"],
+[role="tooltip"] { border-radius: 8px !important; }
+
+/* Primitive radius carve-outs — UNLAYERED, via attribute selectors (intentional).
+   Why not the obvious forms:
+     - `@layer base { .rounded-card }` (further down): cascade order is not the
+       obstacle (layered !important beats the unlayered `*` reset); the obstacle
+       is the class-selector form, which Tailwind v4 strips (next bullet), so
+       these carve-outs do not rely on that layered block.
+     - `@utility rounded-card` / plain `.rounded-card { }` get STRIPPED by
+       Tailwind v4 — `rounded-*` collides with its built-in border-radius utility
+       namespace, so the source rule never reaches the output.
+   `[class~="rounded-card"]` is NOT seen as a utility (Tailwind leaves it as-is),
+   stays unlayered, and wins on specificity ((0,1,0) > the universal `*` (0,0,0)
+   under equal importance) — so the Card/Pill/dot primitives finally render their
+   canonical radii app-wide. */
+[class~="rounded-card"] { border-radius: 8px !important; }
+[class~="rounded-pill"] { border-radius: 100px !important; }
+[class~="rounded-dot"] { border-radius: 50% !important; }
+/* V3 chat-workspace radii (2026-06-02) — same unlayered attribute-selector
+   mechanism as the canonical primitives above. Tailwind v4 strips `.rounded-*`
+   source rules, so these arbitrary radii must be expressed as attribute
+   selectors to survive. Used by the composer (4px shell/send, 2px kbd/stop),
+   autocomplete/permission popovers (6/10/12px), and the user message bubble. */
+[class~="rounded-2"]  { border-radius: 2px  !important; }
+[class~="rounded-3"]  { border-radius: 3px  !important; } /* v3 — kbd/prov/priority chips, files-summary-bar (TASK-001) */
+[class~="rounded-4"]  { border-radius: 4px  !important; }
+[class~="rounded-5"]  { border-radius: 5px  !important; } /* v3 — nav-item, jump-nav, kb-advance, sess-menu, vt-btn (TASK-001) */
+[class~="rounded-6"]  { border-radius: 6px  !important; }
+[class~="rounded-10"] { border-radius: 10px !important; }
+[class~="rounded-12"] { border-radius: 12px !important; }
+/* User message bubble — asymmetric 12/12/2/12 signature. */
+[class~="rounded-userbubble"] { border-radius: 12px 12px 2px 12px !important; }
+
+/* Project-page editorial scale root (TASK-001 — build-spec synth.foundationFirst #1).
+   Scopes the 13px base + tabular figures to the project page ONLY; the rest of the
+   app keeps its 16px base. Apply on ProjectPageShell / the dashboard inner wrapper.
+   Children using text-* utilities still override (direct rule beats inheritance). */
+.project-page-root {
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spinner carve-out: animate-spin elements must be circular.
+   Layered !important beats unlayered !important per CSS cascade spec. */
+@layer base {
+  .animate-spin {
+    border-radius: 9999px !important;
+  }
+}
+
+/* Timeline dot carve-out: timeline indicator dots must be circular.
+   Layered !important beats unlayered !important per CSS cascade spec. */
+@layer base {
+  .timeline-dot {
+    border-radius: 9999px !important;
+  }
+}
+
+/* Primitive radius carve-outs (TASK-004): the global radius:0 reset above
+   silently ignores rounded-* utilities, so the Pill/AgentDot/PillDot/
+   interactive-Card primitives opt back into their canonical radii here.
+   Same mechanism as the .animate-spin / .timeline-dot exceptions
+   (component-standards Rule 4). Layered !important beats unlayered !important. */
+@layer base {
+  .rounded-pill {
+    border-radius: 100px !important; /* chip = 100px pill */
+  }
+  .rounded-dot {
+    border-radius: 50% !important; /* agent-dot circle */
+  }
+  .rounded-card {
+    border-radius: 8px !important; /* interactive card */
+  }
+}
+
+html {
+  font-family: var(--orion-font-sans);
+  color: var(--orion-fg);
+  background-color: var(--orion-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Story 1.10 AC#3: Prevent horizontal scrolling at viewport level */
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+  /* Story 1.10 AC#3: Prevent horizontal scrolling at viewport level */
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--orion-primary);
+  /* Text on gold is ALWAYS dark ink (#1A1A1A) — DESIGN.md text-on-gold lock */
+  color: #1A1A1A;
+}
+
+/* ============================================
+   Prose / Typography Plugin Theme Override
+   ============================================
+   MOVED to src/app/globals.css as UNLAYERED CSS.
+   The @tailwindcss/typography plugin outputs to @layer utilities,
+   which always beats @layer components regardless of specificity.
+   Unlayered styles beat all layered styles per CSS spec.
+   Both light-mode variable overrides AND dark-mode color overrides
+   now live in src/app/globals.css (after @plugin directive).
+   See: docs/design/reference/tailwind-v4-conventions.md
+   ============================================ */
+
+/* ============================================
+   Typography
+   ============================================ */
+
+/* Heading defaults in @layer base so Tailwind utilities (in @layer utilities)
+   can override them. Without this, unlayered styles beat all layered styles
+   in Tailwind v4's CSS layer cascade — making text-sm on an <h3> useless. */
+@layer base {
+  /* NO font-family here: headings inherit the Inter stack that the html
+     rule sets through --orion-font-sans.
+     tests/unit/fonts/global-styles.spec.ts fails if this heading rule
+     gains a font-family declaration. */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  h1 { font-size: 96px; line-height: 0.9; }
+  h2 { font-size: 72px; line-height: 0.95; }
+  h3 { font-size: 48px; }
+  h4 { font-size: 36px; }
+  h5 { font-size: 24px; }
+  h6 { font-size: 20px; }
+}
+
+@layer components {
+  .serif {
+    font-family: var(--orion-font-serif);
+  }
+
+  /* Display text - 32px per spec */
+  .text-display {
+    font-size: 32px;
+    font-family: var(--orion-font-serif);
+  }
+
+  /* Editorial tracking */
+  .tracking-editorial { letter-spacing: var(--orion-tracking-editorial); }
+  .tracking-luxury { letter-spacing: var(--tracking-luxury); }
+  .tracking-ultra { letter-spacing: var(--orion-tracking-ultra); }
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: var(--orion-scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--orion-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orion-scrollbar);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orion-primary);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--orion-scrollbar) var(--orion-bg);
+}
+
+/* ============================================
+   Keyframe Animations (Story 1.3 AC#4)
+   ============================================ */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Epic A2: Floating Permission Queue - exit animation */
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes imageReveal {
+  from {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes goldSlide {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Project-page v3 live-presence pulse (TASK-001 — build-spec synth.progressPrimitives).
+   Subtle expanding gold ring 3px→7px, opacity .18→.06. Shared by PulseDot,
+   StatusDot active/liveness variants, and the SegmentBar active segment — defined
+   ONCE here. Pure CSS, so the global prefers-reduced-motion reset disables it;
+   primitives ported to motion/react MUST additionally gate via useReducedMotion. */
+@keyframes orion-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18); }
+  50%      { box-shadow: 0 0 0 7px rgba(212, 175, 55, 0.06); }
+}
+.animate-orion-pulse { animation: orion-pulse 1.8s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   Status Indicator Animations (Story 1.9)
+   ============================================ */
+
+/**
+ * Status pulse animation for thinking/waiting states
+ * AC#8: 1500ms ease-in-out loop
+ */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+/**
+ * Status spin animation for acting state
+ * 1000ms linear infinite
+ */
+@keyframes status-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer components {
+  .animate-status-pulse {
+    animation: status-pulse var(--duration-pulse) ease-in-out infinite;
+  }
+
+  .animate-status-spin {
+    animation: status-spin var(--duration-spinner) linear infinite;
+  }
+}
+
+/* Respect prefers-reduced-motion (AC#9 accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-status-pulse,
+  .animate-status-spin {
+    animation: none;
+  }
+}
+
+/* Animation utility classes */
+@layer components {
+  .animate-reveal {
+    animation: reveal var(--duration-entrance) var(--easing-out) forwards;
+  }
+
+  .animate-reveal.delay-1 { animation-delay: var(--orion-delay-1); }
+  .animate-reveal.delay-2 { animation-delay: var(--orion-delay-2); }
+  .animate-reveal.delay-3 { animation-delay: var(--orion-delay-3); }
+
+  .animate-image-reveal {
+    animation: imageReveal 2s var(--orion-easing) forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in var(--duration-entrance) var(--easing-out) forwards;
+  }
+
+  .animate-pulse {
+    animation: pulse var(--duration-pulse) ease-in-out infinite;
+  }
+
+  .animate-spin {
+    animation: spin var(--duration-spinner) linear infinite;
+  }
+
+  /* Stagger delay classes */
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.4s; }
+  .delay-3 { animation-delay: 0.6s; }
+}
+
+/* ============================================
+   Permission UI Pulse Border Animations
+   Phase 0: Permission Infrastructure
+   ============================================ */
+
+/**
+ * Pulse border animations for permission UI
+ * Blue = safe/waiting, Red = dangerous
+ */
+@keyframes pulse-border-blue {
+  0%, 100% {
+    border-color: var(--orion-blue);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orion-blue) 40%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--orion-blue) 60%, transparent);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--orion-blue) 20%, transparent);
+  }
+}
+
+@keyframes pulse-border-red {
+  0%, 100% {
+    border-color: var(--orion-error);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orion-error) 40%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--orion-error) 60%, transparent);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--orion-error) 20%, transparent);
+  }
+}
+
+@keyframes pulse-border-amber {
+  0%, 100% {
+    border-color: var(--orion-warning);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orion-warning) 40%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--orion-warning) 60%, transparent);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--orion-warning) 20%, transparent);
+  }
+}
+
+@layer components {
+  .animate-pulse-border-blue {
+    animation: pulse-border-blue var(--duration-pulse) ease-in-out infinite;
+  }
+
+  .animate-pulse-border-red {
+    animation: pulse-border-red var(--duration-pulse) ease-in-out infinite;
+  }
+
+  .animate-pulse-border-amber {
+    animation: pulse-border-amber var(--duration-pulse) ease-in-out infinite;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-border-blue,
+  .animate-pulse-border-red,
+  .animate-pulse-border-amber {
+    animation: none;
+  }
+
+  /* Static border instead of animation */
+  .animate-pulse-border-blue {
+    border-color: var(--orion-blue);
+  }
+
+  .animate-pulse-border-red {
+    border-color: var(--orion-error);
+  }
+
+  .animate-pulse-border-amber {
+    border-color: var(--orion-warning);
+  }
+}
+
+/* ============================================
+   Activity Stream Styles (Phase 4)
+   Compact Activity Stream UI
+   ============================================ */
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@layer components {
+  /**
+   * Thinking Block
+   * Gold left border with gradient background
+   */
+  .thinking-block {
+    border-left: 2px solid var(--orion-gold);
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.04) 0%, transparent 100%);
+  }
+
+  /**
+   * Streaming Cursor Animation
+   * Blinking gold cursor for active text streaming
+   */
+  .streaming-cursor::after {
+    content: '\258B';
+    animation: blink-cursor 1s step-end infinite;
+    color: var(--orion-gold);
+    margin-left: 2px;
+  }
+}
+
+/* Respect reduced motion for streaming cursor */
+@media (prefers-reduced-motion: reduce) {
+  .streaming-cursor::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   Component Base Styles
+   ============================================ */
+
+/* Grid background pattern: single token-based implementation lives in
+   src/app/globals.css as `@utility grid-bg`. */
+
+@layer components {
+  /* Gold slide button */
+  .btn-gold-slide {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--orion-border);
+    transition: color 0.5s var(--orion-easing);
+    z-index: 1;
+    padding: 16px 40px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: var(--tracking-luxury);
+    text-transform: uppercase;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .btn-gold-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--orion-primary);
+    transform: translateX(-101%);
+    transition: transform 0.5s var(--orion-easing);
+    z-index: -1;
+  }
+
+  .btn-gold-slide:hover::after {
+    transform: translateX(0);
+  }
+
+  .btn-gold-slide:hover {
+    /* Text on gold is ALWAYS dark ink (#1A1A1A) — DESIGN.md text-on-gold lock */
+    color: #1A1A1A;
+    border-color: var(--orion-primary);
+  }
+
+  /* Luxury card */
+  .luxury-card {
+    border-top: 1px solid var(--orion-border);
+    transition: all 0.5s var(--orion-easing);
+  }
+
+  .luxury-card img {
+    filter: grayscale(100%);
+    transition: filter 1.5s var(--orion-easing), transform 1.5s var(--orion-easing);
+  }
+
+  .luxury-card:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+
+  .luxury-card:hover {
+    border-color: var(--orion-primary);
+  }
+
+  /* Canvas Editorial — grayscale-to-color image hover */
+  .canvas-image-hover img {
+    filter: grayscale(100%);
+    transition: filter 1.5s var(--orion-easing), transform 0.8s var(--orion-easing);
+  }
+
+  .canvas-image-hover:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+  }
+
+  /* Dot pattern background */
+  .dots-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(26, 26, 26, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Chat message styles */
+  .chat-user {
+    background-color: var(--orion-fg);
+    color: var(--orion-bg);
+    padding: 1rem;
+  }
+
+  .chat-agent {
+    padding-left: 1rem;
+    border-left: 2px solid rgba(212, 175, 55, 0.3);
+  }
+
+  /* Writing mode for vertical text */
+  .writing-vertical {
+    writing-mode: vertical-lr;
+  }
+}
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+
+@layer components {
+  /* Panel transitions */
+  .panel-transition {
+    transition: all 0.6s var(--orion-easing);
+  }
+
+  /* Sidebar states — !important removed; layered specificity is sufficient */
+  .sidebar-collapsed {
+    width: 0;
+    border-right: none;
+    overflow: hidden;
+  }
+
+  /* Canvas states — !important removed; layered specificity is sufficient */
+  .canvas-closed {
+    width: 0;
+    border-left: none;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  /* Active navigation item */
+  .sidebar-active {
+    background-color: var(--orion-fg);
+    color: var(--orion-bg);
+  }
+
+  /* Active navigation with gold border — !important removed; layered specificity is sufficient */
+  .active-nav {
+    color: var(--orion-primary);
+    border-color: var(--orion-primary);
+  }
+}
+
+/* ============================================
+   Focus Styles (Story 1.16)
+   ============================================ */
+
+/**
+ * Unified Focus Ring Utility - Story 1.16
+ *
+ * AC#1: 2px gold outline with 2px offset on keyboard Tab navigation
+ * AC#4: Focus-visible only (no focus ring on mouse click)
+ * AC#7: Focus indicator instant (no animation delay), 0px border-radius
+ */
+
+/* Remove default focus outlines - we use focus-visible pattern */
+*:focus {
+  outline: none;
+}
+
+/* Unified focus-visible pattern for all interactive elements */
+*:focus-visible {
+  outline: 2px solid var(--orion-gold);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Focus ring utility class - gold (default) */
+  .focus-ring-gold:focus-visible {
+    outline: 2px solid var(--orion-gold);
+    outline-offset: 2px;
+  }
+
+  /* Focus ring utility class - error (for destructive actions) */
+  .focus-ring-error:focus-visible {
+    outline: 2px solid var(--orion-error);
+    outline-offset: 2px;
+  }
+}
+
+/* Remove default focus for styled inputs (handled by focus-visible) */
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+  outline: none;
+}
+
+/* AC#8: Reduced motion - instant focus transitions */
+@media (prefers-reduced-motion: reduce) {
+  *:focus-visible {
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .btn-gold-slide,
+  nav,
+  aside {
+    display: none;
+  }
+}
+
+/* ==========================================
+   Reduced Motion Support (Story 1.19)
+   WCAG 2.1 compliance for vestibular disorders
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   Activity Stream V3 Animations
+   Claude Code-style shimmer and pulse effects
+   ============================================ */
+
+/* Gold shimmer on text - sweeps across while working */
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Gold dot pulse - glows while active */
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orion-gold) 40%, transparent);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--orion-gold) 60%, transparent);
+    opacity: 0.8;
+  }
+}
+
+@layer components {
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--orion-fg-muted) 0%,
+      var(--orion-gold) 25%,
+      var(--orion-fg-muted) 50%,
+      var(--orion-gold) 75%,
+      var(--orion-fg-muted) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: text-shimmer 2s ease-in-out infinite;
+  }
+
+  .status-dot-active {
+    animation: gold-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+/* Reduced motion support for V3 animations */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .status-dot-active {
+    animation: none;
+  }
+  .text-shimmer {
+    color: var(--orion-fg-muted);
+    background: none;
+  }
+}
+
+@layer components {
+  /* Tool detail code blocks - dark gray (Claude Code style) */
+  .tool-detail-block {
+    background-color: var(--orion-code-bg);
+    border: 1px solid var(--orion-code-border);
+  }
+}
+
+/* ============================================
+   Sidebar Animation Utilities (Phase 1)
+   ============================================ */
+
+/* Slide-in keyframe */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Breathing dot keyframe */
+@keyframes breathing-dot {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Scale bounce keyframe */
+@keyframes scale-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@layer components {
+  /* Slide-in with staggered delays */
+  .animate-slide-in {
+    opacity: 0;
+    animation: slide-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Three-dot breathing pattern */
+  .breathing-dot-1 { animation: breathing-dot 1.5s infinite ease-in-out; }
+  .breathing-dot-2 { animation: breathing-dot 1.5s infinite ease-in-out 0.2s; }
+  .breathing-dot-3 { animation: breathing-dot 1.5s infinite ease-in-out 0.4s; }
+
+  /* Project selection bounce */
+  .project-selection-bounce {
+    animation: scale-bounce 0.4s ease-in-out;
+  }
+
+  /* Project name underline */
+  .project-underline {
+    box-shadow: inset 0 -1px 0 0 var(--orion-gold);
+  }
+
+  /* Hide scrollbar but allow scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Reduced motion support for sidebar animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in,
+  .breathing-dot-1,
+  .breathing-dot-2,
+  .breathing-dot-3,
+  .project-selection-bounce {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

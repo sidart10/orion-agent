@@ -1,0 +1,17 @@
+{
+  "id": "capture-pdf-paper",
+  "name": "Capture PDF / Paper skill",
+  "owner": "runtime",
+  "kind": "skill-eval",
+  "description": "Contract gate for the capture-pdf-paper skill: files papers/PDFs as type=paper via the orion para capture-resource sink (which extracts PDF text via unpdf), prefers the PDF URL over the abstract page, AI-WITH-YOU seam, dual-engine bare names. Sink dedup/write covered offline by tests/unit/sidecar/cli/lib/para-capture-resource.spec.ts.",
+  "skill": "prompts/skills/capture-pdf-paper/SKILL.md",
+  "primitive": "orion para capture-resource",
+  "modes": ["deterministic"],
+  "requires": { "sidecar": false, "fixtureVault": false, "network": false, "realVault": false },
+  "allowedModels": [],
+  "costClass": "none",
+  "runner": "node evals/skills/capture-pdf-paper/run.mjs",
+  "scenarios": [
+    { "id": "skill-contract", "name": "SKILL.md contract (type=paper/prefer-pdf-url/seam/bare-names)" }
+  ]
+}

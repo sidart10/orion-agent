@@ -1,0 +1,9 @@
+# Deps for ouros_harness.py and its bridges (exa_search.py, nia_docs.py).
+# Installed in tools/.venv (Python 3.12, managed by uv). The harness auto-execs
+# into that venv, so any `python3 tools/ouros_harness.py` invocation works.
+#
+# Provision / reinstall:
+#   uv venv tools/.venv --python 3.12
+#   uv pip install --python tools/.venv/bin/python -r tools/requirements.txt
+aiohttp>=3.9
+ouros>=0.0.7  # sandboxed Python REPL — powers /research and /autonomous-research

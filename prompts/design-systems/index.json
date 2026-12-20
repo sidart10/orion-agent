@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "orion-design-systems/v1",
+  "source": "bundled",
+  "vendored_from": "nexu-io/open-design (Apache-2.0)",
+  "systems": [
+    {
+      "slug": "airbnb",
+      "id": "airbnb",
+      "name": "Airbnb",
+      "category": "E-Commerce & Retail",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "apple",
+      "id": "apple",
+      "name": "Apple",
+      "category": "Media & Consumer",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "arc",
+      "id": "arc",
+      "name": "Arc Browser",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "atelier-zero",
+      "id": "atelier-zero",
+      "name": "Atelier Zero",
+      "category": "Editorial · Studio",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "bento",
+      "id": "bento",
+      "name": "Bento",
+      "category": "Layout & Structure",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "bold",
+      "id": "bold",
+      "name": "Bold",
+      "category": "Bold & Expressive",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "brutalist",
+      "id": "brutalist",
+      "name": "Brutalist / experimental — Are.na / Yale",
+      "category": "Direction",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css"
+      }
+    },
+    {
+      "slug": "cal",
+      "id": "cal",
+      "name": "Cal.com",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "canva",
+      "id": "canva",
+      "name": "Canva",
+      "category": "Design & Creative",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "claude",
+      "id": "claude",
+      "name": "Claude (Anthropic)",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "clean",
+      "id": "clean",
+      "name": "Clean",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "cohere",
+      "id": "cohere",
+      "name": "Cohere",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "corporate",
+      "id": "corporate",
+      "name": "Corporate",
+      "category": "Professional & Corporate",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "cursor",
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "Developer Tools",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "dashboard",
+      "id": "dashboard",
+      "name": "Dashboard",
+      "category": "Professional & Corporate",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "default",
+      "id": "default",
+      "name": "Neutral Modern",
+      "category": "Starter",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "discord",
+      "id": "discord",
+      "name": "Discord",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "editorial",
+      "id": "editorial",
+      "name": "Editorial",
+      "category": "Creative & Artistic",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "editorial-monocle",
+      "id": "editorial-monocle",
+      "name": "Editorial — Monocle / FT",
+      "category": "Direction",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css"
+      }
+    },
+    {
+      "slug": "elegant",
+      "id": "elegant",
+      "name": "Elegant",
+      "category": "Professional & Corporate",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "figma",
+      "id": "figma",
+      "name": "Figma",
+      "category": "Design & Creative",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "framer",
+      "id": "framer",
+      "name": "Framer",
+      "category": "Design & Creative",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "github",
+      "id": "github",
+      "name": "GitHub",
+      "category": "Developer Tools",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "glassmorphism",
+      "id": "glassmorphism",
+      "name": "Glassmorphism",
+      "category": "Morphism & Effects",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "huggingface",
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "human-approachable",
+      "id": "human-approachable",
+      "name": "Human / approachable — Airbnb / Duolingo",
+      "category": "Direction",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css"
+      }
+    },
+    {
+      "slug": "intercom",
+      "id": "intercom",
+      "name": "Intercom",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "linear-app",
+      "id": "linear-app",
+      "name": "Linear",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "material",
+      "id": "material",
+      "name": "Material",
+      "category": "Professional & Corporate",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "minimal",
+      "id": "minimal",
+      "name": "Minimal",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "mistral-ai",
+      "id": "mistral-ai",
+      "name": "Mistral AI",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "modern",
+      "id": "modern",
+      "name": "Modern",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "modern-minimal",
+      "id": "modern-minimal",
+      "name": "Modern minimal — Linear / Vercel",
+      "category": "Direction",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css"
+      }
+    },
+    {
+      "slug": "mono",
+      "id": "mono",
+      "name": "Mono",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "neobrutalism",
+      "id": "neobrutalism",
+      "name": "Neobrutalism",
+      "category": "Bold & Expressive",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "nike",
+      "id": "nike",
+      "name": "Nike",
+      "category": "E-Commerce & Retail",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "notion",
+      "id": "notion",
+      "name": "Notion",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "openai",
+      "id": "openai",
+      "name": "OpenAI",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "perplexity",
+      "id": "perplexity",
+      "name": "Perplexity AI",
+      "category": "AI & LLM",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "premium",
+      "id": "premium",
+      "name": "Premium",
+      "category": "Professional & Corporate",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "raycast",
+      "id": "raycast",
+      "name": "Raycast",
+      "category": "Developer Tools",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "refined",
+      "id": "refined",
+      "name": "Refined",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "revolut",
+      "id": "revolut",
+      "name": "Revolut",
+      "category": "Fintech & Crypto",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "sentry",
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "Backend & Data",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "shadcn",
+      "id": "shadcn",
+      "name": "Shadcn",
+      "category": "Modern & Minimal",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "shopify",
+      "id": "shopify",
+      "name": "Shopify",
+      "category": "E-Commerce & Retail",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "slack",
+      "id": "slack",
+      "name": "Slack",
+      "category": "Productivity & SaaS",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "spotify",
+      "id": "spotify",
+      "name": "Spotify",
+      "category": "Media & Consumer",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "stripe",
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "Fintech & Crypto",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "supabase",
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "Backend & Data",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "tech-utility",
+      "id": "tech-utility",
+      "name": "Tech / utility — Datadog / GitHub",
+      "category": "Direction",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css"
+      }
+    },
+    {
+      "slug": "uber",
+      "id": "uber",
+      "name": "Uber",
+      "category": "Media & Consumer",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "vercel",
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "Developer Tools",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "warm-editorial",
+      "id": "warm-editorial",
+      "name": "Warm Editorial",
+      "category": "Starter",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "warp",
+      "id": "warp",
+      "name": "Warp",
+      "category": "Developer Tools",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "webflow",
+      "id": "webflow",
+      "name": "Webflow",
+      "category": "Design & Creative",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    },
+    {
+      "slug": "wise",
+      "id": "wise",
+      "name": "Wise",
+      "category": "Fintech & Crypto",
+      "files": {
+        "design": "DESIGN.md",
+        "usage": "USAGE.md",
+        "tokens": "tokens.css",
+        "components": "components.manifest.json"
+      }
+    }
+  ]
+}

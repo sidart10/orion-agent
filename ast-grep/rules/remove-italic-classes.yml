@@ -1,0 +1,22 @@
+id: remove-italic-classes
+language: tsx
+rule:
+  pattern:
+    context: '"$TEXT"'
+    selector: string_fragment
+constraints:
+  TEXT:
+    regex: '(^|\s)italic(\s|$)'
+transform:
+  STEP1:
+    replace:
+      source: $TEXT
+      replace: '(^|\s)italic(\s|$)'
+      by: '$1$2'
+  STEP2:
+    replace:
+      source: $STEP1
+      replace: '\s{2,}'
+      by: ' '
+fix: '$STEP2'
+message: 'No italics anywhere in Orion UI (BRAND.md rule)'

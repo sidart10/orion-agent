@@ -1,0 +1,56 @@
+name: Bug
+description: Report a bug in Orion Agent.
+labels: ['bug', 'needs-triage']
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, and what Orion did. Paste errors, logs or a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The shortest path from a fresh launch. Say "not reproducible yet" if you don't have one.
+      placeholder: |
+        1. Open a new chat
+        2. Send "..."
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat / streaming
+        - Sidecar / Pi runtime
+        - Permissions / sandbox
+        - MCP / tools
+        - Automations / cron
+        - Memory / PARA / vault (Second Brain)
+        - Canvas / design systems
+        - Settings / onboarding
+        - AI Accounts (BYOK / OAuth / Ollama)
+        - Build / release / CI
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: App version (Settings → About), or the commit / branch if running from source.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Optional. The check that proves it's fixed (a test, a command, a screen). Triage fills this in if you leave it empty.

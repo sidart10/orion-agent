@@ -1,0 +1,6 @@
+{
+  "type": "permissionResponse",
+  "requestId": "perm-1",
+  "allowed": true,
+  "message": null
+}

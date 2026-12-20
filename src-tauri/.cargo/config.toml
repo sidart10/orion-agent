@@ -1,0 +1,22 @@
+# Dev-only macOS code-signing runner.
+#
+# WHY: BYOK API keys are stored in the macOS Keychain via the `keyring` crate.
+# A keychain item's ACL is bound to the accessing binary's *Designated
+# Requirement* (derived from its code signature). `tauri dev` produces an
+# UNSIGNED debug binary whose signature changes on every rebuild, so the ACL is
+# invalidated each time and macOS re-prompts for the login password on every
+# keychain read — and a denied/failed read means the BYOK key is never injected,
+# so keys "don't work" in dev. Signing each dev build with a STABLE self-signed
+# identity gives a stable Designated Requirement, so "Always Allow" sticks.
+#
+# HOW: `tauri dev` launches the app via `cargo run`, which honors this per-target
+# `runner`. The runner script signs the freshly-built binary, then execs it.
+#
+# SAFE BY DEFAULT: the runner is INERT unless the "Orion Dev" code-signing
+# identity exists in your keychain. Create it once with `npm run setup:dev-signing`.
+# CI and other machines without the identity skip signing and exec normally.
+[target.aarch64-apple-darwin]
+runner = "./dev-codesign-runner.sh"
+
+[target.x86_64-apple-darwin]
+runner = "./dev-codesign-runner.sh"

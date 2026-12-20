@@ -1,0 +1,23 @@
+{
+  "skills": {
+    "create-automation": {
+      "type": "domain",
+      "priority": "high",
+      "enforcement": "suggest",
+      "promptTriggers": {
+        "keywords": [
+          "/create-automation",
+          "create automation",
+          "set up automation",
+          "build a workflow",
+          "automation recipe"
+        ],
+        "intentPatterns": [
+          "I want to automate",
+          "create a new automation",
+          "set up a recurring workflow"
+        ]
+      }
+    }
+  }
+}

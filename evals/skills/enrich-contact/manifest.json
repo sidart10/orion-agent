@@ -1,0 +1,10 @@
+{
+  "name": "Enrich Contact skill",
+  "kind": "skill-eval",
+  "description": "Contract gate for the enrich-contact skill: seven-step dossier protocol, local-first delta research, source-backed texture sections, AI-WITH-YOU staged diff, capture-contact write, reindex, back-links, and bare tool names.",
+  "skill": "prompts/skills/enrich-contact/SKILL.md",
+  "checks": [
+    { "id": "skill-contract", "name": "SKILL.md contract (seven steps / staged diff / citations / bare names)" }
+  ],
+  "runner": "node evals/skills/enrich-contact/run.mjs"
+}

@@ -1,0 +1,9 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+personality = "pragmatic"
+
+[features]
+default_mode_request_user_input = true
+multi_agent = true
+multi_agent_v2 = true
+enable_fanout = true

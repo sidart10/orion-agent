@@ -1,0 +1,169 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/para-context-hook.mjs\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/morning-trigger-hook.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/automation-intent-hook.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/initiative-intent-hook.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/signal-detector-hook.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/para-system-guard-hook.mjs\"",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/para-cli-redirect-hook.mjs\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "TodoWrite",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/todo-reminder-hook.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/inbox-confirmer-hook.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/para-metadata-validator-hook.mjs\"",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__canvas__canvas",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/lint-html-artifact-hook.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/document-guard-hook.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/failure-evaluator-hook.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/capture-evaluator-hook.mjs\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/next-step-hook.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/session-briefing-hook.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$ORION_SIDECAR_DIR/hooks/output-style-hook.mjs\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "agent-browser",
+      "orion:*",
+      "ccw:*",
+      "gemini:*",
+      "codex:*",
+      "claude:*",
+      "qwen:*",
+      "opencode:*",
+      "remindctl:*",
+      "memo:*",
+      "imsg:*",
+      "peekaboo:*",
+      "summarize:*"
+    ]
+  }
+}

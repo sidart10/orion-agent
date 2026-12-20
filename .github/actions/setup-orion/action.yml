@@ -1,0 +1,20 @@
+name: Set up Orion for an agent run
+description: >
+  Node from .nvmrc plus the root, sidecar and worker dependencies, so Claude's
+  Stop gate (scripts/claude/stop-gate.sh) can typecheck and test what it changes.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+        cache: 'npm'
+        cache-dependency-path: |
+          package-lock.json
+          src-tauri/sidecar/package-lock.json
+    - name: Install root dependencies
+      shell: bash
+      run: npm ci --legacy-peer-deps
+    - name: Install sidecar dependencies
+      shell: bash
+      run: npm run install:sidecar:locked

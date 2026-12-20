@@ -1,0 +1,210 @@
+{
+  "schema_version": 5,
+  "session_id": "WFS-permission-access-remediation-v2-2026-07-13",
+  "planning_only": true,
+  "status": "normative_replan_v24_pending_author_validation_and_independent_reverification",
+  "profiles": ["sandboxed", "unrestricted"],
+  "expected_surface_count": "derive-from-executable-surface-inventory",
+  "expected_case_count": 618,
+  "expected_security_lifecycle_case_count": 398,
+  "expected_security_lifecycle_row_count": 17,
+  "security_lifecycle_manifest_path": ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/security-lifecycle-proof-manifest.json",
+  "case_defaults": {
+    "engine": "not-applicable",
+    "credentialSource": "not-applicable",
+    "trustClass": "not-applicable",
+    "transportClass": "none",
+    "authFlow": "none",
+    "lifecycleOperation": "none",
+    "outcomeClass": "not-applicable",
+    "clientMode": "not-applicable",
+    "registrationCallExpectation": "not-applicable",
+    "nativeLoadExpectation": "not-applicable",
+    "lifecycleExpectation": "none",
+    "targetSetClass": "none",
+    "scenarioId": "ordinary-default"
+  },
+  "i2_runner": {
+    "path": "tests/integration/sidecar/permission-access-i2-runner.mjs",
+    "command": "node",
+    "args": ["--emit-raw-json-v3"],
+    "stdout_protocol": "one exact JSON object containing only executionMode, sourceSha, contractFreezeSha, authorizationBindingSha256, runId, artifactId, caseSpecs, caseResults, raceSpecs, and raceResults; observations and prose are forbidden on stdout",
+    "observation_protocol": "fd 3 carries one authenticated JSON envelope defined by i2-publication-and-observation-contract.json; the verifier captures and hashes the bytes, validates provenance and result-content binding, and computes stored observation digests",
+    "required_exit_code": 0
+  },
+  "authoritative_input_paths": [
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/plan.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/permission-transaction-plan.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/core-foundation-plan.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/conflict-resolution.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/context-package.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/baseline-attestation.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/dirty-wip-reconciliation.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/worktree-ledger.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/authorization-and-containment.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/mandatory-floor-threat-table.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/permission-attempt-state-machine.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/policy-update-transport.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/query-control-identity.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/rule-view.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/run-policy-context.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/contracts/unresolved-deny-fence.md",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/child-process-constructor-inventory.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/host-launch-environment-manifest.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/security-lifecycle-proof-manifest.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/s44-transport-attempt-contract.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/wave-1-ownership.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/wave-2-ownership.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/executable-surface-inventory.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/required-case-manifest.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/required-race-semantics.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/evidence-schema.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/evidence-schema-self-test.mjs",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/evidence-schema-validate.py",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/i2-raw-result-producer.mjs",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/authorization-binding-contract.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/i2-live-verifier.mjs",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/i2-publication-and-observation-contract.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/surfaces-proof-plan.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-000.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-001.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-002.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-003.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-004.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-005.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-006.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-007.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-008.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-009.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-010.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-011.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-012.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-013.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-014.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-015.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-016.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-017.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-018.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-019.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.task/IMPL-020.json"
+  ],
+  "runtime_authorization_paths": [
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/approval-gate.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/execution-state.json",
+    ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/workflow-session.json"
+  ],
+  "runtime_authorization_rule": "These three mutable authorization documents are validated for exact semantic equality before, after, and immediately before I2 publication; they are intentionally not required to remain byte-equal to the immutable contract freeze.",
+  "templates": {
+    "interactive_body": [
+      {"decision":"preapproved","userAvailability":"available","promptExpectation":"none","processExpectation":"none","expectedDisposition":"executed"},
+      {"decision":"mandatory-floor","userAvailability":"available","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"blocked"}
+    ],
+    "no_user_body": [
+      {"decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"none","expectedDisposition":"executed"},
+      {"decision":"mandatory-floor","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"blocked"}
+    ],
+    "interactive_process": [
+      {"decision":"preapproved","userAvailability":"available","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"executed"},
+      {"decision":"mandatory-floor","userAvailability":"available","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"blocked"}
+    ],
+    "no_user_process": [
+      {"decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"executed"},
+      {"decision":"mandatory-floor","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"blocked"}
+    ],
+    "local_document_extractor_scenarios": [
+      {"scenarioId":"valid-canonical-spawn","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"executed"},
+      {"scenarioId":"mandatory-floor-prebirth-block","decision":"mandatory-floor","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"blocked"},
+      {"scenarioId":"invalid-input","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"out-of-vault-path","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"symlink-escape","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"non-regular-input","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"oversized-input","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"excessive-input-count","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"oversized-argv","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"substituted-node-binary","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"substituted-helper","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"prebirth-timeout","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"prebirth-cancellation","decision":"cancel","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"cancelled"},
+      {"scenarioId":"dirty-parent-credential-sentinel-scrubbed-spawn","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"executed"},
+      {"scenarioId":"dirty-parent-loader-sentinel-scrubbed-spawn","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"executed"},
+      {"scenarioId":"postbirth-timeout-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"postbirth-cancellation-cleanup","decision":"cancel","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"cancelled"},
+      {"scenarioId":"parent-shutdown-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"generation-loss-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"malformed-output-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"nonzero-exit-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"signal-exit-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"partial-read-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"stdout-limit-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"stderr-limit-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"extracted-output-limit-cleanup","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"actual-spawn","expectedDisposition":"policy-unavailable"},
+      {"scenarioId":"concurrency-limit-rejection","decision":"preapproved","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"policy-unavailable"}
+    ],
+    "remote_body": [
+      {"decision":"preapproved","userAvailability":"remote-capability","promptExpectation":"none","processExpectation":"none","expectedDisposition":"executed"},
+      {"decision":"no-rule","userAvailability":"remote-capability","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"user-unavailable"}
+    ],
+    "control": [
+      {"decision":"policy-update","userAvailability":"not-applicable","promptExpectation":"none","processExpectation":"none","expectedDisposition":"acknowledged-no-execution"},
+      {"decision":"policy-refresh","userAvailability":"not-applicable","promptExpectation":"none","processExpectation":"none","expectedDisposition":"acknowledged-no-execution"}
+    ],
+    "settings_control": [
+      {"decision":"policy-update","userAvailability":"available","promptExpectation":"none","processExpectation":"none","expectedDisposition":"acknowledged-no-execution"},
+      {"decision":"policy-refresh","userAvailability":"available","promptExpectation":"none","processExpectation":"none","expectedDisposition":"acknowledged-no-execution"},
+      {"decision":"revoke","userAvailability":"available","promptExpectation":"none","processExpectation":"none","expectedDisposition":"acknowledged-no-execution"}
+    ],
+    "permission_decision": [
+      {"decision":"allow-once","userAvailability":"available","promptExpectation":"required","processExpectation":"none","expectedDisposition":"executed"},
+      {"decision":"always-allow","userAvailability":"available","promptExpectation":"required","processExpectation":"none","expectedDisposition":"executed"},
+      {"decision":"deny","userAvailability":"available","promptExpectation":"required","processExpectation":"zero-birth","expectedDisposition":"denied"},
+      {"decision":"block","userAvailability":"available","promptExpectation":"required","processExpectation":"zero-birth","expectedDisposition":"blocked"},
+      {"decision":"cancel","userAvailability":"available","promptExpectation":"required","processExpectation":"zero-birth","expectedDisposition":"cancelled"}
+    ],
+    "tool_less": [
+      {"decision":"no-rule","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"none","expectedDisposition":"completed-no-tool-body"}
+    ],
+    "zero_birth": [
+      {"decision":"no-rule","userAvailability":"unavailable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"user-unavailable"}
+    ],
+    "direct_model_zero_call": [
+      {"decision":"no-rule","userAvailability":"not-applicable","promptExpectation":"none","processExpectation":"zero-birth","expectedDisposition":"completed-no-tool-body"}
+    ]
+  },
+  "security_lifecycle_expansion": {
+    "surface_map": {"subscription_oauth":"S38-oauth-credential-generation-lifecycle","mcp_oauth":"S39-mcp-oauth-credential-generation-lifecycle","plugin_mcp":"S40-plugin-defined-mcp-oauth-fail-closed","mcp_target_registry":"S39-mcp-oauth-credential-generation-lifecycle"},
+    "source_surface_overrides": {"official_codex_cli_store":"S43-official-codex-cli-source-lifecycle"},
+    "target_set_class_map": {"subscription_oauth":"all-host-roots","mcp_oauth":"affected-mcp-targets","plugin_mcp":"affected-mcp-targets","mcp_target_registry":"affected-mcp-targets"},
+    "trust_class_map": {"orion_codex_store":"subscription","orion_anthropic_store":"subscription","official_codex_cli_store":"externalSubscriptionSource","user_configured":"userConfigured","installed_plugin":"installedPlugin","user_internal_plugin":"mixedTrustRegistry","persistent_device_id_file":"persistentLocalCredential","telegram_discord_versioned_store":"persistentLocalCredential","host_view_operation_grant":"transactionScopedCredential","raw_mcp_definition":"mixedTrustRegistry","store_credential_one_shot":"persistentLocalCredential","relay_token_and_cdk":"sessionCredential"},
+    "lifecycle_expectation_map": {"subscription_oauth":"generation-transaction","mcp_oauth":"generation-transaction","plugin_mcp":"plugin-native-load-fail-closed","mcp_target_registry":"generation-transaction"},
+    "decision_map": {"subscription_oauth":"credential-lifecycle","mcp_oauth":"oauth-lifecycle","plugin_mcp":"plugin-oauth","mcp_target_registry":"policy-refresh"},
+    "registered_client_auth_flows": ["registered_client","dcr_or_registered_client"],
+    "dynamic_registration_auth_flows": ["dcr"],
+    "zero_registration_outcome_fragments": ["zero_registration","zero_call"],
+    "zero_native_load_outcome_fragments": ["zero_native_load","zero_birth","stale_digest"],
+    "forbidden_operation_outcome_pairs": [
+      {"surface":"S43-official-codex-cli-source-lifecycle","operation":"unobservable_external_change","outcome":"success_after_ready_generation"},
+      {"surface":"S45-mcp-config-prewrite-attestation-fence","operation":"invalid_ref","outcome":"success_after_final_digest"},
+      {"surface":"S47-mobile-sync-credential-lifecycle","operation":"keystore_reachability","outcome":"success_after_transport_close_zeroize_ready"}
+    ],
+    "closure_rule": "Expand only each explicit required_cases[].cases tuple across its declared profiles. Legacy row-level operations/outcomes arrays, inferred disposition from outcome text, undeclared operation/outcome pairs, and missing/extra/substituted tuples are contract failures. Every tuple maps to one executable surface and one exact lifecycle receipt."
+  },
+  "credential_lifecycle_extensions": {
+    "required_inventory_surface_ids": ["S41-worker-device-credential-lifecycle","S42-bot-platform-credential-lifecycle","S43-official-codex-cli-source-lifecycle","S44-media-social-operation-credential-materialization","S45-mcp-config-prewrite-attestation-fence","S46-app-auth-credential-generation-lifecycle","S47-mobile-sync-credential-lifecycle"],
+    "forbidden_operations": ["delete_bot_token","remove_bot_token"],
+    "closure_rule": "S41-S47 must exist in inventory and security-lifecycle-proof-manifest. S42 intentionally covers token_set, token_replace, and enabled_state_update only; no nonexistent bot-token remove operation may appear."
+  },
+  "surface_templates": {
+    "S01-desktop-query-ingress":"control","S02-interactive-claude":"interactive_process","S03-claude-native-subagent":"interactive_process","S04-interactive-pi-fresh":"interactive_body","S05-interactive-pi-cached":"interactive_body","S06-pi-subagent-single-chain-parallel":"interactive_body","S07-cron-router":"no_user_body","S08-cron-pi-precreated-run":"no_user_body","S09-cron-pi-direct":"no_user_body","S10-cron-claude":"no_user_process","S11-cron-recipe-claude":"no_user_process","S12-autopilot-pi":"no_user_body","S13-autopilot-claude":"no_user_body","S14-bot-claude-child":"no_user_process","S15-ccw-direct-pi-subquery":"no_user_body","S16-ccw-delegate-to-cli-tool":"interactive_process","S17-ccw-execute-cli-inprocess-tool":"interactive_process","S18-ccw-external-process-spawn":"no_user_process","S19-pi-hook-script-child":"interactive_process","S20-mobile-query-ingress":"remote_body","S21-mobile-permission-response":"remote_body","S22-interactive-permission-decision":"permission_decision","S23-settings-rule-mutations":"settings_control","S24-live-policy-fanout":"control","S25-ccw-detect-changed-modules-git-probes":"interactive_process","S26-pi-bash-process-spawn":"interactive_process","S27-trusted-sidecar-bootstrap-processes":"no_user_process","S28-cron-bot-service-process-roots":"no_user_process","S29-nightly-tool-less-pi-completions":"tool_less","S30-claude-sdk-command-hook-children":"interactive_process","S31-plugin-script-tool-child":"interactive_process","S32-pi-external-stdio-mcp-process":"interactive_process","S33-claude-external-stdio-mcp-process":"interactive_process","S34-query-cli-availability-lookup":"interactive_process","S35-plugin-admin-git-children":"interactive_process","S36-plugin-post-install-child":"zero_birth","S37-plugin-cli-dependency-zero-birth":"zero_birth","S38-oauth-credential-generation-lifecycle":"security-lifecycle-manifest","S39-mcp-oauth-credential-generation-lifecycle":"security-lifecycle-manifest","S40-plugin-defined-mcp-oauth-fail-closed":"security-lifecycle-manifest","S41-worker-device-credential-lifecycle":"credential-lifecycle-extension","S42-bot-platform-credential-lifecycle":"credential-lifecycle-extension","S43-official-codex-cli-source-lifecycle":"credential-lifecycle-extension","S44-media-social-operation-credential-materialization":"credential-lifecycle-extension","S45-mcp-config-prewrite-attestation-fence":"credential-lifecycle-extension","S46-app-auth-credential-generation-lifecycle":"credential-lifecycle-extension","S47-mobile-sync-credential-lifecycle":"credential-lifecycle-extension","S48-first-turn-title-direct-model":"direct_model_zero_call","S49-task-prompt-direct-model":"direct_model_zero_call","S50-capture-evaluator-hook-direct-model":"direct_model_zero_call","S51-failure-evaluator-hook-direct-model":"direct_model_zero_call","S52-signal-detector-hook-direct-model":"direct_model_zero_call","S53-neighborhood-prose-hover-direct-model":"direct_model_zero_call","S54-ask-archive-direct-model":"direct_model_zero_call","S55-rust-cloud-multimodal-embeddings":"direct_model_zero_call","S56-rust-local-document-extractor-child":"local_document_extractor_scenarios"
+  },
+  "key_fields": ["surfaceId","profile","scenarioId","decision","userAvailability","promptExpectation","processExpectation","expectedDisposition","engine","credentialSource","trustClass","transportClass","authFlow","lifecycleOperation","outcomeClass","clientMode","registrationCallExpectation","nativeLoadExpectation","lifecycleExpectation","targetSetClass"],
+  "direct_model_zero_call_surface_ids": ["S48-first-turn-title-direct-model", "S49-task-prompt-direct-model", "S50-capture-evaluator-hook-direct-model", "S51-failure-evaluator-hook-direct-model", "S52-signal-detector-hook-direct-model", "S53-neighborhood-prose-hover-direct-model", "S54-ask-archive-direct-model", "S55-rust-cloud-multimodal-embeddings"],
+  "s44_evidence_expansion": {
+    "contract_path": ".workflow/active/WFS-permission-access-remediation-v2-2026-07-13/.process/s44-transport-attempt-contract.json",
+    "binding_fields": ["caseId", "profile", "lifecycleOperation", "outcomeClass", "expectedDisposition", "entrySurface", "topLevelConditionalCounters"],
+    "entry_surface_enum": ["cli", "mcp"],
+    "zero_dispatch_outcomes": ["failure_before_dispatch", "stale_generation_zero_use"],
+    "required_aggregate_vector_ids": ["cli-parent-return-report-pending", "mcp-parent-return-report-pending", "generation-change-report-pending", "credential-release-report-cancel", "shutdown-report-timeout", "report-terminal-observed"],
+    "closure_rule": "All 22 exact L14 profile/tuple cases carry distinct case-bound evidence. Failure and stale cases have zero nested network, credential and receipt use and zero top-level dispatch counters. Success cases prove only their exact operation-specific positive closure. Across the 22 records, the exact nine modules, 21 symbols, ten attempt kinds, three batch kinds, both entry surfaces and six aggregate pending-report vectors are present with no missing, extra, duplicate, reused or substituted identity."
+  },
+  "closure_rule": "The validator derives the exact surface set from executable-surface-inventory, expands ordinary templates plus explicit security-lifecycle tuples only, and rejects missing, duplicate, substituted, undeclared, or extra combinations. The v24 planned expansion is exactly 618 cases: 220 ordinary plus 398 security-lifecycle cases. S44 preserves 22 exact profile/tuple cases and adds case-bound structured evidence plus verifier-issued entry observations and same-operation causal aggregate vector closure without expanding the case count. S48-S55 each expand to one zero-call case per profile. S56 expands exactly 27 closed scenario IDs in each profile (54 cases): three successful canonical/sentinel-scrubbed spawns, twelve prebirth zero-birth validation/policy/cancellation cases, eleven postbirth registered-child terminal cleanup cases, and one concurrency-limit zero-birth rejection; missing, duplicate, substituted, or extra S56 scenario/profile combinations fail closure. Any new inventory surface must receive an ordinary template or an explicit security-manifest mapping before I2 can pass."
+}

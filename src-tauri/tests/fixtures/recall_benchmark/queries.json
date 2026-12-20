@@ -1,0 +1,218 @@
+[
+  {
+    "query_id": "q_kw_001",
+    "text": "Falcon telemetry Protobuf gRPC Go",
+    "gold_chunk_ids": ["chk_proj_falcon_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_002",
+    "text": "Kestrel design system React Tailwind components",
+    "gold_chunk_ids": ["chk_proj_kestrel_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_003",
+    "text": "Merlin billing dashboard Next.js Stripe subscription",
+    "gold_chunk_ids": ["chk_proj_merlin_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_004",
+    "text": "Sparrow mobile companion React Native device pairing",
+    "gold_chunk_ids": ["chk_proj_sparrow_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_005",
+    "text": "Raven data ingestion CSV pipeline legacy",
+    "gold_chunk_ids": ["chk_proj_raven_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_006",
+    "text": "Carla Martinez machine learning research PhD Stanford",
+    "gold_chunk_ids": ["chk_contact_carla_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_007",
+    "text": "Alice Johnson engineering manager platform team",
+    "gold_chunk_ids": ["chk_contact_alice_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_008",
+    "text": "Designing Data Intensive Applications Kleppmann",
+    "gold_chunk_ids": ["chk_res_book_dik_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_009",
+    "text": "Lamport logical clocks vector clocks causal ordering",
+    "gold_chunk_ids": ["chk_res_paper_clock_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_010",
+    "text": "Raft consensus algorithm Paxos leader election",
+    "gold_chunk_ids": ["chk_res_paper_raft_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_011",
+    "text": "Telegram bot silent failure bugs token destroyed",
+    "gold_chunk_ids": ["chk_session_log_004"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_012",
+    "text": "Tokyo trip Tsukiji sushi Ghibli museum Afuri ramen",
+    "gold_chunk_ids": ["chk_misc_note_002"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_sem_001",
+    "text": "how do I authenticate requests to the event ingestion API",
+    "gold_chunk_ids": ["chk_proj_falcon_002"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_002",
+    "text": "linking two phones together securely with a short numeric code",
+    "gold_chunk_ids": ["chk_proj_sparrow_002"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_003",
+    "text": "validating the digital signature on incoming payment events",
+    "gold_chunk_ids": ["chk_proj_merlin_002"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_004",
+    "text": "picking which vector database extension to use for the desktop app",
+    "gold_chunk_ids": ["chk_res_doc_vec_001", "chk_decision_db_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_005",
+    "text": "strategy for merging ranked outputs from two different retrievers",
+    "gold_chunk_ids": ["chk_res_doc_rrf_001", "chk_decision_rrf_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_006",
+    "text": "preventing memory writes outside of the designated user folder",
+    "gold_chunk_ids": ["chk_decision_sandbox_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_007",
+    "text": "cheaper background task execution strategy for routine work",
+    "gold_chunk_ids": ["chk_decision_pi_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_008",
+    "text": "mobile onboarding flow failures causing unauthorized errors",
+    "gold_chunk_ids": ["chk_session_log_002"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_009",
+    "text": "who leads product design and studies how people use the software",
+    "gold_chunk_ids": ["chk_contact_bob_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_sem_010",
+    "text": "person coordinating release timelines across phone and backend",
+    "gold_chunk_ids": ["chk_contact_david_001"],
+    "category": "semantic"
+  },
+  {
+    "query_id": "q_mix_001",
+    "text": "BM25 Porter tokenizer FTS5 ranking algorithm stemming words",
+    "gold_chunk_ids": ["chk_res_doc_sqlite_001"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_002",
+    "text": "Multilingual E5 384 dimensional embeddings CPU semantic",
+    "gold_chunk_ids": ["chk_res_doc_embedding_001", "chk_decision_embed_001"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_003",
+    "text": "sidecar subprocess IPC JSON protocol camelCase events",
+    "gold_chunk_ids": ["chk_proj_orion_002"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_004",
+    "text": "Gemini multimodal image video PDF embeddings single API",
+    "gold_chunk_ids": ["chk_res_doc_gemini_001"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_005",
+    "text": "Tauri capability permissions sidecar conf bundle resources",
+    "gold_chunk_ids": ["chk_res_doc_tauri_001"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_006",
+    "text": "Kubernetes Helm rolling deployment Prometheus Grafana observability",
+    "gold_chunk_ids": ["chk_proj_falcon_003"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_007",
+    "text": "MRR ARR churn cron midnight UTC billing metrics calculation",
+    "gold_chunk_ids": ["chk_proj_merlin_003"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_008",
+    "text": "per user vault firebase uid profiles orion db SQLite",
+    "gold_chunk_ids": ["chk_decision_vault_001"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_009",
+    "text": "dream consolidator deterministic orient prune no LLM Phase 4",
+    "gold_chunk_ids": ["chk_agent_memory_004"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_010",
+    "text": "benchmark harness recall at k MRR P50 P95 latency Instant now",
+    "gold_chunk_ids": ["chk_agent_memory_005"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_kw_013",
+    "text": "Emma Williams enterprise sales west coast technical",
+    "gold_chunk_ids": ["chk_contact_emma_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_kw_014",
+    "text": "Frank Ng developer tools monorepo build system",
+    "gold_chunk_ids": ["chk_contact_frank_001"],
+    "category": "keyword"
+  },
+  {
+    "query_id": "q_mix_011",
+    "text": "Cardo serif H1 Inter body typography no italics editorial",
+    "gold_chunk_ids": ["chk_session_log_005"],
+    "category": "mixed"
+  },
+  {
+    "query_id": "q_mix_012",
+    "text": "Pragmatic Programmer DRY orthogonality reversibility craftsmanship",
+    "gold_chunk_ids": ["chk_res_book_pragmatic_001"],
+    "category": "mixed"
+  }
+]

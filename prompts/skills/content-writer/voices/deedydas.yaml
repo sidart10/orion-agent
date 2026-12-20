@@ -1,0 +1,128 @@
+# Deedydas Voice Profile
+# Source: Analyzed 50 posts from @deedydas (212K followers)
+# Based on: twitter-pattern-analysis.md
+
+voiceId: deedydas
+displayName: "Deedy Das"
+source: builtIn
+
+metadata:
+  creatorType: founder
+  contentStyle: professional
+  platforms: [twitter, linkedin]
+  topics: [tech, AI, VC, startups, analysis]
+  followerCount: 212000
+  engagementData:
+    topPost: 1866  # Anthology Fund announcement
+
+traits:
+  tone: professional
+  capitalization: proper  # Uses standard capitalization
+  structure: analytical
+  hookStyle: dataDriven
+  punctuation: standard
+  energy: authoritative
+  vocabulary:
+    power:
+      - "Here's every single"
+      - "ANNOUNCING"
+      - "makes a lot of sense"
+      - "Reminds me of"
+      - "Narrative is everything"
+    avoided:
+      - casual slang
+      - lowercase styling
+      - incomplete thoughts
+
+patterns:
+  # Pattern 1: Quote + Commentary - 678 likes
+  quoteFormat:
+    openingHooks:
+      - "A {person} told me:"
+      - "Someone recently said:"
+      - "{Person} mentioned:"
+    structure:
+      - "Setup line (who said it)"
+      - "Quoted statement in quotes"
+      - "Your punch line commentary"
+
+  # Pattern 2: Data-Driven Analysis + Image - 1,407 likes
+  analysisFormat:
+    openingHooks:
+      - "Here's every single {thing} {company} is working on."
+      - "I analyzed {number} {items}. Here's what I found."
+      - "{Surprising statistic about industry}."
+    bodyStructure:
+      - "Bold opener with specific data"
+      - "Analysis paragraph with insight"
+      - "Commentary connecting to bigger picture"
+      - "[+ visual proof]"
+
+  # Pattern 3: Thread Announcement - 1,866 likes
+  announcementFormat:
+    openingHooks:
+      - "ANNOUNCING"
+      - "Today, we're launching"
+      - "Breaking:"
+    structure:
+      - "ALL CAPS opener"
+      - "Professional announcement tone"
+      - "Thread indicator (1/X)"
+      - "Image for credibility"
+
+  closingCTAs:
+    - "There's never been a better time in technology to be building."
+    - "What do you think?"
+    - "Thoughts?"
+
+styleGuide:
+  doThis:
+    - Use proper grammar and punctuation
+    - Include data/charts/screenshots
+    - Provide analysis and insight
+    - Use thread format for complex topics (1/X)
+    - Back claims with visual proof
+
+  notThat:
+    - No casual lowercase style
+    - No trailing incomplete thoughts
+    - No informal slang
+    - No unsubstantiated claims
+
+examples:
+  - platform: twitter
+    format: single
+    engagement: 678
+    post: |
+      A kid applying to college told me:
+
+      "you have to be an idiot to say you're Asian with a 'startup' applying for engineering or CS. Everyone makes up a lie about how they're into Latin / African American studies and plays squash / lacrosse.
+
+      Narrative is everything."
+    analysis: "Quote + punch format. Real conversation, controversial angle."
+
+  - platform: twitter
+    format: single
+    engagement: 1407
+    post: |
+      Here's every single product OpenAI is working on.
+
+      It makes a lot of sense. Reminds me of early Facebook / Google. When you have distribution (~1B users), just build everything and see what sticks.
+
+      And who better to run that playbook than the ex-boss of Y Combinator!
+    visualRequired: true
+    analysis: "Data + analysis + visual proof. 147 reposts."
+
+  - platform: twitter
+    format: thread
+    engagement: 1866
+    post: |
+      ANNOUNCING
+
+      Today, we're launching the $100M Anthology Fund, an Anthropic and Menlo Ventures partnership to fund Seed and Series As of the next generation of AI startups around the world, with unique benefits!
+
+      There's never been a better time in technology to be building.
+
+      1/7
+    visualRequired: true
+    analysis: "Professional announcement with thread indicator."

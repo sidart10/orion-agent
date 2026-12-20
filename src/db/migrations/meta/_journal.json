@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1769563841959,
+      "tag": "0000_mysterious_crystal",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1770148235629,
+      "tag": "0001_omniscient_kitty_pryde",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1772342649762,
+      "tag": "0002_clear_human_cannonball",
+      "breakpoints": true
+    }
+  ]
+}

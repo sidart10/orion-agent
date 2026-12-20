@@ -1,0 +1,296 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "enables the default permissions",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "sql:allow-execute",
+    "sql:allow-select",
+    "sql:allow-load",
+    "sql:allow-close",
+    {
+      "identifier": "fs:allow-read-text-file",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-write-text-file",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-file",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-create",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-remove",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-rename",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-dir",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-stat",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler" },
+        { "path": "$HOME/Library/Application Support/com.orion.butler/**" },
+        { "path": "$TEMP/**" },
+        { "path": "/tmp/**" },
+        { "path": "/private/tmp/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-watch",
+      "allow": [
+        { "path": "$HOME/Orion" },
+        { "path": "$HOME/Orion/**" },
+        { "path": "$HOME/Orion/.orion" },
+        { "path": "$HOME/Orion/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process" },
+        { "path": "$HOME/Orion/vaults/**/.orion/**/.process/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/**" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team" },
+        { "path": "$HOME/Orion/vaults/**/.workflow/.team/**" },
+        { "path": "$HOME/Orion/vaults/**/.claude" },
+        { "path": "$HOME/Orion/vaults/**/.claude/**" }
+      ]
+    },
+    "system-info:default",
+    "updater:default",
+    "process:default",
+    "sentry:default",
+    "dialog:default",
+    "os:default",
+    "agent-control:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://**" },
+        { "url": "http://**" },
+        { "url": "mailto:*" }
+      ]
+    },
+    {
+      "identifier": "opener:allow-open-path",
+      "allow": [{ "path": "$HOME/**" }]
+    }
+  ]
+}

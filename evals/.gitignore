@@ -1,0 +1,15 @@
+# Kiln project data (generated at runtime)
+data/
+
+# Eval reports (generated, not source)
+reports/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Environment files with secrets
+.env

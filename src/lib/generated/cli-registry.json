@@ -1,0 +1,352 @@
+[
+  {
+    "slug": "remindctl",
+    "binaryName": "remindctl",
+    "displayName": "Apple Reminders",
+    "description": "Create, list, and manage Apple Reminders from the command line",
+    "githubRepo": "steipete/remindctl",
+    "category": "apple",
+    "platform": "macosOnly",
+    "installMethod": "githubRelease",
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:checkbox-marked-outline",
+    "fallbackIcon": "CheckSquare",
+    "capabilities": [
+      {
+        "label": "Create and manage Apple Reminders"
+      },
+      {
+        "label": "List reminders by list or due date"
+      },
+      {
+        "label": "Complete and delete reminders"
+      }
+    ],
+    "macosPermissions": [
+      {
+        "name": "Reminders Access",
+        "instruction": "Run `remindctl authorize` after install. Grant access when the macOS permission dialog appears."
+      }
+    ],
+    "identityKeyword": "remindctl",
+    "custom": false
+  },
+  {
+    "slug": "memo",
+    "binaryName": "memo",
+    "displayName": "Apple Notes",
+    "description": "Read and create Apple Notes from the command line via AppleScript",
+    "githubRepo": "antoniorodr/memo",
+    "category": "apple",
+    "platform": "macosOnly",
+    "installMethod": {
+      "pythonPackage": {
+        "package_name": null
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:note-text",
+    "fallbackIcon": "StickyNote",
+    "capabilities": [
+      {
+        "label": "Read and search Apple Notes"
+      },
+      {
+        "label": "Create new notes in any folder"
+      },
+      {
+        "label": "Export notes to files"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "memo",
+    "custom": false
+  },
+  {
+    "slug": "imsg",
+    "binaryName": "imsg",
+    "displayName": "iMessage",
+    "description": "Send and read iMessages from the command line",
+    "githubRepo": "steipete/imsg",
+    "category": "apple",
+    "platform": "macosOnly",
+    "installMethod": "githubRelease",
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:message-text",
+    "fallbackIcon": "MessageSquare",
+    "capabilities": [
+      {
+        "label": "Send iMessages to contacts"
+      },
+      {
+        "label": "Read recent iMessage conversations"
+      },
+      {
+        "label": "Search message history"
+      }
+    ],
+    "macosPermissions": [
+      {
+        "name": "Full Disk Access",
+        "instruction": "Go to System Settings > Privacy & Security > Full Disk Access. Toggle ON for Orion.app. This lets imsg read the iMessage database."
+      }
+    ],
+    "identityKeyword": "iMessage",
+    "custom": false
+  },
+  {
+    "slug": "peekaboo",
+    "binaryName": "peekaboo",
+    "displayName": "Screenshots & GUI",
+    "description": "Capture screenshots, list windows, and automate GUI interactions",
+    "githubRepo": "steipete/peekaboo",
+    "category": "utility",
+    "platform": "macosOnly",
+    "installMethod": "githubRelease",
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:camera",
+    "fallbackIcon": "Camera",
+    "capabilities": [
+      {
+        "label": "Capture screenshots of windows or screen"
+      },
+      {
+        "label": "List open windows and apps"
+      },
+      {
+        "label": "GUI automation and interaction"
+      }
+    ],
+    "macosPermissions": [
+      {
+        "name": "Screen Recording",
+        "instruction": "Go to System Settings > Privacy & Security > Screen Recording. Toggle ON for Orion.app."
+      },
+      {
+        "name": "Accessibility",
+        "instruction": "Go to System Settings > Privacy & Security > Accessibility. Toggle ON for Orion.app. Required for GUI automation."
+      }
+    ],
+    "identityKeyword": "peekaboo",
+    "custom": false
+  },
+  {
+    "slug": "summarize",
+    "binaryName": "summarize",
+    "displayName": "Web Summarize",
+    "description": "Extract and summarize web page content. Use --extract for zero-config content extraction.",
+    "githubRepo": "steipete/summarize",
+    "category": "web",
+    "platform": "crossPlatform",
+    "installMethod": "githubRelease",
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:web",
+    "fallbackIcon": "Globe",
+    "capabilities": [
+      {
+        "label": "Extract web page content (zero-config)"
+      },
+      {
+        "label": "Summarize articles and documentation"
+      },
+      {
+        "label": "Output in markdown format"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "summarize",
+    "custom": false
+  },
+  {
+    "slug": "gemini",
+    "binaryName": "gemini",
+    "displayName": "Gemini CLI",
+    "description": "Google's Gemini AI coding CLI. Orion can delegate coding and research tasks to it via delegate_to_cli or Bash. Installed and managed outside Orion.",
+    "githubRepo": "google-gemini/gemini-cli",
+    "category": "delegation",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "external": {
+        "docsUrl": "https://github.com/google-gemini/gemini-cli"
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "simple-icons:googlegemini",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Delegate coding tasks to Gemini"
+      },
+      {
+        "label": "Large-context code analysis"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "gemini",
+    "custom": false
+  },
+  {
+    "slug": "codex",
+    "binaryName": "codex",
+    "displayName": "Codex CLI",
+    "description": "OpenAI's Codex agentic coding CLI. Orion can delegate coding tasks to it via delegate_to_cli or Bash. Installed and managed outside Orion.",
+    "githubRepo": "openai/codex",
+    "category": "delegation",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "external": {
+        "docsUrl": "https://github.com/openai/codex"
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "simple-icons:openai",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Delegate coding tasks to Codex"
+      },
+      {
+        "label": "Agentic multi-step code edits"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "codex",
+    "custom": false
+  },
+  {
+    "slug": "claude",
+    "binaryName": "claude",
+    "displayName": "Claude Code",
+    "description": "Anthropic's Claude Code agentic coding CLI. Orion can delegate coding tasks to it via delegate_to_cli or Bash. Installed and managed outside Orion.",
+    "githubRepo": "anthropics/claude-code",
+    "category": "delegation",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "external": {
+        "docsUrl": "https://docs.claude.com/en/docs/claude-code"
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "simple-icons:anthropic",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Delegate coding tasks to Claude Code"
+      },
+      {
+        "label": "Agentic refactors and reviews"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "claude",
+    "custom": false
+  },
+  {
+    "slug": "qwen",
+    "binaryName": "qwen",
+    "displayName": "Qwen Code",
+    "description": "Alibaba's Qwen Code AI coding CLI. Orion can delegate coding tasks to it via delegate_to_cli or Bash. Installed and managed outside Orion.",
+    "githubRepo": "QwenLM/qwen-code",
+    "category": "delegation",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "external": {
+        "docsUrl": "https://github.com/QwenLM/qwen-code"
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:console-line",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Delegate coding tasks to Qwen"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "qwen",
+    "custom": false
+  },
+  {
+    "slug": "opencode",
+    "binaryName": "opencode",
+    "displayName": "opencode",
+    "description": "The opencode agentic coding CLI (sst/opencode). Orion can delegate coding tasks to it via delegate_to_cli or Bash. Installed and managed outside Orion.",
+    "githubRepo": "sst/opencode",
+    "category": "delegation",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "external": {
+        "docsUrl": "https://github.com/sst/opencode"
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "mdi:console",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Delegate coding tasks to opencode"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "opencode",
+    "custom": false
+  },
+  {
+    "slug": "shopify",
+    "binaryName": "shopify",
+    "displayName": "Shopify CLI",
+    "description": "Shopify's official CLI for building apps, themes, and storefronts (`@shopify/cli`, bin `shopify`). Click Install — Orion installs the pinned npm package and can run it via delegate_to_cli or Bash.",
+    "githubRepo": "Shopify/cli",
+    "category": "utility",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "npmPackage": {
+        "packageName": "@shopify/cli",
+        "allowScripts": true
+      }
+    },
+    "versionFlag": "version",
+    "iconifyIcon": "simple-icons:shopify",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Build & deploy Shopify apps and themes"
+      },
+      {
+        "label": "Manage stores, extensions, and Functions"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "shopify",
+    "custom": false
+  },
+  {
+    "slug": "ucp",
+    "binaryName": "ucp",
+    "displayName": "UCP CLI",
+    "description": "Shopify's reference CLI + MCP server for the Universal Commerce Protocol (`@shopify/ucp-cli`, bin `ucp`). Click Install — Orion installs the pinned npm package and can run it via delegate_to_cli or Bash.",
+    "githubRepo": "Shopify/ucp-cli",
+    "category": "utility",
+    "platform": "crossPlatform",
+    "installMethod": {
+      "npmPackage": {
+        "packageName": "@shopify/ucp-cli",
+        "allowScripts": true
+      }
+    },
+    "versionFlag": "--version",
+    "iconifyIcon": "simple-icons:shopify",
+    "fallbackIcon": "Terminal",
+    "capabilities": [
+      {
+        "label": "Run Universal Commerce Protocol commands"
+      },
+      {
+        "label": "Reference UCP MCP server"
+      }
+    ],
+    "macosPermissions": [],
+    "identityKeyword": "ucp",
+    "custom": false
+  }
+]

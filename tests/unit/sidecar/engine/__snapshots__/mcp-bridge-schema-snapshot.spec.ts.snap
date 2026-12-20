@@ -1,0 +1,1673 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`mcp-bridge schema snapshot > produces stable JSON Schema for every bridged tool 1`] = `
+{
+  "mcp__canvas__canvas": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "html",
+          "open_file",
+          "close",
+          "save_artifact",
+          "list_artifacts",
+          "load_artifact",
+        ],
+        "type": "string",
+      },
+      "description": {
+        "description": "Artifact description for save_artifact",
+        "type": "string",
+      },
+      "filePath": {
+        "description": "Absolute file path for open_file",
+        "type": "string",
+      },
+      "html": {
+        "description": "Raw HTML content for the html action",
+        "type": "string",
+      },
+      "name": {
+        "description": "Artifact name for save_artifact",
+        "type": "string",
+      },
+      "nameOrId": {
+        "description": "Artifact name or ID for load_artifact",
+        "type": "string",
+      },
+      "projectId": {
+        "description": "Project ID for save_artifact or list_artifacts",
+        "type": "string",
+      },
+      "search": {
+        "description": "Search filter for list_artifacts",
+        "type": "string",
+      },
+      "tags": {
+        "description": "Comma-separated tags for save_artifact",
+        "type": "string",
+      },
+      "title": {
+        "description": "Title for html or save_artifact",
+        "type": "string",
+      },
+    },
+    "required": [
+      "action",
+    ],
+    "type": "object",
+  },
+  "mcp__canvas__canvas_screenshot": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object",
+  },
+  "mcp__canvas__canvas_snapshot": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object",
+  },
+  "mcp__canvas__list_media": {
+    "additionalProperties": false,
+    "properties": {
+      "category": {
+        "description": "Which media category to list. "all" walks images, videos, and audio.",
+        "enum": [
+          "images",
+          "videos",
+          "audio",
+          "all",
+        ],
+        "type": "string",
+      },
+      "limit": {
+        "default": 50,
+        "description": "Max items to return (default 50, hard cap 200).",
+        "maximum": 200,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "query": {
+        "description": "Optional case-insensitive substring to filter filenames by.",
+        "type": "string",
+      },
+    },
+    "required": [
+      "category",
+      "limit",
+    ],
+    "type": "object",
+  },
+  "mcp__canvas__sheet_operation": {
+    "additionalProperties": false,
+    "properties": {
+      "cell": {
+        "description": "Cell reference for set_cell, e.g. "B3"",
+        "type": "string",
+      },
+      "columns": {
+        "description": "Columns to include/return",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "conditions": {
+        "description": "Filter conditions for query (ANDed)",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "column": {
+              "type": "string",
+            },
+            "operator": {
+              "enum": [
+                "eq",
+                "ne",
+                "gt",
+                "lt",
+                "gte",
+                "lte",
+                "contains",
+                "startsWith",
+                "endsWith",
+              ],
+              "type": "string",
+            },
+            "value": {
+              "type": "string",
+            },
+          },
+          "required": [
+            "column",
+            "operator",
+            "value",
+          ],
+          "type": "object",
+        },
+        "type": "array",
+      },
+      "confirm": {
+        "description": "Required when deleting >50% of rows",
+        "type": "boolean",
+      },
+      "data": {
+        "additionalProperties": {
+          "type": "string",
+        },
+        "description": "Column→value map for add_row",
+        "propertyNames": {
+          "type": "string",
+        },
+        "type": "object",
+      },
+      "filter": {
+        "additionalProperties": false,
+        "description": "Filter for delete_rows",
+        "properties": {
+          "column": {
+            "type": "string",
+          },
+          "value": {
+            "type": "string",
+          },
+        },
+        "required": [
+          "column",
+          "value",
+        ],
+        "type": "object",
+      },
+      "indices": {
+        "description": "Row indices for delete_rows (0-based)",
+        "items": {
+          "type": "number",
+        },
+        "type": "array",
+      },
+      "limit": {
+        "description": "Max rows to return",
+        "type": "number",
+      },
+      "offset": {
+        "description": "Row offset for pagination",
+        "type": "number",
+      },
+      "operation": {
+        "enum": [
+          "get_data",
+          "set_cell",
+          "add_row",
+          "delete_rows",
+          "query",
+        ],
+        "type": "string",
+      },
+      "range": {
+        "description": "Cell range for get_data, e.g. "A1:C10"",
+        "type": "string",
+      },
+      "sheetName": {
+        "description": "Sheet name (defaults to active sheet)",
+        "type": "string",
+      },
+      "sortBy": {
+        "description": "Sort column for query",
+        "type": "string",
+      },
+      "sortOrder": {
+        "description": "Sort direction for query",
+        "enum": [
+          "asc",
+          "desc",
+        ],
+        "type": "string",
+      },
+      "value": {
+        "description": "Value for set_cell (prefix "=" for formulas)",
+        "type": "string",
+      },
+    },
+    "required": [
+      "operation",
+    ],
+    "type": "object",
+  },
+  "mcp__canvas__social_preview": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "description": "Tweet ID or YouTube video ID",
+        "type": "string",
+      },
+      "type": {
+        "enum": [
+          "tweet",
+          "youtube",
+          "opengraph",
+        ],
+        "type": "string",
+      },
+      "url": {
+        "description": "Full URL for opengraph fetching",
+        "type": "string",
+      },
+    },
+    "required": [
+      "type",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__cancel_delegation": {
+    "additionalProperties": false,
+    "properties": {
+      "delegationId": {
+        "description": "The delegation ID to cancel (returned from delegate_to_cli)",
+        "type": "string",
+      },
+    },
+    "required": [
+      "delegationId",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__check_delegations": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object",
+  },
+  "mcp__orion-tools__classify_folders": {
+    "additionalProperties": false,
+    "properties": {
+      "input": {
+        "description": "Piped output from get_modules_by_depth (line-delimited or JSON)",
+        "type": "string",
+      },
+      "path": {
+        "description": "Single directory path to classify",
+        "type": "string",
+      },
+    },
+    "type": "object",
+  },
+  "mcp__orion-tools__context_cache": {
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "excludePatterns": {
+            "description": "Glob patterns to exclude",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "includeExtensions": {
+            "description": "Only include files with these extensions",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "maxDepth": {
+            "description": "Max directory traversal depth",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+          "op": {
+            "const": "pack",
+            "type": "string",
+          },
+          "patterns": {
+            "description": "@file or glob patterns to pack into cache",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "session_id": {
+            "description": "Optional explicit session id; auto-generated if omitted",
+            "type": "string",
+          },
+          "ttl_ms": {
+            "description": "TTL in ms (default: 30 min)",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer",
+          },
+        },
+        "required": [
+          "op",
+          "patterns",
+        ],
+        "type": "object",
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Max bytes to return (default: 64KB)",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer",
+          },
+          "offset": {
+            "description": "Byte offset to start reading from (default: 0)",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+          },
+          "op": {
+            "const": "read",
+            "type": "string",
+          },
+          "session_id": {
+            "description": "Cache session id to read",
+            "type": "string",
+          },
+        },
+        "required": [
+          "op",
+          "session_id",
+        ],
+        "type": "object",
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "status",
+            "type": "string",
+          },
+          "session_id": {
+            "description": "If set, returns per-session status; otherwise returns global cache status",
+            "type": "string",
+          },
+        },
+        "required": [
+          "op",
+        ],
+        "type": "object",
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "release",
+            "type": "string",
+          },
+          "session_id": {
+            "description": "Cache session id to release",
+            "type": "string",
+          },
+        },
+        "required": [
+          "op",
+          "session_id",
+        ],
+        "type": "object",
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "cleanup",
+            "type": "string",
+          },
+        },
+        "required": [
+          "op",
+        ],
+        "type": "object",
+      },
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__delegate_to_cli": {
+    "additionalProperties": false,
+    "properties": {
+      "dir": {
+        "description": "Working directory for the CLI tool",
+        "type": "string",
+      },
+      "mode": {
+        "description": "Execution mode (default: analysis)",
+        "enum": [
+          "analysis",
+          "write",
+        ],
+        "type": "string",
+      },
+      "model": {
+        "description": "Model override",
+        "type": "string",
+      },
+      "prompt": {
+        "description": "The prompt to send to the CLI tool",
+        "type": "string",
+      },
+      "tool": {
+        "description": "CLI tool to delegate to",
+        "enum": [
+          "gemini",
+          "codex",
+          "claude",
+          "qwen",
+          "opencode",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "tool",
+      "prompt",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__detect_changed_modules": {
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "description": "Output format: paths (default), list, or grouped",
+        "enum": [
+          "list",
+          "grouped",
+          "paths",
+        ],
+        "type": "string",
+      },
+      "path": {
+        "description": "Git repo / project root path",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__edit_file": {
+    "additionalProperties": false,
+    "properties": {
+      "dryRun": {
+        "description": "Preview changes without writing to disk",
+        "type": "boolean",
+      },
+      "edits": {
+        "description": "Array of {oldText, newText} pairs for batch edits (update mode)",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "newText": {
+              "type": "string",
+            },
+            "oldText": {
+              "type": "string",
+            },
+          },
+          "required": [
+            "oldText",
+            "newText",
+          ],
+          "type": "object",
+        },
+        "type": "array",
+      },
+      "end_line": {
+        "description": "End line for range operations (line mode)",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "type": "integer",
+      },
+      "line": {
+        "description": "Target line number, 1-based (line mode)",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "type": "integer",
+      },
+      "mode": {
+        "description": "Edit mode: update (text replacement) or line (position-based). Default: update",
+        "enum": [
+          "update",
+          "line",
+        ],
+        "type": "string",
+      },
+      "newText": {
+        "description": "Replacement text (update mode)",
+        "type": "string",
+      },
+      "oldText": {
+        "description": "Text to find and replace (update mode)",
+        "type": "string",
+      },
+      "operation": {
+        "description": "Line operation (line mode)",
+        "enum": [
+          "insert_before",
+          "insert_after",
+          "replace",
+          "delete",
+        ],
+        "type": "string",
+      },
+      "path": {
+        "description": "Absolute path to the file to edit",
+        "type": "string",
+      },
+      "replaceAll": {
+        "description": "Replace all occurrences, not just the first (update mode)",
+        "type": "boolean",
+      },
+      "text": {
+        "description": "Text to insert or use as replacement (line mode)",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__execute_cli_inprocess": {
+    "additionalProperties": false,
+    "properties": {
+      "dir": {
+        "description": "Working directory for the CLI tool",
+        "type": "string",
+      },
+      "includeDirs": {
+        "description": "Additional directories to include in context",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "mode": {
+        "description": "Execution mode (default: analysis)",
+        "enum": [
+          "analysis",
+          "write",
+          "review",
+        ],
+        "type": "string",
+      },
+      "model": {
+        "description": "Model override",
+        "type": "string",
+      },
+      "prompt": {
+        "description": "The prompt to send to the CLI tool",
+        "type": "string",
+      },
+      "rule": {
+        "description": "Optional rule or constraint context",
+        "type": "string",
+      },
+      "tool": {
+        "description": "CLI tool to execute in-process",
+        "enum": [
+          "gemini",
+          "codex",
+          "claude",
+          "qwen",
+          "opencode",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "tool",
+      "prompt",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__get_modules_by_depth": {
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "description": "Output format: list (default), grouped by depth, or json",
+        "enum": [
+          "list",
+          "grouped",
+          "json",
+        ],
+        "type": "string",
+      },
+      "path": {
+        "description": "Root directory to scan (absolute or project-relative)",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__read_file": {
+    "additionalProperties": false,
+    "properties": {
+      "limit": {
+        "description": "Maximum number of lines to read",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "type": "integer",
+      },
+      "offset": {
+        "description": "Start reading from this line number (0-based)",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer",
+      },
+      "path": {
+        "description": "Absolute path to the file to read",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__read_many_files": {
+    "additionalProperties": false,
+    "properties": {
+      "contentPattern": {
+        "description": "Regex pattern to filter files by content",
+        "type": "string",
+      },
+      "includeContent": {
+        "description": "Include file contents in results (default: true)",
+        "type": "boolean",
+      },
+      "maxDepth": {
+        "description": "Maximum directory traversal depth (default: 3)",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer",
+      },
+      "maxFiles": {
+        "description": "Maximum number of files to return (default: 50)",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "type": "integer",
+      },
+      "paths": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          {
+            "type": "string",
+          },
+        ],
+        "description": "Array of file/directory paths to read, or a single path string",
+      },
+      "pattern": {
+        "description": "Glob pattern to filter files (e.g., "*.ts", "*.{md,json}")",
+        "type": "string",
+      },
+    },
+    "required": [
+      "paths",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__read_outline": {
+    "additionalProperties": false,
+    "properties": {
+      "language": {
+        "description": "Optional language hint (e.g. 'typescript'); auto-detected from extension if omitted",
+        "type": "string",
+      },
+      "path": {
+        "description": "Absolute or project-relative path to source file",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__session_manager": {
+    "additionalProperties": {},
+    "properties": {
+      "content": {
+        "description": "Content body (string or object) for write / update.",
+      },
+      "content_type": {
+        "description": "Content type key for read / write / update.",
+        "type": "string",
+      },
+      "dirs": {
+        "description": "Directories to create (mkdir).",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "file_path": {
+        "description": "Relative file path to delete (delete).",
+        "type": "string",
+      },
+      "include_metadata": {
+        "description": "Include metadata in list results.",
+        "type": "boolean",
+      },
+      "location": {
+        "description": "Location filter for list (e.g. 'both').",
+        "type": "string",
+      },
+      "metadata": {
+        "additionalProperties": {},
+        "description": "Session metadata object (init).",
+        "propertyNames": {
+          "type": "string",
+        },
+        "type": "object",
+      },
+      "operation": {
+        "description": "Session lifecycle operation: init | list | read | write | update | archive | mkdir | delete | stats",
+        "enum": [
+          "init",
+          "list",
+          "read",
+          "write",
+          "update",
+          "archive",
+          "mkdir",
+          "delete",
+          "stats",
+        ],
+        "type": "string",
+      },
+      "path_params": {
+        "additionalProperties": {
+          "type": "string",
+        },
+        "description": "Dynamic path parameters for read / write / update.",
+        "propertyNames": {
+          "type": "string",
+        },
+        "type": "object",
+      },
+      "session_id": {
+        "description": "Session identifier. Required by init/read/write/update/archive/mkdir/delete; optional for stats; unused by list.",
+        "type": "string",
+      },
+      "update_status": {
+        "description": "Whether to update status on archive (default true).",
+        "type": "boolean",
+      },
+    },
+    "required": [
+      "operation",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__team_msg": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "additionalProperties": {},
+        "description": "Arbitrary data payload",
+        "propertyNames": {
+          "type": "string",
+        },
+        "type": "object",
+      },
+      "from": {
+        "description": "Sender role name (required for log/broadcast)",
+        "type": "string",
+      },
+      "id": {
+        "description": "Message ID for read/delete operations (e.g., "MSG-001")",
+        "type": "string",
+      },
+      "last": {
+        "description": "Number of recent messages to return (default: 20)",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "type": "integer",
+      },
+      "operation": {
+        "description": "Operation to perform on the team message bus",
+        "enum": [
+          "log",
+          "read",
+          "list",
+          "status",
+          "delete",
+          "clear",
+          "broadcast",
+          "get_state",
+        ],
+        "type": "string",
+      },
+      "role": {
+        "description": "Role name to get state for (omit for all roles)",
+        "type": "string",
+      },
+      "session_id": {
+        "description": "Team session identifier (letters, digits, '-' and '_' only)",
+        "maxLength": 100,
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "type": "string",
+      },
+      "summary": {
+        "description": "Message summary (auto-generated if omitted)",
+        "type": "string",
+      },
+      "to": {
+        "description": "Recipient role name (default: "coordinator")",
+        "type": "string",
+      },
+      "type": {
+        "description": "Message type (default: "message")",
+        "type": "string",
+      },
+    },
+    "required": [
+      "operation",
+      "session_id",
+    ],
+    "type": "object",
+  },
+  "mcp__orion-tools__write_file": {
+    "additionalProperties": false,
+    "properties": {
+      "backup": {
+        "description": "Create timestamped backup before overwriting an existing file",
+        "type": "boolean",
+      },
+      "content": {
+        "description": "File content to write",
+        "type": "string",
+      },
+      "createDirectories": {
+        "description": "Create parent directories if they do not exist (default: true)",
+        "type": "boolean",
+      },
+      "encoding": {
+        "description": "File encoding (default: utf8)",
+        "enum": [
+          "utf8",
+          "utf-8",
+          "ascii",
+          "latin1",
+          "binary",
+          "hex",
+          "base64",
+        ],
+        "type": "string",
+      },
+      "path": {
+        "description": "Absolute path to the file to create or overwrite",
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+      "content",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__create_task_comment": {
+    "additionalProperties": false,
+    "properties": {
+      "bodyMd": {
+        "description": "Markdown body. Redacted for secrets before persist.",
+        "minLength": 1,
+        "type": "string",
+      },
+      "kind": {
+        "default": "comment",
+        "description": "Comment kind (defaults to 'comment').",
+        "enum": [
+          "comment",
+          "status_change",
+          "run_summary",
+          "system",
+        ],
+        "type": "string",
+      },
+      "taskId": {
+        "description": "FK to para_tasks(id).",
+        "type": "string",
+      },
+      "taskRunId": {
+        "description": "Optional FK to para_task_runs(id).",
+        "type": "string",
+      },
+    },
+    "required": [
+      "taskId",
+      "bodyMd",
+      "kind",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__cross_project_feed": {
+    "additionalProperties": false,
+    "properties": {
+      "beforeTs": {
+        "description": "Pagination cursor: only include rows with timestamp (epoch ms) < beforeTs.",
+        "type": "number",
+      },
+      "limit": {
+        "default": 20,
+        "description": "Max rows to return (default 20, max 100).",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "projectIds": {
+        "description": "Explicit project ID list. When provided, OVERRIDES scope inference.",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "provenanceFilter": {
+        "description": "Filter to a single provenance: user (interactive), agent (delegated), cron (background).",
+        "enum": [
+          "user",
+          "agent",
+          "cron",
+        ],
+        "type": "string",
+      },
+      "scope": {
+        "default": "current",
+        "description": "'current' (default): scope to caller's project (inferred from registry). 'global': all projects.",
+        "enum": [
+          "current",
+          "global",
+        ],
+        "type": "string",
+      },
+      "sinceTs": {
+        "description": "Only include rows with timestamp (epoch ms) >= sinceTs. Use for time-window queries.",
+        "type": "number",
+      },
+    },
+    "required": [
+      "limit",
+      "scope",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__knowledge_graph": {
+    "additionalProperties": false,
+    "properties": {
+      "conversation_id": {
+        "description": "Optional conversation ID for op='link' — provenance trail.",
+        "type": "string",
+      },
+      "depth": {
+        "anyOf": [
+          {
+            "const": 1,
+            "type": "number",
+          },
+          {
+            "const": 2,
+            "type": "number",
+          },
+        ],
+        "description": "Graph traversal depth for op='query'. 1 = direct neighbors, 2 = neighbors-of-neighbors (deduped). Default 1.",
+      },
+      "edge_type": {
+        "description": "Edge type for op='link'. See synthesis section 2 for semantics.",
+        "enum": [
+          "belongs_to",
+          "depends_on",
+          "references",
+          "related_to",
+          "spawned_from",
+          "uses",
+        ],
+        "type": "string",
+      },
+      "edge_types": {
+        "description": "Filter: only return edges whose edge_type is in this list (op='query').",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "entity_id": {
+        "description": "Seed entity ID for op='query' (proj_*, area_*, res_*, task_*, etc.)",
+        "type": "string",
+      },
+      "from_id": {
+        "description": "Source entity ID for op='link'.",
+        "type": "string",
+      },
+      "min_strength": {
+        "description": "Filter: only return edges with strength >= this value (op='query').",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number",
+      },
+      "op": {
+        "enum": [
+          "query",
+          "link",
+        ],
+        "type": "string",
+      },
+      "strength": {
+        "description": "Edge strength for op='link' (0.0-1.0). Required on link. Typical: 0.4-0.5 for auto-inferred, 0.7+ for user-confirmed.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number",
+      },
+      "to_id": {
+        "description": "Target entity ID for op='link'.",
+        "type": "string",
+      },
+    },
+    "required": [
+      "op",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__knowledge_search": {
+    "additionalProperties": false,
+    "properties": {
+      "entityId": {
+        "type": "string",
+      },
+      "includeConsolidations": {
+        "description": "Include synthesized cross-entity insights in results (1.2x relevance boost).",
+        "type": "boolean",
+      },
+      "includeRelated": {
+        "description": "Include 1-hop edge neighbors of the top hit's entity_id (via memory_edges, strength > 0.2). Appended after primary hits with 0.2x score boost.",
+        "type": "boolean",
+      },
+      "maxResults": {
+        "type": "number",
+      },
+      "minImportance": {
+        "description": "Minimum importance threshold (0.0-1.0). Only return chunks with importance >= this value.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number",
+      },
+      "query": {
+        "type": "string",
+      },
+      "source": {
+        "type": "string",
+      },
+      "topics": {
+        "description": "Topic filter. Chunks with matching topics get a relevance boost.",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+    },
+    "required": [
+      "query",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__link_entities": {
+    "additionalProperties": false,
+    "properties": {
+      "fromId": {
+        "description": "First entity ID or slug",
+        "type": "string",
+      },
+      "relationship": {
+        "default": "related",
+        "description": "Relationship label",
+        "type": "string",
+      },
+      "toId": {
+        "description": "Second entity ID or slug",
+        "type": "string",
+      },
+    },
+    "required": [
+      "fromId",
+      "toId",
+      "relationship",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__list_sessions": {
+    "additionalProperties": false,
+    "properties": {
+      "limit": {
+        "description": "Max sessions to return (default 20, max 50).",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "projectId": {
+        "description": "Filter to sessions linked to a specific project ID.",
+        "type": "string",
+      },
+      "type": {
+        "description": "Filter by session type: daily, project, inbox, or adhoc.",
+        "enum": [
+          "daily",
+          "project",
+          "inbox",
+          "adhoc",
+        ],
+        "type": "string",
+      },
+    },
+    "type": "object",
+  },
+  "mcp__orion__manage_entity": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "create",
+          "update",
+          "archive",
+        ],
+        "type": "string",
+      },
+      "category": {
+        "description": "Resource category/topic (resources only)",
+        "type": "string",
+      },
+      "deadline": {
+        "description": "YYYY-MM-DD",
+        "type": "string",
+      },
+      "description": {
+        "type": "string",
+      },
+      "kind": {
+        "description": "software, writing, business, learning, creative, event, research, general",
+        "type": "string",
+      },
+      "moveToProjectId": {
+        "description": "Target project id (proj_xxx) for openTaskAction 'move'",
+        "type": "string",
+      },
+      "name": {
+        "description": "Display name (required for create)",
+        "type": "string",
+      },
+      "openTaskAction": {
+        "description": "Project archive only — what to do with OPEN tasks. Ask the user before choosing.",
+        "enum": [
+          "archive",
+          "move",
+        ],
+        "type": "string",
+      },
+      "priority": {
+        "type": "string",
+      },
+      "resourceType": {
+        "description": "Resource sub-type (resources only): bookmark|paper|transcript|note|collection",
+        "enum": [
+          "bookmark",
+          "paper",
+          "transcript",
+          "note",
+          "collection",
+        ],
+        "type": "string",
+      },
+      "slug": {
+        "description": "Entity slug (required for update/archive)",
+        "type": "string",
+      },
+      "sourceUrl": {
+        "description": "Source URL for provenance + dedup (resources only)",
+        "type": "string",
+      },
+      "status": {
+        "type": "string",
+      },
+      "tags": {
+        "description": "Comma-separated tags (resources only)",
+        "type": "string",
+      },
+      "template": {
+        "description": "'full' to scaffold .claude/rules/ (projects only)",
+        "type": "string",
+      },
+      "type": {
+        "description": "Entity type (required for create)",
+        "enum": [
+          "project",
+          "area",
+          "resource",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "action",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__manage_inbox": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "add",
+          "process",
+        ],
+        "type": "string",
+      },
+      "content": {
+        "description": "Content for the inbox item (for add)",
+        "type": "string",
+      },
+      "itemId": {
+        "description": "Inbox item ID to process",
+        "type": "string",
+      },
+      "targetEntitySlug": {
+        "description": "Entity slug to file the item into",
+        "type": "string",
+      },
+      "title": {
+        "description": "Title for the inbox item",
+        "type": "string",
+      },
+      "type": {
+        "description": "Item type (for add)",
+        "enum": [
+          "task",
+          "note",
+          "idea",
+          "reference",
+          "capture",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "action",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__manage_task": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "create",
+          "update",
+          "complete",
+          "archive",
+        ],
+        "type": "string",
+      },
+      "areaId": {
+        "description": "Area ID or slug",
+        "type": "string",
+      },
+      "assignee": {
+        "description": "user, orion, or collaborative",
+        "type": "string",
+      },
+      "blockedBy": {
+        "type": "string",
+      },
+      "doDate": {
+        "description": "Planned work date YYYY-MM-DD",
+        "type": "string",
+      },
+      "dueDate": {
+        "description": "Due date YYYY-MM-DD",
+        "type": "string",
+      },
+      "notes": {
+        "type": "string",
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "type": "number",
+          },
+          {
+            "type": "string",
+          },
+        ],
+      },
+      "projectId": {
+        "description": "Project ID or slug to link task",
+        "type": "string",
+      },
+      "status": {
+        "description": "New status: todo, queued, in_progress, done, blocked",
+        "type": "string",
+      },
+      "tags": {
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "taskId": {
+        "description": "Required for update/complete/archive",
+        "type": "string",
+      },
+      "title": {
+        "description": "Task title (required for create)",
+        "type": "string",
+      },
+    },
+    "required": [
+      "action",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__manage_task_run": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "description": "Which operation to perform.",
+        "enum": [
+          "list",
+          "get",
+          "cancel",
+        ],
+        "type": "string",
+      },
+      "agentId": {
+        "description": "Filter: runs for this agent.",
+        "type": "string",
+      },
+      "limit": {
+        "default": 20,
+        "description": "Max rows for list (default 20, max 100).",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "runId": {
+        "description": "Run id (required for get / cancel).",
+        "type": "string",
+      },
+      "status": {
+        "description": "Filter: runs in this status.",
+        "enum": [
+          "queued",
+          "dispatched",
+          "running",
+          "completed",
+          "failed",
+          "cancelled",
+        ],
+        "type": "string",
+      },
+      "taskId": {
+        "description": "Filter: runs for this task.",
+        "type": "string",
+      },
+    },
+    "required": [
+      "action",
+      "limit",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__peek_session": {
+    "additionalProperties": false,
+    "properties": {
+      "sessionId": {
+        "description": "The session ID (from list_sessions) — matches both the registry key and session_index.id.",
+        "minLength": 1,
+        "type": "string",
+      },
+    },
+    "required": [
+      "sessionId",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__proactive_context": {
+    "additionalProperties": false,
+    "properties": {
+      "activeEntityId": {
+        "description": "Optional PARA entity ID (proj_*, area_*, res_*) to scope the search.",
+        "type": "string",
+      },
+      "context": {
+        "description": "Free-form description of the current reasoning context (what you are thinking about, what the user asked, what you need to recall).",
+        "minLength": 1,
+        "type": "string",
+      },
+      "includeRelated": {
+        "description": "If true, also fetch 1-hop edge neighbors of the top hit's entity_id (strength > 0.2, top 20, sorted by strength).",
+        "type": "boolean",
+      },
+      "maxResults": {
+        "description": "Max primary hits (default 10).",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "timeHint": {
+        "description": "Optional temporal hint: 'recent' biases toward newer memories, 'all' searches the full corpus.",
+        "enum": [
+          "recent",
+          "all",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "context",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__query_para": {
+    "additionalProperties": false,
+    "properties": {
+      "detail": {
+        "default": "summary",
+        "description": "Response verbosity",
+        "enum": [
+          "counts",
+          "summary",
+          "full",
+        ],
+        "type": "string",
+      },
+      "filter": {
+        "additionalProperties": false,
+        "properties": {
+          "areaId": {
+            "description": "Area ID or slug",
+            "type": "string",
+          },
+          "assignee": {
+            "description": "Filter by assignee: user, orion, collaborative",
+            "type": "string",
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "number",
+              },
+              {
+                "type": "string",
+              },
+            ],
+            "description": "Filter by priority: 1-5 or urgent/high/medium/low/lowest",
+          },
+          "projectId": {
+            "description": "Project ID or slug",
+            "type": "string",
+          },
+          "status": {
+            "description": "Filter by status: todo, queued, in_progress, done, blocked",
+            "type": "string",
+          },
+          "today": {
+            "description": "Only tasks due/scheduled today",
+            "type": "boolean",
+          },
+        },
+        "type": "object",
+      },
+      "limit": {
+        "description": "Max items (default: 20)",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "number",
+      },
+      "scope": {
+        "description": "What to query",
+        "enum": [
+          "projects",
+          "tasks",
+          "areas",
+          "resources",
+          "inbox",
+          "overview",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "scope",
+      "detail",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__reindex": {
+    "additionalProperties": false,
+    "properties": {
+      "path": {
+        "description": "Absolute path to (re)index. For \`scope: 'file'\` (default) this is the single file path the sink returned (e.g. from \`orion para capture-resource\`). For \`scope: 'entity'\` this is the entity's bundle directory — or its \`_meta.yaml\`/\`index.md\` — as returned by \`orion para create-entity\`.",
+        "type": "string",
+      },
+      "scope": {
+        "description": "What \`path\` points at. 'file' (default) = one written file (the capture-sink case); indexed as-is. 'entity' = a PARA folder-entity from \`orion para create-entity\` (a bundle of manifest + body); the whole bundle DIRECTORY is indexed recursively, so a \`_meta.yaml\`/\`index.md\` path is resolved to its directory first (the body is never missed).",
+        "enum": [
+          "file",
+          "entity",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "path",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__remember": {
+    "additionalProperties": false,
+    "properties": {
+      "content": {
+        "description": "The durable fact, decision, or learning to remember (markdown allowed).",
+        "type": "string",
+      },
+      "kind": {
+        "description": "'fact' for stable knowledge/decisions (default); 'episode' for a notable event in this session.",
+        "enum": [
+          "fact",
+          "episode",
+        ],
+        "type": "string",
+      },
+      "tags": {
+        "description": "Optional short tags for later retrieval (e.g. ['preference', 'auth']).",
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+    },
+    "required": [
+      "content",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__select_project": {
+    "additionalProperties": false,
+    "properties": {
+      "projectName": {
+        "description": "Display name of the project",
+        "type": "string",
+      },
+      "projectSlug": {
+        "description": "Directory name (slug) of the project",
+        "type": "string",
+      },
+    },
+    "type": "object",
+  },
+  "mcp__orion__session_summary": {
+    "additionalProperties": false,
+    "properties": {
+      "sessionId": {
+        "description": "The session ID (from list_sessions).",
+        "minLength": 1,
+        "type": "string",
+      },
+    },
+    "required": [
+      "sessionId",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__session_transcript": {
+    "additionalProperties": false,
+    "properties": {
+      "limit": {
+        "description": "Max messages to return (default 20, max 100).",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer",
+      },
+      "offset": {
+        "description": "Message offset for pagination (default 0).",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "integer",
+      },
+      "sessionId": {
+        "description": "The session ID (from list_sessions).",
+        "minLength": 1,
+        "type": "string",
+      },
+    },
+    "required": [
+      "sessionId",
+    ],
+    "type": "object",
+  },
+  "mcp__orion__user_profile": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object",
+  },
+}
+`;
+
+exports[`mcp-bridge schema snapshot > proxy mode (Phase 5) > proxy on: tool surface = direct primitives + mcp proxy (no mcp__* tools) 1`] = `
+[
+  "TodoWrite",
+  "ask_user_question",
+  "knowledge_search",
+  "mcp",
+  "switch_model",
+]
+`;

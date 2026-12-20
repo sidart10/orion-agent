@@ -1,0 +1,17 @@
+id: text-gray-to-orion-fg-muted
+language: tsx
+rule:
+  pattern:
+    context: '"$TEXT"'
+    selector: string_fragment
+constraints:
+  TEXT:
+    regex: 'text-gray-(300|400|500|600)'
+transform:
+  NEW_TEXT:
+    replace:
+      source: $TEXT
+      replace: 'text-gray-(300|400|500|600)'
+      by: 'text-orion-fg-muted'
+fix: '$NEW_TEXT'
+message: 'Raw Tailwind gray -> Orion fg-muted token'

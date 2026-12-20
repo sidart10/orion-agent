@@ -1,0 +1,1456 @@
+{
+  "_meta": {
+    "source": "thoughts/research/orion-mcp-cli-integration-catalog-2026-06-13.md + thoughts/research/orion-mcp-cli-integration-catalog-v2-2026-06-13.md",
+    "generatedAt": "2026-06-13",
+    "generatedBy": "WFS mcp-cli-all-users-dual-engine VAL-A1 (data-authoring worker)",
+    "doNotEdit": true,
+    "note": "Curated MCP-connector catalog vendored to all users (mirrors the models-catalog.json vendoring pattern). Each entry is BROWSE-TIME metadata that a Studio gallery 'Add' action maps FROM into the canonical vault .mcp.json shape {type:'http'|'sse'|'stdio', url|command, auth}. ENDPOINTS ARE NOT FABRICATED: an 'endpoint' URL is present ONLY where it literally appears in the research docs. ✦Dir/☁CF connectors whose URL the docs do NOT transcribe carry endpoint:null + maturity:'needs-endpoint' (they are real, Anthropic-vetted connectors; the directory URL must be resolved at wire time from claude.com/connectors before the Add flow can write a canonical entry). Maturity map: 🟢→stable, 🟡→beta, missing-URL→needs-endpoint. Flags: ✦Dir→'directory', ☁CF→'cloudflare'. transport: [R]→http (or sse where the doc says sse), [S]→stdio. 'mutating' set per the AI-WITH-YOU gate for servers that publish/send/pay. RESERVED slugs (services, canvas, orion, orion-tools, shadcn, docs, claude-code-docs) are excluded. Refresh by re-deriving from the research docs above. First-wave + remote-aggregator endpoints (gmail, google-calendar, google-drive, notion, slack, asana, atlassian, todoist, airtable, stripe, exa, fireflies, make, ifttt, cdata-connect-ai) were web-resolved from authoritative vendor/registry sources (developers.notion.com, mcp.asana.com docs, Atlassian Rovo docs, support.airtable.com, docs.stripe.com, exa.ai docs, docs.fireflies.ai, developers.make.com, ifttt.com, docs.cloud.cdata.com, and Google Workspace MCP reference at developers.google.com/workspace) on 2026-06-13.",
+    "corrections": [
+      "2026-06-14 (live-probe + dual-engine audit, session mcp-connectors): set dcr:false on gmail, google-calendar, google-drive, pipedream. Live MCP `initialize` probes: the three Google `*mcp.googleapis.com/mcp/v1` endpoints return HTTP 200 with NO `WWW-Authenticate` challenge and 404 on both OAuth `.well-known` discovery paths (Google-OAuth-client-gated API surfaces, NOT anonymous-DCR MCP servers); pipedream returns HTTP 400 (needs a per-user connect URL). None complete Orion's anonymous-DCR Add flow — they require the BYO OAuth client path (G1/P2, deferred). The `isAddable` gate now requires `(http|sse) + oauth + dcr===true`. notion/linear/slack/stripe/asana/atlassian/todoist/airtable/hubspot/fireflies/github/zapier/composio/ifttt/cdata (http) + make (sse, GET /sse → 401) all present the standard 401 challenge and remain addable (16 total). exa (apikey) is gated out of addability (redundant with Orion's built-in exa web-search server; the general BYO-key path G1 is deferred until a non-built-in apikey connector exists).",
+      "2026-06-15 (live-probe endpoint resolution, session mcp-connectors): resolved 24 directory connectors via probe-mcp-dcr.mjs (401→RFC 9728→RFC 8414 anonymous-DCR probe). Now addable (dcr:true, stable): figma, monday, vercel, gitlab, sentry, supabase, canva, intercom, square (sse), attio, calendly, otter, granola, superhuman, egnyte, pandadoc, microsoft-365, netlify, cloudflare, paypal. Endpoint resolved but DCR-refusing (dcr:false, needs registered client → coming-soon): box, smartsheet, zoom-for-claude, plaid. github flipped dcr:true→false (probe: AS github.com/login/oauth advertises no registration_endpoint — Copilot-gated registered client, not anonymous DCR). Left needs-endpoint (unverified/tenant-only): docusign (403), quickbooks (403, early-access), clockwise (DNS), salesforce/glean/workato (per-tenant URL), twilio (no-auth docs server — addability pending a non-oauth Add path). Maintained by scripts/update-mcp-catalog.mjs (resolutions) + scripts/probe-mcp-dcr.mjs (DCR probe).",
+      "2026-06-15 (stdio one-click, Phase 3a): added verified launch command+args to 6 auth:none stdio servers → gallery one-click. uvx (Python/PyPI): fetch (mcp-server-fetch), git (mcp-server-git), time (mcp-server-time). npx (Node/npm): memory (@modelcontextprotocol/server-memory), sequentialthinking (@modelcontextprotocol/server-sequential-thinking), playwright (@playwright/mcp@latest). Each command confirmed against the server's official README. Remaining stdio rows (obsidian, inkwell, upload-post, posteverywhere, autoposting, pipepost, youtube-transcript, outpost, reddit) stay coming-soon (no verified command, or apikey/oauth env-key wiring via the G1 keychain path — a follow-up).",
+      "2026-06-15 (no-auth remote one-click, Phase 3c): twilio resolved to its public docs MCP (https://mcp.twilio.com/docs) — re-probed 200 anonymous (auth:none). Made addable via the new non-oauth remote Add path (isAddable now admits auth:none remotes; toAddPayload emits {type,url} with no OAuth marker). It is the read-only DOCS server, NOT the send-capable Twilio API connector, so mutating:send→null and the description was corrected.",
+      "2026-06-15 (Phase 4 Shopify Dev MCP): repurposed the `shopify` directory row as the Shopify Dev MCP — a local stdio server (npx -y @shopify/dev-mcp@latest), auth:none → gallery one-click. Verified vs npm (@shopify/dev-mcp@1.14.0, bin shopify-dev-mcp, no auth) + Shopify/Shopify-AI-Toolkit (companionSkill shopify-dev is REAL; the prior `shopify-ops` was fabricated, now removed). mutating:publish→null (Dev MCP is read-only docs/schema/validation). The Storefront MCP (remote per-store {store}.myshopify.com/api/mcp) needs a store-domain Add prompt — deferred to its own increment.",
+      "2026-06-15 (Phase 4 Shopify Storefront MCP): added the `shopify-storefront` row (generator CATALOG_ADDITIONS) — a per-store templated no-auth remote, endpointTemplate `https://{shop}/api/mcp`. Verified vs Shopify Dev Docs (storefront-mcp/servers/storefront — \"Storefront MCP servers don't require authentication\") + a Shopify-staff forum confirmation. Addable via a store-domain Add prompt (resolveStoreEndpoint), so it carries no static endpoint. companionSkill shopify-storefront-graphql (real). Customer-Account MCP (OAuth) remains deferred.",
+      "2026-06-16 (Increment A — catalog resolutions, plan PLAN-mcp-cli-finish-properly): live-reprobed this session + made addable — clickup (401→oauth anonymous-DCR, https://mcp.clickup.com/mcp), apify (401→oauth anonymous-DCR, https://mcp.apify.com), context7 (200 anonymous → auth:none, https://mcp.context7.com/mcp; API key optional, only for higher limits). youtube-transcript flipped apikey→none stdio (npx -y youtube-transcript-mcp@0.1.5, no key needed). RETIRED clockwise (product EOL 2026-03-27, host DNS-fail) + inkwell (no MCP server exists). Probe results: scripts/data/dcr-probe-results.json. Descriptions corrected (clickup said 'API key' — it is OAuth).",
+      "2026-06-16 (Increment B — exa gallery API-key path, plan PLAN-mcp-cli-finish-properly): exa resolved to https://mcp.exa.ai/mcp, auth:apikey, apiKeyHeader:x-api-key (BYO key). initialize is anonymous (probe 200) but tool calls need the key → apikey, not none. New catalog field `apiKeyHeader` carries only the header NAME; the key is keychain-stored at Add time and referenced as ${ORION_CONNECTOR_EXA}. Addable via the prefilled AddMcpDialog key path; toAddPayload THROWS for apikey (no credential slot in CanonicalMcpEntry). NOTE: Orion also ships a built-in exa (web-search, pooled key) under the same mcp__exa__* namespace — overlap is a tracked follow-up (the built-in default may be removed since the pooled key is costly; BYO is the goal).",
+      "2026-06-16 (Increment C — apikey stdio via keychain, plan PLAN-mcp-cli-finish-properly): posteverywhere (npx -y @posteverywhere/mcp, env POSTEVERYWHERE_API_KEY) + autoposting (npx -y -p @autoposting.ai/cli autoposting mcp, env AUTOPOSTING_API_KEY) made addable as apikey stdio. New catalog field `apiKeyEnvVar` carries only the env var NAME; the key is keychain-stored at Add time and written into the server's env block as ${ORION_CONNECTOR_<SLUG>}. Both verified against the package README (npm view <pkg> readme). autoposting needs `-p <pkg> autoposting mcp` because the package ships two bins (autoposting, ap) and bare npx can't pick one. Added via the prefilled AddMcpDialog stdio-key path; toAddPayload THROWS for apikey.",
+      "2026-06-16 (Increment D audit — companionSkill fabrication sweep, plan PLAN-mcp-cli-finish-properly): nulled 5 fabricated companionSkill values that pointed to no real content — stripe-ops (stripe), github-ops (github), gitlab-ops (gitlab), cf-deploy (cloudflare), deploy-ops (vercel/netlify/supabase). Verified absent from prompts/skills, .agents/skills, and github.com/Shopify/Shopify-AI-Toolkit. Kept: composio (real skill in .agents/skills), shopify-dev + shopify-storefront-graphql (real Shopify AI-Toolkit skills). Honesty: a companionSkill pointing at nonexistent content is a fabrication (T2)."
+    ],
+    "lastEndpointResolution": "2026-06-15",
+    "generatorScript": "scripts/update-mcp-catalog.mjs (+ scripts/probe-mcp-dcr.mjs)",
+    "registryCandidatePolicy": "REMOVED 2026-07-12: the registryCandidates discovery lane was deleted — the catalog carries only curated, honestly-labeled connectors."
+  },
+  "connectors": [
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "endpoint": "https://gmailmcp.googleapis.com/mcp/v1",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Email & Messaging",
+      "description": "Inbox triage, draft, and search — key personal productivity surface. OAuth (Google). Google Workspace remote MCP server (Developer Preview).",
+      "docsUrl": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "google-calendar",
+      "name": "Google Calendar",
+      "endpoint": "https://calendarmcp.googleapis.com/mcp/v1",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Calendar & Scheduling",
+      "description": "Schedule, coordinate, and find free time. AgentRank #4 productivity. Google Workspace remote MCP server (Developer Preview).",
+      "docsUrl": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "google-drive",
+      "name": "Google Drive",
+      "endpoint": "https://drivemcp.googleapis.com/mcp/v1",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Files, Docs & E-signature",
+      "description": "Find, analyze, and summarize files. Google Workspace remote MCP server (Developer Preview) — the old Anthropic stdio reference server is archived.",
+      "docsUrl": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "endpoint": "https://mcp.notion.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Notes & Knowledge",
+      "description": "#1 productivity MCP by adoption (AgentRank 87.9). Wiki + database queries. Anthropic Connectors Directory remote server. Canonical OAuth DCR test target.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "endpoint": "https://mcp.slack.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Email & Messaging",
+      "description": "Messages, search, and canvases. Official hosted server (old reference stdio archived). Cloudflare-hosted remote MCP.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "endpoint": "https://mcp.linear.app/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "Issues, projects, and cycles. Vendor-official, Cloudflare-hosted. Canonical OAuth DCR test target.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "asana",
+      "name": "Asana",
+      "endpoint": "https://mcp.asana.com/v2/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "Tasks, projects, and goals — natural language to structured work. Vendor-official, Cloudflare-hosted.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "atlassian",
+      "name": "Atlassian (Jira + Confluence)",
+      "endpoint": "https://mcp.atlassian.com/v1/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "Summarize work, create issues and pages across Jira and Confluence. OAuth, permission-respecting. Cloudflare-hosted. Canonical OAuth DCR test target.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365 / Outlook",
+      "endpoint": "https://microsoft365.mcp.claude.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Email & Messaging",
+      "description": "Outlook mail + calendar + contacts, SharePoint, OneDrive, Teams. Covers the Microsoft-stack user. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "todoist",
+      "name": "Todoist",
+      "endpoint": "https://ai.todoist.net/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "Natural-language task capture — maps directly onto Orion's PARA task model. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "endpoint": "https://mcp.airtable.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Spreadsheets / Structured data",
+      "description": "Database/spreadsheet hybrid — trackers, content calendars. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "endpoint": "https://mcp.hubspot.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "CRM & Sales",
+      "description": "CRM + marketing + sales. Vendor-official, OAuth 2.1. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "endpoint": "https://mcp.stripe.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Finance, Payments & Commerce",
+      "description": "Payments, subscriptions, and revenue. Vendor-official, Cloudflare-hosted. Has a companion CLI for logs tail / webhook test.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "pay"
+    },
+    {
+      "slug": "exa",
+      "name": "Exa",
+      "endpoint": "https://mcp.exa.ai/mcp",
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Web research & browsing",
+      "description": "Exa web search/research MCP — bring your own Exa API key (x-api-key). Full Exa tool surface.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null,
+      "apiKeyHeader": "x-api-key"
+    },
+    {
+      "slug": "playwright",
+      "name": "Playwright (Microsoft)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Web research & browsing",
+      "description": "Browser automation and scraping — the robust browser path (vs flaky community browser MCPs). Microsoft-official stdio server.",
+      "docsUrl": "https://github.com/microsoft/playwright-mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    {
+      "slug": "fireflies",
+      "name": "Fireflies",
+      "endpoint": "https://api.fireflies.ai/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Meetings & Transcription",
+      "description": "Meeting transcripts and action-items — high personal productivity value. Anthropic Connectors Directory remote server (notetaker; Otter/Granola are alternatives).",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Developer / SWE",
+      "description": "Repos, PRs, issues, releases, gists. Official, Microsoft-maintained, #1 dev adoption. Has a companion gh CLI.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "zapier",
+      "name": "Zapier MCP",
+      "endpoint": "https://mcp.zapier.com/api/v1/connect",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "9,000+ apps / 40,000+ actions behind one OAuth connection. API-key or OAuth, pre-auth'd from the user's existing Zaps. Non-technical setup. Each MCP tool call = 2 tasks from the plan quota.",
+      "docsUrl": "https://zapier.com/mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "composio",
+      "name": "Composio Connect / Tool Router",
+      "endpoint": "https://connect.composio.dev/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "1,000+ apps / ~20,000 tools behind 7 meta-tools (SEARCH/SCHEMAS/MULTI_EXECUTE/MANAGE_CONNECTIONS…). JIT tool loading is context-friendly and matches Orion's Pi pi-tools proxy. Also ships a CLI (composio-cli skill).",
+      "docsUrl": "https://docs.composio.dev/docs/cli",
+      "iconUrl": null,
+      "companionSkill": "composio",
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "send"
+    },
+    {
+      "slug": "pipedream",
+      "name": "Pipedream MCP",
+      "endpoint": "https://remote.mcp.pipedream.net",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Aggregators",
+      "description": "3,000+ APIs / 10,000+ tools. Managed OAuth + credential storage; free dev mode. Also has a pd CLI.",
+      "docsUrl": "https://mcp.pipedream.com/developers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "send"
+    },
+    {
+      "slug": "make",
+      "name": "Make",
+      "endpoint": "https://mcp.make.com/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "Run visual automation scenarios. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Aggregators",
+      "description": "Open-source, self-hosted Zapier alternative — good for privacy-sensitive users. Battle-tested community. Self-host URL is user-provided. Anthropic Connectors Directory listed.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "ifttt",
+      "name": "IFTTT",
+      "endpoint": "https://ifttt.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "1,000+ apps, trigger-based consumer automation. Battle-tested community. Anthropic Connectors Directory listed.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "cdata-connect-ai",
+      "name": "CData Connect AI",
+      "endpoint": "https://mcp.cloud.cdata.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "350+ data sources — database/SaaS universal data connector. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "workato",
+      "name": "Tray.ai / Workato",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Aggregators",
+      "description": "700+ connectors / enterprise iPaaS + governance. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "twilio",
+      "name": "Twilio",
+      "endpoint": "https://mcp.twilio.com/docs",
+      "transport": "http",
+      "auth": "none",
+      "dcr": false,
+      "category": "Email & Messaging",
+      "description": "Search Twilio API/SDK documentation. Public no-auth docs MCP (read-only).",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "superhuman",
+      "name": "Superhuman Mail",
+      "endpoint": "https://mcp.mail.superhuman.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Email & Messaging",
+      "description": "Fast email triage and send. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "calendly",
+      "name": "Calendly",
+      "endpoint": "https://mcp.calendly.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Calendar & Scheduling",
+      "description": "Scheduling links and meeting coordination. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "otter",
+      "name": "Otter.ai",
+      "endpoint": "https://mcp.otter.ai/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Meetings & Transcription",
+      "description": "Meeting transcription with action-item extraction. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "granola",
+      "name": "Granola",
+      "endpoint": "https://mcp.granola.ai/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Meetings & Transcription",
+      "description": "AI meeting notes and transcripts. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "zoom-for-claude",
+      "name": "Zoom for Claude",
+      "endpoint": "https://mcp.zoom.us/mcp/zoom/streamable",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Meetings & Transcription",
+      "description": "Zoom meeting transcripts and recordings. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "glean",
+      "name": "Glean",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Notes & Knowledge",
+      "description": "Enterprise search across the user's connected work apps. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "obsidian",
+      "name": "Obsidian",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Notes & Knowledge",
+      "description": "Local Obsidian vault read/write. Battle-tested community stdio server (huge user base; local vault).",
+      "docsUrl": null,
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "monday",
+      "name": "monday.com",
+      "endpoint": "https://mcp.monday.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "Work OS — boards, items, and automations. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "clickup",
+      "name": "ClickUp",
+      "endpoint": "https://mcp.clickup.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Project / Task / PM",
+      "description": "~49 tools across tasks, docs, and goals. Remote OAuth server — one-click sign-in via anonymous DCR.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "box",
+      "name": "Box",
+      "endpoint": "https://mcp.box.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Files, Docs & E-signature",
+      "description": "Cloud content management — find, analyze, and manage files. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "egnyte",
+      "name": "Egnyte",
+      "endpoint": "https://mcp-server.egnyte.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Files, Docs & E-signature",
+      "description": "Enterprise content collaboration and governance. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "docusign",
+      "name": "Docusign",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Files, Docs & E-signature",
+      "description": "E-signature — prepare and send documents for signature. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "pandadoc",
+      "name": "PandaDoc",
+      "endpoint": "https://mcp.pandadoc.com/v1/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Files, Docs & E-signature",
+      "description": "Document automation and e-signature. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "CRM & Sales",
+      "description": "CRM — accounts, contacts, opportunities, and reports. GA. Anthropic Connectors Directory remote server (also has a stdio option).",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "attio",
+      "name": "Attio",
+      "endpoint": "https://mcp.attio.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "CRM & Sales",
+      "description": "Modern, data-first CRM. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "endpoint": "https://mcp.intercom.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "CRM & Sales",
+      "description": "Customer messaging and support — conversations and contacts. Anthropic Connectors Directory remote server, Cloudflare-hosted.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "send"
+    },
+    {
+      "slug": "smartsheet",
+      "name": "Smartsheet",
+      "endpoint": "https://mcp.smartsheet.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Spreadsheets / Structured data",
+      "description": "Spreadsheet-style work management at scale. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "paypal",
+      "name": "PayPal",
+      "endpoint": "https://mcp.paypal.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Finance, Payments & Commerce",
+      "description": "Payments and invoicing. Anthropic Connectors Directory remote server, Cloudflare-hosted.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "pay"
+    },
+    {
+      "slug": "square",
+      "name": "Square / Cash App (Block)",
+      "endpoint": "https://mcp.squareup.com/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Finance, Payments & Commerce",
+      "description": "Payments, point-of-sale, and Cash App (Block). Anthropic Connectors Directory remote server, Cloudflare-hosted.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": "pay"
+    },
+    {
+      "slug": "plaid",
+      "name": "Plaid",
+      "endpoint": "https://api.dashboard.plaid.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Finance, Payments & Commerce",
+      "description": "Bank account linking and financial data. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "quickbooks",
+      "name": "Intuit QuickBooks",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Finance, Payments & Commerce",
+      "description": "Accounting — invoices, expenses, and reports (Intuit QuickBooks / TurboTax / Credit Karma). Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Finance, Payments & Commerce",
+      "description": "Shopify Dev MCP — search Shopify.dev docs, introspect Admin/Storefront/Functions GraphQL schemas, and validate code. Local stdio server (npx @shopify/dev-mcp), no auth.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": "shopify-dev",
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@shopify/dev-mcp@latest"
+      ]
+    },
+    {
+      "slug": "firecrawl",
+      "name": "Firecrawl",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Web research & browsing",
+      "description": "Web crawling and scraping into clean LLM content. Already wrapped by Orion. Also has a stdio option.",
+      "docsUrl": "https://www.firecrawl.dev",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "tavily",
+      "name": "Tavily",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Web research & browsing",
+      "description": "Search API optimized for LLM agents. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity (Sonar / Ask)",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Web research & browsing",
+      "description": "Answer engine with cited web research. Official server (also has a stdio option).",
+      "docsUrl": "https://docs.perplexity.ai",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "apify",
+      "name": "Apify",
+      "endpoint": "https://mcp.apify.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Web research & browsing",
+      "description": "Scraping at scale via the Apify actor platform. Remote OAuth server — one-click sign-in via anonymous DCR.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "fetch",
+      "name": "Fetch (reference)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Reference (stdio)",
+      "description": "URL to markdown for the model. Active MCP reference server (github.com/modelcontextprotocol/servers). Zero-OAuth, runs in Orion's sandbox.",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    },
+    {
+      "slug": "git",
+      "name": "Git (reference)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Reference (stdio)",
+      "description": "Local repository operations. Active MCP reference server. Zero-OAuth, runs in Orion's sandbox.",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "publish",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ]
+    },
+    {
+      "slug": "memory",
+      "name": "Memory (reference)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Memory / RAG / context",
+      "description": "Knowledge-graph memory. Active MCP reference server. Lower priority — Orion already ships its own memory/RAG; useful only as a user-BYO store.",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    {
+      "slug": "sequentialthinking",
+      "name": "Sequential Thinking (reference)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Reference (stdio)",
+      "description": "Structured reasoning scaffold. Active MCP reference server. Zero-OAuth, runs in Orion's sandbox.",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    {
+      "slug": "time",
+      "name": "Time (reference)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Reference (stdio)",
+      "description": "Timezone and time conversion. Active MCP reference server. Zero-OAuth, runs in Orion's sandbox.",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "uvx",
+      "args": [
+        "mcp-server-time"
+      ]
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "endpoint": "https://gitlab.com/api/v4/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Repos, merge requests, issues, and CI/CD. First-party DevSecOps server. Anthropic Connectors Directory remote server. Has a companion glab CLI.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "endpoint": "https://mcp.sentry.dev/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Error monitoring — issues, events, and traces. Anthropic Connectors Directory remote server, Cloudflare-hosted.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory",
+        "cloudflare"
+      ],
+      "mutating": null
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "endpoint": "https://mcp.cloudflare.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "13 official servers — Workers, D1, R2, KV, Browser, and more. Cloudflare-hosted remote MCP. Has a companion wrangler CLI.",
+      "docsUrl": null,
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "cloudflare"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "endpoint": "https://mcp.vercel.com",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Deployments, env, and logs. Anthropic Connectors Directory remote server. Has a companion vercel CLI.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "netlify",
+      "name": "Netlify",
+      "endpoint": "https://netlify-mcp.netlify.app/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Site deploys, env, and functions. Anthropic Connectors Directory remote server. Has a companion netlify CLI.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "figma",
+      "name": "Figma (Dev Mode MCP)",
+      "endpoint": "https://mcp.figma.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Dev Mode — read designs, extract specs and assets. Official server (also has a stdio option).",
+      "docsUrl": "https://www.figma.com/dev-mode-mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "context7",
+      "name": "Context7",
+      "endpoint": "https://mcp.context7.com/mcp",
+      "transport": "http",
+      "auth": "none",
+      "dcr": false,
+      "category": "Developer / SWE",
+      "description": "Live, version-correct library docs — kills hallucinated APIs. Public no-auth MCP (an API key is optional, only for higher rate limits).",
+      "docsUrl": "https://context7.com",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "endpoint": "https://mcp.supabase.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Developer / SWE",
+      "description": "Postgres database, auth, storage, and edge functions. Official server (also has a stdio option). Has a companion supabase CLI.",
+      "docsUrl": "https://supabase.com/docs",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "canva",
+      "name": "Canva",
+      "endpoint": "https://mcp.canva.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "dcr": true,
+      "category": "Media creation",
+      "description": "Generate and edit designs via the Canva Connect API/MCP. Anthropic Connectors Directory remote server.",
+      "docsUrl": "https://claude.com/connectors",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [
+        "directory"
+      ],
+      "mutating": "publish"
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Media creation",
+      "description": "Voice, TTS, and dubbing — voiceover for content. Official MCP + API. Also has a CLI.",
+      "docsUrl": "https://elevenlabs.io/docs",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "postiz",
+      "name": "Postiz",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Multi-platform social posting (30+ platforms: X, LinkedIn, IG, TikTok, YouTube, Reddit, Threads, Pinterest, Bluesky, Mastodon, Medium, Dev.to, Hashnode, WordPress, FB, Discord, Telegram, GMB…). Per-link API-key model; also OSS self-host. Install: `claude mcp add --transport http postiz https://api.postiz.com/mcp/YOUR_API_KEY`. NOTE: the URL embeds a per-user API key, so it is not a fixed shareable endpoint — the user supplies their key at Add time.",
+      "docsUrl": "https://postiz.com/mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "ayrshare",
+      "name": "Ayrshare",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Mature commercial social API across X, LinkedIn, IG, FB, TikTok, YouTube, Reddit, Pinterest, Bluesky, Threads, GMB. API key + per-user profile keys (credentials isolated per org/user — the multi-account option). The enterprise-grade choice.",
+      "docsUrl": "https://www.ayrshare.com",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "upload-post",
+      "name": "upload-post",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Multi-platform posting (TikTok, IG, YouTube, LinkedIn, FB, X, Threads, Pinterest, Reddit, Bluesky, GMB). stdio via npx. Install: `claude mcp add --scope user -e UPLOAD_POST_API_KEY=… upload-post -- npx -y upload-post-mcp`.",
+      "docsUrl": "https://github.com/upload-post/upload-post-mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "posteverywhere",
+      "name": "PostEverywhere",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Post to many social networks at once. Local stdio MCP (npx @posteverywhere/mcp) — bring your own PostEverywhere API key (pe_live_...).",
+      "docsUrl": "https://www.npmjs.com/package/@posteverywhere/mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "publish",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@posteverywhere/mcp"
+      ],
+      "apiKeyEnvVar": "POSTEVERYWHERE_API_KEY"
+    },
+    {
+      "slug": "outpost",
+      "name": "Outpost",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Multi-platform posting (X, LinkedIn, IG, Reddit, Bluesky, Threads) with multi-tenant OAuth (per-org creds) + agent-native agentHint errors — best agent ergonomics. Self-host NestJS. Repo: andrezani/outpost.",
+      "docsUrl": "https://github.com/andrezani/outpost",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "autoposting",
+      "name": "Autoposting.ai",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "AI-powered social media automation. Local stdio MCP (autoposting CLI `mcp` subcommand) — bring your own Autoposting API key (sk-social-...).",
+      "docsUrl": "https://github.com/autoposting/autoposting-cli",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": "publish",
+      "command": "npx",
+      "args": [
+        "-y",
+        "-p",
+        "@autoposting.ai/cli",
+        "autoposting",
+        "mcp"
+      ],
+      "apiKeyEnvVar": "AUTOPOSTING_API_KEY"
+    },
+    {
+      "slug": "pipepost",
+      "name": "pipepost",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Content creation & social",
+      "description": "Blog/newsletter cross-post (Dev.to, Ghost, Hashnode, WordPress, Medium, Substack, LinkedIn, X, Bluesky, Mastodon). stdio, no cloud relay. SEO score + JSON-LD + canonical-URL + repurpose (blog→thread/LinkedIn/newsletter); x_post has OAuth 1.0a built in. npm: pipepost-mcp.",
+      "docsUrl": "https://www.npmjs.com/package/pipepost-mcp",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "youtube-transcript",
+      "name": "YouTube (transcript/data)",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "none",
+      "dcr": false,
+      "category": "Social / content",
+      "description": "Fetch YouTube transcripts and channel/video data. Community stdio server (npx youtube-transcript-mcp), no key required.",
+      "docsUrl": null,
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null,
+      "command": "npx",
+      "args": [
+        "-y",
+        "youtube-transcript-mcp"
+      ]
+    },
+    {
+      "slug": "reddit",
+      "name": "Reddit",
+      "endpoint": null,
+      "transport": "stdio",
+      "auth": "oauth",
+      "dcr": false,
+      "category": "Social / content",
+      "description": "Read and post to Reddit. Battle-tested community stdio server.",
+      "docsUrl": null,
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "beta",
+      "flags": [],
+      "mutating": "publish"
+    },
+    {
+      "slug": "mem0",
+      "name": "mem0",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Memory / RAG / context",
+      "description": "Persistent memory layer for agents — adoption leader. Lower priority for Orion (ships its own memory/RAG); useful as a user-BYO store. Also has a stdio option.",
+      "docsUrl": "https://mem0.ai",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "zep",
+      "name": "Zep",
+      "endpoint": null,
+      "transport": "http",
+      "auth": "apikey",
+      "dcr": false,
+      "category": "Memory / RAG / context",
+      "description": "Long-term agent memory and retrieval. Official server (also has a stdio option). User-BYO store.",
+      "docsUrl": "https://www.getzep.com",
+      "iconUrl": null,
+      "companionSkill": null,
+      "maturity": "needs-endpoint",
+      "flags": [],
+      "mutating": null
+    },
+    {
+      "slug": "shopify-storefront",
+      "name": "Shopify Storefront",
+      "endpoint": null,
+      "endpointTemplate": "https://{shop}/api/mcp",
+      "transport": "http",
+      "auth": "none",
+      "dcr": false,
+      "category": "Finance, Payments & Commerce",
+      "description": "Shopify Storefront MCP — search a store's catalog, manage carts, and answer policy/FAQ questions. Per-store public endpoint (enter your store domain), no auth.",
+      "docsUrl": "https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront",
+      "iconUrl": null,
+      "companionSkill": "shopify-storefront-graphql",
+      "maturity": "stable",
+      "flags": [],
+      "mutating": null
+    }
+  ]
+}

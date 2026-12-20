@@ -1,0 +1,12 @@
+# Release artifact gates byte-compare bundled sidecar sources against
+# LF-frozen SHA-256 hashes (verify-active-db-authority-dormancy.mjs artifact
+# mode pins active-database-publication-core.mjs at 33,246 LF bytes). Windows
+# CI runners default to core.autocrlf=true, which rewrites text files to CRLF
+# at checkout — that broke the installed-Windows-app publication gate on the
+# v0.1.35 release (attempt 2): the bundled core no longer matched the frozen
+# hash. Pin everything that gets bundled into the app to LF so all three
+# platforms check out identical bytes. text=auto keeps binary detection
+# (wasm grammars etc.) intact.
+src-tauri/sidecar/** text=auto eol=lf
+src-tauri/dormant-sidecar/** text=auto eol=lf
+prompts/** text=auto eol=lf

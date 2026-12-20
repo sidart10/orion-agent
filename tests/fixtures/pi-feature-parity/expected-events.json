@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "_meta": {
+    "ledger": "Spec 8 Task 14 — 20-row Orion feature-parity ledger on Pi (Pi is the only runtime)",
+    "consumer": "tests/integration/sidecar/pi-feature-parity.spec.ts",
+    "rule": "Every row is either a real exercise through host/runner surfaces or a thin re-assertion of an observable an existing blocking spec proves end-to-end. Never a pointer.",
+    "documentedDeviations": [
+      "cron TIMEOUT dual-row billing semantics: zero-cost extra row, no double-charge (unit-locked in tests/unit/sidecar/cron/pi-timeout.spec.ts)",
+      "background surfaces expose the spawn_subagent NAME with typed-unavailable execution (Spec 6 BR-4)",
+      "child taskProgress.totalTokens is output-only mid-run",
+      "ccw/subagent children are structurally unbilled (usageReportPrefix:false)",
+      "evaluator verdicts are TRANSPORT-PARITY-ONLY as-is: never decision:'block' (Spec 6 BR-1)"
+    ]
+  },
+  "row01_native_tools": {
+    "writeContent": "parity row 1 — native write\n",
+    "editedContent": "parity row 1 — native EDIT\n",
+    "bashEffect": "bash-ok",
+    "outsideDenyPattern": "write denied by policy"
+  },
+  "row02_orion_mcp": {
+    "server": "orion",
+    "memoryTool": "knowledge_search",
+    "memoryWriteTool": "remember",
+    "paraTool": "query_para",
+    "memoryHitMarker": "parity memory hit",
+    "paraProjectMarker": "Parity Project"
+  },
+  "row03_canvas_mcp": {
+    "server": "canvas",
+    "tool": "sheet_operation",
+    "expectedActionMarker": "sheet_get_data"
+  },
+  "row04_orion_tools_mcp": {
+    "piInternalServers": ["canvas", "orion", "orion-tools"],
+    "orionToolsTool": "read_file",
+    "packageToolNamePrefix": "mcp__"
+  },
+  "row05_plugins_web_external": {
+    "webServerWhenKeyPresent": "exa",
+    "externalStdioServer": "localStdio",
+    "typedManagerErrorSource": "pi-mcp-services",
+    "typedManagerErrorCode": "external-requires-manager"
+  },
+  "row06_skills_system_prompts": {
+    "discoverableSkill": "alpha-skill",
+    "opaqueFragmentMarker": "OPAQUE SYSTEM FRAGMENT",
+    "sentinel": "ORION-PARITY-SENTINEL",
+    "productionPromptInventory": [],
+    "canonicalSourceTemplate": "fixture-template-77aa",
+    "canonicalSourceCount": 1
+  },
+  "row07_package_adapters": {
+    "sourcePackage": "@orion/pi-runtime",
+    "adapterIds": [
+      "memory-para",
+      "canvas-mcp",
+      "mcp-surface",
+      "permissions",
+      "billing-models",
+      "ask-user-question",
+      "agents-subagents",
+      "lifecycle-ipc"
+    ]
+  },
+  "row08_agent_folders": {
+    "layerWinner": "vault",
+    "agentsBodyMarker": "AGENTS-BODY-MARKER",
+    "soulMarker": "SOUL-MARKER",
+    "memoryMarker": "MEMORY-MARKER"
+  },
+  "row09_ask_user_question": {
+    "requestEventType": "questionRequest",
+    "answer": "Option A"
+  },
+  "row10_model_switching": {
+    "claudeRoute": { "engine": "pi", "provider": "orion-anthropic" },
+    "nonClaudeRoute": { "engine": "pi", "provider": "google" },
+    "switchEvent": "model_select"
+  },
+  "row11_claude_context_variants": {
+    "baseContext": 200000,
+    "context1m": 1000000,
+    "oneMBeta": "context-1m-2025-08-07"
+  },
+  "row12_fresh_cache": {
+    "authorityComponentKeys": [
+      "accessMode",
+      "activeRulesDigest",
+      "executionCwd",
+      "policyIdentity",
+      "projectPath",
+      "securityProfileRevision",
+      "userAvailable",
+      "workspaceRoot"
+    ],
+    "authorityFlipRows": [
+      "policyIdentity",
+      "workspaceRoot",
+      "projectPath",
+      "executionCwd",
+      "activeRules",
+      "accessMode",
+      "securityProfileRevision",
+      "userAvailable"
+    ],
+    "executionFlipRows": [
+      "provider",
+      "modelId",
+      "orionModelId",
+      "wants1M",
+      "transportMode",
+      "accountIdentity",
+      "reasoning",
+      "outputLimit",
+      "agentSlug",
+      "systemPromptDigest",
+      "packageManifestDigest",
+      "toolProfile",
+      "packageProfile",
+      "hookProfile",
+      "toolSurfaceDigest",
+      "mcpSurfaceDigest",
+      "capabilityProfile"
+    ]
+  },
+  "row13_access_modes": {
+    "modes": ["sandboxed", "unrestricted"],
+    "hardFloorReasonPattern": "Protected credential"
+  },
+  "row14_background_entrypoints": {
+    "cron": {
+      "entrypoint": "cron",
+      "sessionType": "cron",
+      "conversationIdPrefix": "cron_",
+      "usageReportPrefix": "cron-pi",
+      "userAvailable": false
+    },
+    "ccw": {
+      "entrypoint": "ccw",
+      "sessionType": "utility",
+      "toolProfile": "standard",
+      "packageProfile": "none",
+      "hookProfile": "none",
+      "userAvailable": false,
+      "usageReportPrefix": false
+    },
+    "subagent": {
+      "entrypoint": "subagent",
+      "sessionType": "subagent",
+      "conversationIdPrefix": "subagent_",
+      "usageReportPrefix": false
+    }
+  },
+  "row15_utility_generation": {
+    "titleRouteProvider": "orion-anthropic",
+    "titleEventType": "titleGenerated",
+    "requestIdPrefix": "title-"
+  },
+  "row16_evaluators": {
+    "routeProvider": "orion-anthropic",
+    "requestIdPrefix": "evaluator-",
+    "failOpenVerdict": { "ok": true },
+    "neverDecisionBlock": true
+  },
+  "row17_bot_mobile": {
+    "accessMode": "sandboxed",
+    "userAvailable": false,
+    "commandType": "query"
+  },
+  "row18_billing_auth": {
+    "creditsProvider": "orion-anthropic",
+    "oauthProviders": ["anthropic", "openai-codex"],
+    "gateClassifications": { "byok": "byok", "excludedForCredits": "excluded" }
+  },
+  "row19_usage_context": {
+    "completeEventType": "complete",
+    "usageEventType": "usageUpdate",
+    "bareContextWindow": 200000,
+    "oneMContextWindow": 1000000
+  },
+  "row20_cancellation_error": {
+    "cancelledEventType": "cancelled",
+    "errorEventType": "error",
+    "typedErrorCode": "PROVIDER_ERROR",
+    "emptyFallbackCode": "EMPTY_QUERY_RESULT",
+    "terminalEventTypes": ["complete", "cancelled", "error"],
+    "errorPathStopReason": "error",
+    "_errorPathNote": "The failure path emits EXACTLY ONE typed error event plus EXACTLY ONE terminal complete with stopReason 'error' — the complete is the frontend XState unwind contract (pi-query-lifecycle.mjs ~L530, unit-locked in pi-query-lifecycle.spec.ts); the typed status rides both."
+  }
+}
