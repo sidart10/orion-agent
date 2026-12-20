@@ -14,7 +14,7 @@
 [![Pi SDK](https://img.shields.io/badge/Runtime-Pi%20SDK-6E56CF.svg?style=flat-square)](docs/adr/ADR-008-pi-only-runtime.md)
 [![Releases](https://img.shields.io/github/v/release/sidart10/orion-agent?include_prereleases&style=flat-square&label=Download)](https://github.com/sidart10/orion-agent/releases)
 
-[Why Orion Agent](#-the-concept--why-orion-agent) · [Screenshots](#-visual-tour) · [Connect Your Agents](#-connect-all-your-existing-agents-subscriptions--tools) · [Download & Setup](#-download--installation) · [Tech Stack](#-architecture--tech-stack) · [Roadmap](docs/ROADMAP.md)
+[Why Orion Agent](#why-orion-agent) · [Screenshots](#visual-tour) · [Connect Your Agents](#connect-all-your-existing-agents-subscriptions--tools) · [Download & Setup](#download--installation) · [Tech Stack](#architecture--tech-stack) · [Roadmap](docs/ROADMAP.md)
 
 <br />
 
