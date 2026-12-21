@@ -164,13 +164,17 @@ Add any Model Context Protocol server via **Studio → Tools** or `~/Orion/vault
 
 ## Download & Installation
 
-### Option 1 — Download Prebuilt App (macOS & Windows)
+### Option 1 — Download the Desktop App (Recommended)
 
-Download the latest signed desktop installer from **[GitHub Releases](https://github.com/sidart10/orion-agent/releases)**:
-- **macOS (Apple Silicon, macOS 12+):** `.dmg` / `.app`
-- **Windows (x64):** `.exe` (NSIS) / `.msi`
+Grab the latest prebuilt desktop installer directly from **[GitHub Releases](https://github.com/sidart10/orion-agent/releases/latest)**:
 
-> *(If no binary release is published yet for the latest commit, build a native installer locally in one command with `npm run setup && npm run tauri:build` below.)*
+| Platform | Installer | Notes |
+| --- | --- | --- |
+| **macOS (Apple Silicon, macOS 12+)** | `.dmg` | Drag **Orion Agent** to Applications. On unsigned community builds, run `xattr -cr "/Applications/Orion Agent.app"` once in Terminal to clear Gatekeeper. |
+| **Windows (x64)** | `-setup.exe` | NSIS installer (click *More info → Run anyway* if Windows SmartScreen prompts on unsigned community builds). |
+| **Linux (x64, experimental)** | `.deb` / `.AppImage` | Ubuntu 22.04/24.04+ (`chmod +x *.AppImage` to run directly). |
+
+All releases include a verified `SHA256SUMS.txt` checksum file.
 
 ---
 

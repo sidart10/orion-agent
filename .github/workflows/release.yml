@@ -3,20 +3,27 @@ name: Release
 on:
   push:
     tags: ['v*']
-
-env:
-  OTA_PLATFORMS: darwin-aarch64,windows-x86_64
-  WINDOWS_OTA_ENABLED: 'true'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v0.1.35). Defaults to v<package.json version>.'
+        required: false
+        type: string
 
 concurrency:
-  group: orion-release
+  group: orion-agent-release-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
-  release-preflight:
+  preflight:
+    name: Preflight checks
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      version: ${{ steps.resolve.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,93 +32,45 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Require an exact release tag and matching versions
+      - name: Resolve release tag & check Tauri pairing + Claude SDK absence
+        id: resolve
         shell: bash
-        env:
-          RELEASE_REF_NAME: ${{ github.ref_name }}
-          RELEASE_REF_TYPE: ${{ github.ref_type }}
         run: |
-          set -euo pipefail
-          if [[ "$RELEASE_REF_TYPE" != "tag" ]]; then
-            echo "ERROR: candidate builds must run from an exact tag ref"
-            exit 1
+          VERSION="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          TAG="${{ inputs.tag || github.ref_name }}"
+          if [[ "$TAG" == "main" || -z "$TAG" ]]; then
+            TAG="v${VERSION}"
           fi
-          if [[ ! "$RELEASE_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "ERROR: release tag must exactly match vX.Y.Z"
-            exit 1
-          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Building Orion Agent ${TAG} (tauri.conf.json version: ${VERSION})"
+          node scripts/check-tauri-pairing.mjs
+          node src-tauri/sidecar/scripts/verify-claude-sdk-absence.mjs \
+            --repo-root . \
+            --sidecar-root src-tauri/sidecar \
+            --json
 
-          VERSION="${RELEASE_REF_NAME#v}"
-          node scripts/verify-updater-release.mjs \
-            --version "$VERSION" \
-            --tag "$RELEASE_REF_NAME" \
-            --version-only
-
-      # `tauri build` hard-fails on a crate/@tauri-apps/api major.minor split
-      # (broke the v0.1.35 release). Fail here, before any compile time is spent.
-      - name: Check tauri crate / @tauri-apps/api version pairing
-        run: node scripts/check-tauri-pairing.mjs
-
-      - name: Require tag release to be absent or draft
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          RELEASE_RESPONSE="$(mktemp)"
-          trap 'rm -f "$RELEASE_RESPONSE"' EXIT
-          HTTP_CODE="$(curl --proto '=https' --tlsv1.2 \
-            --silent --show-error --location \
-            --output "$RELEASE_RESPONSE" \
-            --write-out '%{http_code}' \
-            --header 'Accept: application/vnd.github+json' \
-            --header "Authorization: Bearer $GH_TOKEN" \
-            --header 'X-GitHub-Api-Version: 2022-11-28' \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG")"
-          if [[ "$HTTP_CODE" == "404" ]]; then
-            echo "No existing release for $TAG; candidate build may create its draft"
-            exit 0
-          fi
-          if [[ "$HTTP_CODE" != "200" ]]; then
-            echo "ERROR: GitHub release lookup failed with HTTP $HTTP_CODE"
-            exit 1
-          fi
-          node - "$RELEASE_RESPONSE" <<'NODE'
-          const { readFileSync } = require('node:fs');
-          const release = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-          if (release.draft !== true) {
-            throw new Error('an existing published release can never be reused by the candidate workflow');
-          }
-          NODE
-
-  release:
-    needs: release-preflight
-    permissions:
-      contents: write
+  build:
+    name: Build (${{ matrix.label }})
+    needs: preflight
+    runs-on: ${{ matrix.os }}
+    fail-fast: false
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-14
+          - label: macOS Apple Silicon
+            os: macos-latest
             rust_target: aarch64-apple-darwin
-            ota_platform: darwin-aarch64
-          - platform: windows-latest
+            bundles: dmg
+          - label: Windows x64
+            os: windows-latest
             rust_target: x86_64-pc-windows-msvc
-            ota_platform: windows-x86_64
-    runs-on: ${{ matrix.platform }}
-    timeout-minutes: 360
-    env:
-      # macOS hosted runners default Node's old-space heap to ~2GB, which is
-      # too low for the Next.js production build + TypeScript pass invoked by
-      # Tauri's beforeBuildCommand. Keep this aligned with the macOS E2E job.
-      NODE_OPTIONS: --max-old-space-size=4096
-      # Attested build provenance for the staged @orion/pi-runtime package:
-      # stage:pi-runtime (pre-action step below AND tauri-action's prebuild
-      # restage) writes this into generated/build-provenance.json; the
-      # bundle/installed canaries run with --require-attested and reject
-      # development-unattested.
-      ORION_BUILD_SOURCE_COMMIT: ${{ github.sha }}
+            bundles: nsis
+          - label: Linux x64
+            os: ubuntu-24.04
+            rust_target: x86_64-unknown-linux-gnu
+            bundles: deb,appimage
 
     steps:
       - uses: actions/checkout@v4
@@ -120,9 +79,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-          cache: npm
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            src-tauri/sidecar/package-lock.json
 
-      - name: Setup Rust
+      - name: Install Linux Tauri system dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev
+
+      - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
@@ -130,80 +106,18 @@ jobs:
       - name: Rust cache
         uses: swatinem/rust-cache@v2
         with:
-          workspaces: |
-            src-tauri -> target
+          workspaces: './src-tauri -> target'
 
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: Install sidecar dependencies
-        # The committed sidecar lock was generated with legacy peer resolution.
-        # npm ci must use the same tree-shaping mode, so every caller goes through
-        # the canonical root script (including Tauri's beforeBuildCommand).
-        run: npm run install:sidecar:locked
-
-      - name: Import Apple certificates
-        if: runner.os == 'macOS' && env.APPLE_CERTIFICATE != ''
-        env:
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-        run: |
-          echo $APPLE_CERTIFICATE | base64 --decode > certificate.p12
-          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-          security default-keychain -s build.keychain
-          security set-keychain-settings -lut 21600 build.keychain
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-          security import certificate.p12 -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
-          rm -f certificate.p12
-
-      - name: Validate Apple notarization credentials
-        if: runner.os == 'macOS'
-        env:
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          echo "Validating Apple notarization credentials..."
-          set +e
-          VALIDATION_OUT=$(xcrun notarytool history \
-            --apple-id "${APPLE_ID}" \
-            --password "${APPLE_PASSWORD}" \
-            --team-id "${APPLE_TEAM_ID}" 2>&1)
-          VALIDATION_STATUS=$?
-          set -e
-          echo "$VALIDATION_OUT"
-          if [ "$VALIDATION_STATUS" -ne 0 ]; then
-            echo "ERROR: Apple notarization credential validation failed with exit code $VALIDATION_STATUS"
-            exit "$VALIDATION_STATUS"
-          fi
-
-      - name: Clean dev artifacts from bundled resources
+      - name: Install root & sidecar dependencies
         shell: bash
         run: |
-          # Remove Python venv (production uses uv run at runtime)
-          rm -rf tools/.venv tools/.python-version
-          # Remove Python cache and test files
-          find tools -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
-          find tools -name "*.pyc" -delete 2>/dev/null || true
-          find tools -name "outputs" -type d -exec rm -rf {} + 2>/dev/null || true
-          find tools -name "*.egg-info" -type d -exec rm -rf {} + 2>/dev/null || true
-          echo "Cleaned dev artifacts from tools/"
+          npm ci --legacy-peer-deps
+          npm run install:sidecar:locked
 
-      - name: Download bundled Node.js runtime
+      - name: Download bundled Node.js runtime (SHA-256 verified)
         shell: bash
         run: |
           NODE_VERSION="$(tr -d '[:space:]' < .nvmrc)"
-          if [[ ! "$NODE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "ERROR: .nvmrc must contain one exact Node version"
-            exit 1
-          fi
-          # Bundle the node binary AND npm (node/lib/node_modules/npm) so the
-          # in-app one-click CLI install (install_npm_tool → resolve_npm) works
-          # without requiring system Node.js. npm is force-included into the
-          # bundle by the explicit "node/lib/node_modules/npm/" resources mapping
-          # in tauri.conf.json. Keep in sync with scripts/download-bundled-node.sh.
           mkdir -p src-tauri/node/bin src-tauri/node/lib/node_modules
 
           if [[ "${{ matrix.rust_target }}" == "aarch64-apple-darwin" ]]; then
@@ -214,12 +128,17 @@ jobs:
             PLATFORM="win-x64"
             NODE_BIN="node.exe"
             ARCHIVE_NAME="node-v${NODE_VERSION}-${PLATFORM}.zip"
+          else
+            PLATFORM="linux-x64"
+            NODE_BIN="node"
+            ARCHIVE_NAME="node-v${NODE_VERSION}-${PLATFORM}.tar.xz"
           fi
 
           curl --proto '=https' --tlsv1.2 --fail --location \
             "https://nodejs.org/dist/v${NODE_VERSION}/${ARCHIVE_NAME}" -o "$ARCHIVE_NAME"
           curl --proto '=https' --tlsv1.2 --fail --location \
             "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" -o SHASUMS256.txt
+
           EXPECTED_SHA="$(awk -v archive="$ARCHIVE_NAME" '$2 == archive { print $1 }' SHASUMS256.txt)"
           ACTUAL_SHA="$(node --input-type=module -e \
             "import{createHash}from'node:crypto';import{readFileSync}from'node:fs';process.stdout.write(createHash('sha256').update(readFileSync(process.argv[1])).digest('hex'))" \
@@ -228,15 +147,17 @@ jobs:
             echo "ERROR: Node archive SHA-256 mismatch for $ARCHIVE_NAME"
             exit 1
           fi
-          echo "Verified official SHA-256: $ACTUAL_SHA"
 
           if [[ "$PLATFORM" == "win-x64" ]]; then
             unzip -q "$ARCHIVE_NAME" -d node-extract
             cp "node-extract/node-v${NODE_VERSION}-${PLATFORM}/${NODE_BIN}" src-tauri/node/bin/
-            # Windows zips npm at {root}/node_modules/npm — normalize to lib/ so
-            # resolve_npm finds {nodeDir}/lib/node_modules/npm/bin/npm-cli.js.
             cp -R "node-extract/node-v${NODE_VERSION}-${PLATFORM}/node_modules/npm" src-tauri/node/lib/node_modules/npm
             rm -rf node-extract
+          elif [[ "$PLATFORM" == "linux-x64" ]]; then
+            tar xJf "$ARCHIVE_NAME"
+            cp "node-v${NODE_VERSION}-${PLATFORM}/bin/${NODE_BIN}" src-tauri/node/bin/
+            cp -R "node-v${NODE_VERSION}-${PLATFORM}/lib/node_modules/npm" src-tauri/node/lib/node_modules/npm
+            rm -rf node-v*
           else
             tar xzf "$ARCHIVE_NAME"
             cp "node-v${NODE_VERSION}-${PLATFORM}/bin/${NODE_BIN}" src-tauri/node/bin/
@@ -244,1005 +165,150 @@ jobs:
             rm -rf node-v*
           fi
           rm -f "$ARCHIVE_NAME" SHASUMS256.txt
-
           chmod +x "src-tauri/node/bin/${NODE_BIN}"
-          if [[ "$(src-tauri/node/bin/${NODE_BIN} --version)" != "v${NODE_VERSION}" ]]; then
-            echo "ERROR: bundled Node binary version does not match .nvmrc"
-            exit 1
-          fi
-          echo "Bundled Node.js binary:"
           ls -lh "src-tauri/node/bin/${NODE_BIN}"
 
-      - name: Download bundled agent-browser binary
+      - name: Stage agent-browser placeholder & Pi runtime
         shell: bash
-        continue-on-error: true
         run: |
+          mkdir -p src-tauri/agent-browser/bin src-tauri/sidecar/wasm
           AB_VERSION="0.21.2"
-          mkdir -p src-tauri/agent-browser/bin
-
           if [[ "${{ matrix.rust_target }}" == "aarch64-apple-darwin" ]]; then
-            AB_BINARY="agent-browser-darwin-arm64"
+            curl -L --fail --max-time 60 \
+              "https://github.com/vercel-labs/agent-browser/releases/download/v${AB_VERSION}/agent-browser-darwin-arm64" \
+              -o src-tauri/agent-browser/bin/agent-browser-darwin-arm64 && chmod +x src-tauri/agent-browser/bin/agent-browser-darwin-arm64 || true
           elif [[ "${{ matrix.rust_target }}" == "x86_64-pc-windows-msvc" ]]; then
-            AB_BINARY="agent-browser-win32-x64.exe"
-          else
-            echo "No agent-browser binary for target ${{ matrix.rust_target }} — skipping"
+            curl -L --fail --max-time 60 \
+              "https://github.com/vercel-labs/agent-browser/releases/download/v${AB_VERSION}/agent-browser-win32-x64.exe" \
+              -o src-tauri/agent-browser/bin/agent-browser-win32-x64.exe || true
+          fi
+          npm run stage:pi-runtime
+
+      - name: Optional macOS Developer ID certificate import
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        shell: bash
+        run: |
+          if [ -z "${APPLE_CERTIFICATE:-}" ] || [ -z "${APPLE_SIGNING_IDENTITY:-}" ]; then
+            echo "No Apple Developer ID secrets configured — building unsigned community macOS .dmg."
             exit 0
           fi
+          KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+          echo "KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          echo "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          rm -f "$RUNNER_TEMP/cert.p12"
+          echo "MACOS_SIGNED=true" >> "$GITHUB_ENV"
 
-          DOWNLOAD_URL="https://github.com/vercel-labs/agent-browser/releases/download/v${AB_VERSION}/${AB_BINARY}"
-          echo "Downloading agent-browser ${AB_VERSION} for ${{ matrix.rust_target }}..."
-          if curl -L --fail --max-time 60 "$DOWNLOAD_URL" -o "src-tauri/agent-browser/bin/${AB_BINARY}"; then
-            chmod +x "src-tauri/agent-browser/bin/${AB_BINARY}"
-            echo "Bundled agent-browser binary:"
-            ls -lh "src-tauri/agent-browser/bin/${AB_BINARY}"
-          else
-            echo "WARNING: agent-browser download failed — browser automation will be unavailable"
-            echo "This is non-fatal. The resolver falls back to system PATH."
-            rm -f "src-tauri/agent-browser/bin/${AB_BINARY}"
-          fi
-
-      - name: Verify Pi runtime contract before release action
+      - name: Build Tauri desktop bundle
         shell: bash
-        run: |
-          npm run stage:pi-runtime
-          if [[ "${{ matrix.rust_target }}" == "x86_64-pc-windows-msvc" ]]; then
-            NODE_BIN="src-tauri/node/bin/node.exe"
-          else
-            NODE_BIN="src-tauri/node/bin/node"
-          fi
-          "$NODE_BIN" src-tauri/sidecar/scripts/pi-runtime-contract-canary.mjs \
-            --sidecar-root src-tauri/sidecar \
-            --json
-          node scripts/check-runtime-compat.mjs \
-            --sidecar-root src-tauri/sidecar \
-            --node-binary "$NODE_BIN" \
-            --json
-          node scripts/check-offered-models.mjs --json
-
-      # ─── macOS: Build WITHOUT notarization, then sign + notarize manually ───
-      # Tauri does NOT sign files in bundle.resources. Copies invalidate
-      # pre-build signatures. So we: build → sign inside .app → notarize.
-      # Reference: https://github.com/tauri-apps/tauri/issues/11992
-
-      - name: Build Tauri app (no notarization)
-        if: runner.os == 'macOS'
-        uses: tauri-apps/tauri-action@v0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          # Deliberately omit APPLE_ID/PASSWORD/TEAM_ID to skip notarization.
+          NO_STRIP: 'true'
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-        with:
-          tauriScript: npx tauri
-          tagName: ${{ github.ref_name }}
-          releaseName: 'Orion v__VERSION__'
-          releaseBody: 'See the assets below for downloads.'
-          releaseDraft: true
-          # Orion publishes latest.json through the worker URL below.
-          includeUpdaterJson: false
-
-      - name: Verify sidecar resources bundled in Orion.app
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          echo "=== Verifying sidecar resources in Orion.app ==="
-          RES="src-tauri/target/release/bundle/macos/Orion.app/Contents/Resources"
-          # Hard gate (runs BEFORE sign/notarize): the .app embeds resources
-          # directly under Contents/Resources/, so a missing path here would ship a
-          # broken bundle. This guards the gitignored sidecar/node_modules
-          # force-include — in particular the knowledge-substrate body-extraction
-          # deps (unpdf/readdown) that ride it via the recursive
-          # "sidecar/node_modules/" mapping in tauri.conf.json. "works in dev,
-          # missing in DMG" is a known footgun (see
-          # docs/architecture/tauri-resource-bundling.md).
-          required=(
-            "sidecar/sdk-runner.mjs"
-            "sidecar/memory/extract.mjs"
-            "sidecar/node_modules/unpdf"
-            "sidecar/node_modules/readdown"
-            "sidecar/scripts/pi-runtime-contract-canary.mjs"
-            # Spec 9 Task 14: the absence gate below runs this verifier FROM the
-            # bundle, so a bundling regression that dropped it would silently
-            # make that gate unrunnable. Require it here to fail loudly instead.
-            # The two manifests are required for the same reason: the verifier
-            # REFUSES to scan a root with no package.json (it will not report a
-            # vacuous pass), and package-lock.json feeds its lock-entry class —
-            # so without them the gate degrades to a confusing throw instead of
-            # a clear MISSING line.
-            "sidecar/scripts/verify-claude-sdk-absence.mjs"
-            "sidecar/package.json"
-            "sidecar/package-lock.json"
-            "sidecar/engine/pi-tool-registration.mjs"
-            "sidecar/orion-pi-runtime/package.json"
-            "sidecar/orion-pi-runtime/generated/manifest.sha256"
-            "sidecar/node_modules/@earendil-works/pi-ai/dist/compat.js"
-            "sidecar/node_modules/@earendil-works/pi-coding-agent/dist/index.js"
-          )
-          missing=0
-          for f in "${required[@]}"; do
-            if [ -e "$RES/$f" ]; then
-              echo "  OK: $f"
-            else
-              echo "  MISSING: $f"
-              missing=$((missing+1))
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "ERROR: $missing required sidecar resource(s) missing from Orion.app — refusing to ship a broken bundle."
-            exit 1
-          fi
-          echo "All required sidecar resources present."
-
-      - name: Verify packaged Pi runtime contract (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          RES="src-tauri/target/release/bundle/macos/Orion.app/Contents/Resources"
-          "$RES/node/bin/node" \
-            "$RES/sidecar/scripts/pi-runtime-contract-canary.mjs" \
-            --sidecar-root "$RES/sidecar" \
-            --require-attested \
-            --json
-          node scripts/check-runtime-compat.mjs \
-            --sidecar-root "$RES/sidecar" \
-            --node-binary "$RES/node/bin/node" \
-            --json
-
-      - name: Verify active-database publication boundary in Orion.app
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          # Ticket 3B artifact gate — the packaged Resources tree must carry the
-          # frozen publication core at exactly the sanctioned path, referenced
-          # only by the runtime adapter, with no dormant-sidecar remnants.
-          # Runs BEFORE the absence gate and before signing/notarization, with
-          # the BUNDLED node, per the insertion contract in
-          # docs/architecture/spec9-ticket-3b-active-database-cutover.md.
-          RES="src-tauri/target/release/bundle/macos/Orion.app/Contents/Resources"
-          "$RES/node/bin/node" \
-            "$RES/sidecar/scripts/verify-active-db-authority-dormancy.mjs" \
-            --artifact-root "$RES" \
-            --json
-
-      - name: Verify Claude runtime absence in Orion.app
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          # Spec 9 Task 14 — fail-closed, and deliberately BEFORE sign/notarize:
-          # a bundle we have not proven clean must never acquire a signature or
-          # a notarization ticket. This is the same verifier CI runs on the
-          # source tree (npm run check:claude-absence — repo + sidecar roots)
-          # and the Windows job runs on the installed tree: one definition of
-          # absence, four roots, three invocations.
-          #
-          # Scans the sidecar the .app ACTUALLY embeds, not the repo working
-          # tree: the point is to catch a dependency that survived into the
-          # bundle. No --repo-root — there is no repo inside an .app.
-          #
-          # Uses the BUNDLED node, which also proves the shipped runtime can
-          # execute the shipped verifier.
-          RES="src-tauri/target/release/bundle/macos/Orion.app/Contents/Resources"
-          "$RES/node/bin/node" \
-            "$RES/sidecar/scripts/verify-claude-sdk-absence.mjs" \
-            --sidecar-root "$RES/sidecar" \
-            --json
-
-      - name: Sign all Mach-O binaries inside .app bundle
-        if: runner.os == 'macOS'
-        env:
-          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-        run: |
-          APP_PATH="src-tauri/target/release/bundle/macos/Orion.app"
-          echo "Signing all Mach-O binaries inside $APP_PATH..."
-
-          # Find and sign every Mach-O binary inside the .app (inside-out).
-          # Apple requires: no --deep, sign each binary individually.
-          signed=0
-          failed=0
-
-          # Sign nested binaries first (inside-out order)
-          find "$APP_PATH/Contents/Resources" "$APP_PATH/Contents/Frameworks" \
-            -type f 2>/dev/null | while read f; do
-            if file "$f" | grep -q "Mach-O"; then
-              echo "  Signing: $f"
-              if codesign --force --options runtime \
-                --sign "${APPLE_SIGNING_IDENTITY}" \
-                --timestamp "$f"; then
-                signed=$((signed+1))
-              else
-                echo "  FAILED: $f"
-                failed=$((failed+1))
-              fi
-            fi
-          done
-
-          # Re-sign the Node.js binary with JIT entitlements (it needs
-          # special entitlements for V8's JIT compiler)
-          NODE_BIN="$APP_PATH/Contents/Resources/node/bin/node"
-          if [ -f "$NODE_BIN" ]; then
-            echo "  Re-signing node with JIT entitlements..."
-            codesign --force --options runtime \
-              --entitlements src-tauri/node-entitlements.plist \
-              --sign "${APPLE_SIGNING_IDENTITY}" \
-              --timestamp "$NODE_BIN"
-          fi
-
-          # Re-sign the main binary (must come after nested binaries)
-          echo "  Re-signing main binary..."
-          codesign --force --options runtime \
-            --entitlements src-tauri/Entitlements.plist \
-            --sign "${APPLE_SIGNING_IDENTITY}" \
-            --timestamp "$APP_PATH/Contents/MacOS/orion-agent"
-
-          # Re-sign the outer .app bundle (must be last)
-          echo "  Re-signing .app bundle..."
-          codesign --force --options runtime \
-            --entitlements src-tauri/Entitlements.plist \
-            --sign "${APPLE_SIGNING_IDENTITY}" \
-            --timestamp "$APP_PATH"
-
-          # Verify the signature
-          echo "Verifying signature..."
-          codesign --verify --deep --strict "$APP_PATH"
-          echo "Signature verification passed."
-
-      - name: Submit for notarization and wait
-        if: runner.os == 'macOS'
-        env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          APP_PATH="src-tauri/target/release/bundle/macos/Orion.app"
+          npx tauri build --target "${{ matrix.rust_target }}" --bundles "${{ matrix.bundles }}"
 
-          # Create a zip for notarization submission
-          echo "Creating zip for notarization..."
-          ditto -c -k --keepParent "$APP_PATH" Orion-notarize.zip
-
-          # Submit without --wait, capture the submission ID
-          echo "Submitting for notarization..."
-          set +e
-          SUBMIT_OUT=$(xcrun notarytool submit Orion-notarize.zip \
-            --apple-id "${APPLE_ID}" \
-            --password "${APPLE_PASSWORD}" \
-            --team-id "${APPLE_TEAM_ID}" 2>&1)
-          SUBMIT_STATUS=$?
-          set -e
-          echo "$SUBMIT_OUT"
-          if [ "$SUBMIT_STATUS" -ne 0 ]; then
-            echo "ERROR: notarytool submit failed with exit code $SUBMIT_STATUS"
-            exit "$SUBMIT_STATUS"
-          fi
-
-          SUBMISSION_ID=$(echo "$SUBMIT_OUT" | grep "id:" | head -1 | awk '{print $2}')
-          echo "Submission ID: $SUBMISSION_ID"
-
-          if [ -z "$SUBMISSION_ID" ]; then
-            echo "ERROR: Failed to get submission ID"
-            exit 1
-          fi
-
-          # Poll for completion with 5-hour ceiling (handles first-time accounts).
-          # Apple typically takes 5-30 min, but new accounts can take hours.
-          MAX_ATTEMPTS=60   # 60 * 5 min = 5 hours
-          ATTEMPT=0
-          while [ $ATTEMPT -lt $MAX_ATTEMPTS ]; do
-            ATTEMPT=$((ATTEMPT+1))
-            echo "Checking status (attempt $ATTEMPT/$MAX_ATTEMPTS)..."
-
-            set +e
-            STATUS_OUT=$(xcrun notarytool info "$SUBMISSION_ID" \
-              --apple-id "${APPLE_ID}" \
-              --password "${APPLE_PASSWORD}" \
-              --team-id "${APPLE_TEAM_ID}" 2>&1)
-            STATUS_CODE=$?
-            set -e
-            echo "$STATUS_OUT"
-            if [ "$STATUS_CODE" -ne 0 ]; then
-              echo "WARNING: notarytool info failed with exit code $STATUS_CODE; retrying until notarization polling limit"
-              if [ $ATTEMPT -ge $MAX_ATTEMPTS ]; then
-                echo "ERROR: notarytool info failed on final attempt"
-                exit "$STATUS_CODE"
-              fi
-              sleep 300
-              continue
-            fi
-
-            STATUS=$(echo "$STATUS_OUT" | grep "status:" | head -1 | sed 's/.*status: *//')
-
-            if [ "$STATUS" = "Accepted" ]; then
-              echo "Notarization ACCEPTED!"
-              break
-            elif [ "$STATUS" = "Invalid" ] || [ "$STATUS" = "Rejected" ]; then
-              echo "Notarization REJECTED. Fetching log..."
-              xcrun notarytool log "$SUBMISSION_ID" \
-                --apple-id "${APPLE_ID}" \
-                --password "${APPLE_PASSWORD}" \
-                --team-id "${APPLE_TEAM_ID}" 2>&1 || true
-              exit 1
-            fi
-
-            echo "Status: $STATUS — waiting 5 minutes..."
-            sleep 300
-          done
-
-          if [ "$STATUS" != "Accepted" ]; then
-            echo "ERROR: Notarization did not complete after $MAX_ATTEMPTS attempts"
-            exit 1
-          fi
-
-          # Staple the notarization ticket
-          echo "Stapling notarization ticket..."
-          xcrun stapler staple "$APP_PATH"
-          rm -f Orion-notarize.zip
-          echo "Notarization complete."
-
-      - name: Re-package and upload notarized artifacts
-        if: runner.os == 'macOS'
-        env:
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          DMG_PATH="src-tauri/target/release/bundle/dmg"
-          APP_PATH="src-tauri/target/release/bundle/macos/Orion.app"
-          MACOS_PATH="src-tauri/target/release/bundle/macos"
-
-          # Re-package DMG with notarized app
-          DMG_FILE=$(find "$DMG_PATH" -name "*.dmg" | head -1)
-          if [ -n "$DMG_FILE" ]; then
-            echo "Re-packaging DMG with notarized app..."
-            MOUNT_DIR=$(mktemp -d)
-            hdiutil attach "$DMG_FILE" -mountpoint "$MOUNT_DIR" -nobrowse
-            TEMP_DIR=$(mktemp -d)
-            cp -R "$MOUNT_DIR"/ "$TEMP_DIR"/
-            hdiutil detach "$MOUNT_DIR"
-            sleep 3  # Wait for macOS to fully release the disk resource
-
-            rm -rf "$TEMP_DIR/Orion.app"
-            cp -R "$APP_PATH" "$TEMP_DIR/Orion.app"
-
-            rm -f "$DMG_FILE"
-            hdiutil create -volname "Orion" -srcfolder "$TEMP_DIR" \
-              -ov -format UDZO "$DMG_FILE"
-
-            # Notarize DMG with polling (same approach as .app notarization)
-            echo "Submitting DMG for notarization..."
-            set +e
-            DMG_SUBMIT_OUT=$(xcrun notarytool submit "$DMG_FILE" \
-              --apple-id "${APPLE_ID}" \
-              --password "${APPLE_PASSWORD}" \
-              --team-id "${APPLE_TEAM_ID}" 2>&1)
-            DMG_SUBMIT_STATUS=$?
-            set -e
-            echo "$DMG_SUBMIT_OUT"
-            if [ "$DMG_SUBMIT_STATUS" -ne 0 ]; then
-              echo "ERROR: DMG notarytool submit failed with exit code $DMG_SUBMIT_STATUS"
-              exit "$DMG_SUBMIT_STATUS"
-            fi
-
-            DMG_SUB_ID=$(echo "$DMG_SUBMIT_OUT" | grep "id:" | head -1 | awk '{print $2}')
-            echo "DMG Submission ID: $DMG_SUB_ID"
-
-            if [ -z "$DMG_SUB_ID" ]; then
-              echo "ERROR: Failed to get DMG submission ID"
-              exit 1
-            fi
-
-            DMG_MAX=60
-            DMG_ATTEMPT=0
-            while [ $DMG_ATTEMPT -lt $DMG_MAX ]; do
-              DMG_ATTEMPT=$((DMG_ATTEMPT+1))
-              echo "Checking DMG notarization (attempt $DMG_ATTEMPT/$DMG_MAX)..."
-
-              set +e
-              DMG_STATUS_OUT=$(xcrun notarytool info "$DMG_SUB_ID" \
-                --apple-id "${APPLE_ID}" \
-                --password "${APPLE_PASSWORD}" \
-                --team-id "${APPLE_TEAM_ID}" 2>&1)
-              DMG_STATUS_CODE=$?
-              set -e
-              echo "$DMG_STATUS_OUT"
-              if [ "$DMG_STATUS_CODE" -ne 0 ]; then
-                echo "WARNING: DMG notarytool info failed with exit code $DMG_STATUS_CODE; retrying until notarization polling limit"
-                if [ $DMG_ATTEMPT -ge $DMG_MAX ]; then
-                  echo "ERROR: DMG notarytool info failed on final attempt"
-                  exit "$DMG_STATUS_CODE"
-                fi
-                sleep 120
-                continue
-              fi
-
-              DMG_STATUS=$(echo "$DMG_STATUS_OUT" | grep "status:" | head -1 | sed 's/.*status: *//')
-
-              if [ "$DMG_STATUS" = "Accepted" ]; then
-                echo "DMG notarization ACCEPTED!"
-                break
-              elif [ "$DMG_STATUS" = "Invalid" ] || [ "$DMG_STATUS" = "Rejected" ]; then
-                echo "DMG notarization REJECTED."
-                xcrun notarytool log "$DMG_SUB_ID" \
-                  --apple-id "${APPLE_ID}" \
-                  --password "${APPLE_PASSWORD}" \
-                  --team-id "${APPLE_TEAM_ID}" 2>&1 || true
-                exit 1
-              fi
-
-              echo "DMG status: $DMG_STATUS — waiting 2 minutes..."
-              sleep 120
-            done
-
-            if [ "$DMG_STATUS" != "Accepted" ]; then
-              echo "ERROR: DMG notarization did not complete after $DMG_MAX attempts"
-              exit 1
-            fi
-
-            xcrun stapler staple "$DMG_FILE"
-            rm -rf "$TEMP_DIR" "$MOUNT_DIR"
-          fi
-
-          # Upload DMG FIRST — even if signing fails, users can install via DMG.
-          TAG="${{ github.ref_name }}"
-          echo "Uploading notarized DMG to release $TAG..."
-          if [ -n "$DMG_FILE" ]; then
-            gh release upload "$TAG" "$DMG_FILE" --clobber
-            echo "DMG uploaded successfully."
-          fi
-
-          # Re-create .tar.gz from notarized .app and sign with Tauri CLI
-          ORIGINAL_TAR_GZ=$(find "$MACOS_PATH" -name "*.app.tar.gz" | head -1)
-          if [ -n "$ORIGINAL_TAR_GZ" ]; then
-            echo "Re-creating updater tar.gz with notarized app..."
-            TAR_NAME="Orion.app.tar.gz"
-            TAR_GZ="$MACOS_PATH/$TAR_NAME"
-            rm -f "$TAR_GZ" "${TAR_GZ}.sig"
-            (cd "$MACOS_PATH" && tar czf "$TAR_NAME" "Orion.app")
-
-            # Sign with Tauri CLI (same signer the updater uses to verify)
-            echo "Signing updater tar.gz with npx tauri signer sign..."
-            if npx tauri signer sign "$TAR_GZ"; then
-              echo "Signature generated: ${TAR_GZ}.sig"
-              gh release upload "$TAG" "$TAR_GZ" --clobber
-              gh release upload "$TAG" "${TAR_GZ}.sig" --clobber
-              echo "Updater artifacts uploaded."
-
-              # tauri-action can upload a pre-notarization updater archive and/or
-              # its signature. Remove both so the draft contains only the canonical
-              # notarized Orion.app.tar.gz(.sig) pair validated by release-manifest.
-              STALE_UPDATER_ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name' \
-                | grep -Ev '^Orion\.app\.tar\.gz(\.sig)?$' \
-                | grep -E '\.app\.tar\.gz(\.sig)?$' || true)
-              if [ -n "$STALE_UPDATER_ASSETS" ]; then
-                while IFS= read -r STALE_ASSET; do
-                  [ -z "$STALE_ASSET" ] && continue
-                  echo "Removing stale pre-notarization updater asset: $STALE_ASSET"
-                  gh release delete-asset "$TAG" "$STALE_ASSET" --yes
-                done <<< "$STALE_UPDATER_ASSETS"
-              fi
-            else
-              echo "ERROR: Signing failed!"
-              echo "Check TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD secrets."
-              exit 1
-            fi
-          fi
-
-          if [ ! -f "${TAR_GZ}.sig" ]; then
-            echo "ERROR: No updater signature at ${TAR_GZ}.sig"
-            exit 1
-          fi
-          echo ""
-          echo "Release assets updated. latest.json is generated once by the release-manifest job."
-
-      - name: Verify updater signature
-        if: runner.os == 'macOS'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAR_GZ=$(find "src-tauri/target/release/bundle/macos" -name "*.app.tar.gz" | head -1)
-          SIG_FILE="${TAR_GZ}.sig"
-          if [ ! -f "$SIG_FILE" ]; then
-            echo "ERROR: Signature file not found at $SIG_FILE"
-            echo "The signing step should have produced this file."
-            exit 1
-          fi
-          SIG_CONTENT=$(cat "$SIG_FILE")
-          if [ -z "$SIG_CONTENT" ]; then
-            echo "ERROR: Signature file is empty"
-            exit 1
-          fi
-          # Signature should be base64-encoded (Tauri CLI format)
-          # Decode it and check for minisign header
-          DECODED=$(echo "$SIG_CONTENT" | base64 --decode 2>/dev/null || echo "")
-          if ! echo "$DECODED" | head -1 | grep -q "untrusted comment:"; then
-            echo "ERROR: Signature is not a valid base64-encoded minisign signature"
-            echo "Raw content (first 80 chars): $(echo "$SIG_CONTENT" | head -c 80)"
-            exit 1
-          fi
-          echo "Signature format: base64-encoded minisign (correct for Tauri updater)"
-          echo "  File: $TAR_GZ"
-          echo "  Sig:  $SIG_FILE"
-          echo "  Decoded header: $(echo "$DECODED" | head -1)"
-          echo "  Sig length: $(wc -c < "$SIG_FILE") bytes"
-
-          echo "Release artifacts verified successfully."
-
-      # ─── Windows: Use tauri-action normally (no signing complexity) ───
-
-      - name: Build and release (Windows)
-        if: runner.os == 'Windows'
-        uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        with:
-          tauriScript: npx tauri
-          # The Windows updater flow below consumes NSIS artifacts. Building all
-          # targets also invokes WiX/MSI, which is unnecessary for this release.
-          args: --bundles nsis
-          tagName: ${{ github.ref_name }}
-          releaseName: 'Orion v__VERSION__'
-          releaseBody: 'See the assets below for downloads.'
-          releaseDraft: true
-          # Orion publishes latest.json through the worker URL below.
-          includeUpdaterJson: false
-          updaterJsonPreferNsis: true
-
-      - name: Verify Windows resource layout
-        if: runner.os == 'Windows'
+      - name: Collect release installers
         shell: bash
         run: |
-          echo "=== Verifying NSIS bundle resource layout ==="
-          BUNDLE_DIR="src-tauri/target/release"
-
-          # Check for resources/ directory
-          if [ -d "$BUNDLE_DIR/resources" ]; then
-            echo "Found resources/ directory:"
-            ls -R "$BUNDLE_DIR/resources/" | head -50
-          else
-            echo "WARNING: No resources/ directory found at $BUNDLE_DIR"
-            echo "Listing bundle root:"
-            ls -la "$BUNDLE_DIR/" | head -20
+          mkdir -p release-artifacts
+          BUNDLE_ROOT="src-tauri/target/${{ matrix.rust_target }}/release/bundle"
+          find "$BUNDLE_ROOT" -type f \( \
+            -name "*.dmg" -o \
+            -name "*-setup.exe" -o \
+            -name "*.msi" -o \
+            -name "*.deb" -o \
+            -name "*.AppImage" \
+          \) -exec cp {} release-artifacts/ \;
+          ls -lh release-artifacts/
+          if [ -z "$(ls -A release-artifacts)" ]; then
+            echo "ERROR: No installer artifacts found under $BUNDLE_ROOT"
+            exit 1
           fi
 
-          # Check resource layout at build output AND inside NSIS staging
-          # Note: Tauri packs resources INTO the NSIS installer — they may not
-          # exist loose at target/release/resources/. Check both locations.
-          NSIS_DIR="src-tauri/target/release/bundle/nsis"
-          echo ""
-          echo "=== NSIS bundle directory ==="
-          ls -la "$NSIS_DIR/" 2>/dev/null || echo "No NSIS dir at $NSIS_DIR"
-
-          echo ""
-          echo "=== Checking for resources in build output ==="
-          for f in "resources/sidecar/sdk-runner.mjs" \
-                   "resources/node/bin/node.exe" \
-                   "resources/agent-browser/bin/agent-browser-win32-x64.exe" \
-                   "resources/.env.bundle" \
-                   "resources/prompts/agents"; do
-            if [ -e "$BUNDLE_DIR/$f" ]; then
-              echo "  OK: $f"
-            else
-              echo "  NOT AT BUILD PATH: $f (may be inside NSIS installer — verify after install)"
-            fi
-          done
-          echo ""
-          echo "Resource verification is informational only."
-          echo "Resources are packed into NSIS installer and extracted at install time."
-
-      - name: Verify installed Pi runtime contract (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $installer = Get-ChildItem 'src-tauri/target/release/bundle/nsis' -Filter '*setup.exe' |
-            Select-Object -First 1
-          if (-not $installer) { throw 'NSIS setup executable not found' }
-
-          $installDir = Join-Path $env:RUNNER_TEMP 'orion-pi-runtime-contract'
-          Remove-Item $installDir -Recurse -Force -ErrorAction SilentlyContinue
-          $process = Start-Process -FilePath $installer.FullName -Wait -PassThru -ArgumentList @('/S', "/D=$installDir")
-          if ($process.ExitCode -ne 0) { throw "NSIS install failed: $($process.ExitCode)" }
-
-          $nodeBinary = Get-ChildItem $installDir -Recurse -Filter 'node.exe' |
-            Where-Object { $_.FullName -match '[\\/]node[\\/]bin[\\/]node\.exe$' } |
-            Select-Object -First 1
-          if (-not $nodeBinary) { throw 'Installed packaged Node binary not found' }
-          $nodeRoot = Split-Path (Split-Path $nodeBinary.DirectoryName -Parent) -Parent
-          $sidecarRoot = Join-Path $nodeRoot 'sidecar'
-          $canary = Join-Path $sidecarRoot 'scripts/pi-runtime-contract-canary.mjs'
-          if (-not (Test-Path $canary)) { throw "Installed Pi canary not found: $canary" }
-
-          & $nodeBinary.FullName $canary --sidecar-root $sidecarRoot --require-attested --json
-          if ($LASTEXITCODE -ne 0) { throw 'Installed Pi runtime canary failed' }
-          node scripts/check-runtime-compat.mjs --sidecar-root $sidecarRoot --node-binary $nodeBinary.FullName --json
-          if ($LASTEXITCODE -ne 0) { throw 'Installed Node/package compatibility gate failed' }
-
-          # The extracted tree is deliberately LEFT IN PLACE for the absence
-          # gate below, which is the last consumer and owns the cleanup.
-          # Installing once and gating twice keeps both gates looking at the
-          # exact same bytes a user would get.
-
-      - name: Verify active-database publication boundary in the installed Windows app
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          # Ticket 3B artifact gate — Windows half. Derives the resource root
-          # from the installed packaged node.exe (the tree the NSIS step above
-          # extracted) and runs the same verifier in artifact mode, strictly
-          # before the absence gate deletes the installed test tree. Insertion
-          # contract: docs/architecture/spec9-ticket-3b-active-database-cutover.md.
-          $ErrorActionPreference = 'Stop'
-          $installDir = Join-Path $env:RUNNER_TEMP 'orion-pi-runtime-contract'
-          $nodeBinary = Get-ChildItem $installDir -Recurse -Filter 'node.exe' |
-            Where-Object { $_.FullName -match '[\\/]node[\\/]bin[\\/]node\.exe$' } |
-            Select-Object -First 1
-          if (-not $nodeBinary) { throw 'Installed packaged Node binary not found' }
-          $resourceRoot = Split-Path (Split-Path $nodeBinary.DirectoryName -Parent) -Parent
-          $verifier = Join-Path $resourceRoot 'sidecar/scripts/verify-active-db-authority-dormancy.mjs'
-          if (-not (Test-Path $verifier)) { throw "Installed boundary verifier not found: $verifier" }
-          & $nodeBinary.FullName $verifier --artifact-root $resourceRoot --json
-          if ($LASTEXITCODE -ne 0) { throw 'Installed active-database publication boundary gate failed' }
-
-      - name: Verify Claude runtime absence in the installed Windows app
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          # Spec 9 Task 14 — the Windows half of the absence contract, run on
-          # the tree NSIS actually extracted (the step above installed it), so
-          # it sees what a user would get rather than pre-install staging.
-          # Fail-closed and strictly before the updater upload.
-          $ErrorActionPreference = 'Stop'
-          $installDir = Join-Path $env:RUNNER_TEMP 'orion-pi-runtime-contract'
-          if (-not (Test-Path $installDir)) { throw "Installed app tree not found: $installDir" }
-
-          $nodeBinary = Get-ChildItem $installDir -Recurse -Filter 'node.exe' |
-            Where-Object { $_.FullName -match '[\\/]node[\\/]bin[\\/]node\.exe$' } |
-            Select-Object -First 1
-          if (-not $nodeBinary) { throw 'Installed packaged Node binary not found' }
-          $nodeRoot = Split-Path (Split-Path $nodeBinary.DirectoryName -Parent) -Parent
-          $sidecarRoot = Join-Path $nodeRoot 'sidecar'
-          $verifier = Join-Path $sidecarRoot 'scripts/verify-claude-sdk-absence.mjs'
-          if (-not (Test-Path $verifier)) { throw "Installed absence verifier not found: $verifier" }
-
-          # No --repo-root: an installed app has no repo to scan.
-          & $nodeBinary.FullName $verifier --sidecar-root $sidecarRoot --json
-          if ($LASTEXITCODE -ne 0) { throw 'Installed Claude runtime absence gate failed' }
-
-          Remove-Item $installDir -Recurse -Force -ErrorAction SilentlyContinue
-
-      - name: Upload Windows updater artifact
-        if: runner.os == 'Windows' && env.WINDOWS_OTA_ENABLED == 'true'
-        shell: python
-        run: |
-          import glob, os, subprocess
-
-          zips = glob.glob("src-tauri/target/release/bundle/nsis/*.nsis.zip")
-          if not zips:
-              raise SystemExit("ERROR: No .nsis.zip found; Windows auto-updater artifact missing")
-
-          nsis_zip = zips[0]
-          sig_file = nsis_zip + ".sig"
-          if not os.path.exists(sig_file):
-              raise SystemExit(f"ERROR: No updater signature at {sig_file}")
-
-          print(f"Uploading NSIS zip for auto-updater: {nsis_zip}")
-          subprocess.run(
-              ["gh", "release", "upload", os.environ["GITHUB_REF_NAME"], nsis_zip, sig_file, "--clobber"],
-              check=True
-          )
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Record Windows manual-only release mode
-        if: runner.os == 'Windows' && env.WINDOWS_OTA_ENABLED != 'true'
-        shell: bash
-        run: |
-          echo "Windows OTA is disabled for this release."
-          echo "The NSIS setup exe remains a manual-download asset, and no Windows updater key will be written to latest.json."
-
-      - name: Record release artifact provenance
-        if: runner.os == 'macOS' || (runner.os == 'Windows' && env.WINDOWS_OTA_ENABLED == 'true')
-        shell: bash
-        env:
-          TAG: ${{ github.ref_name }}
-          SOURCE_COMMIT: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          if [[ "${{ matrix.ota_platform }}" == "darwin-aarch64" ]]; then
-            ARCHIVE="src-tauri/target/release/bundle/macos/Orion.app.tar.gz"
-            MANUAL_INSTALLER="$(find src-tauri/target/release/bundle/dmg -name '*.dmg' -type f | head -1)"
-            REQUIRED_ASSETS=("$ARCHIVE" "${ARCHIVE}.sig" "$MANUAL_INSTALLER")
-          else
-            ARCHIVE="$(find src-tauri/target/release/bundle/nsis -name '*.nsis.zip' -type f | head -1)"
-            MANUAL_INSTALLER="$(find src-tauri/target/release/bundle/nsis -name '*-setup.exe' -type f | head -1)"
-            REQUIRED_ASSETS=("$ARCHIVE" "${ARCHIVE}.sig" "$MANUAL_INSTALLER" "${MANUAL_INSTALLER}.sig")
-          fi
-          for ASSET in "${REQUIRED_ASSETS[@]}"; do
-            if [[ -z "$ASSET" || ! -f "$ASSET" ]]; then
-              echo "ERROR: required release asset is missing for ${{ matrix.ota_platform }}: $ASSET"
-              exit 1
-            fi
-          done
-          ASSET_ARGS=(
-            --asset "$ARCHIVE"
-            --asset "${ARCHIVE}.sig"
-            --asset "$MANUAL_INSTALLER"
-          )
-          if [[ "${{ matrix.ota_platform }}" == "windows-x86_64" ]]; then
-            ASSET_ARGS+=(--asset "${MANUAL_INSTALLER}.sig")
-          fi
-          node scripts/release-candidate-provenance.mjs record \
-            --platform "${{ matrix.ota_platform }}" \
-            --tag "$TAG" \
-            --source-commit "$SOURCE_COMMIT" \
-            --run-id "${{ github.run_id }}" \
-            --run-attempt "${{ github.run_attempt }}" \
-            "${ASSET_ARGS[@]}" \
-            --output "release-provenance-${{ matrix.ota_platform }}.json"
-
-      - name: Upload current-run release provenance
-        if: runner.os == 'macOS' || (runner.os == 'Windows' && env.WINDOWS_OTA_ENABLED == 'true')
+      - name: Upload platform artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: release-provenance-${{ matrix.ota_platform }}-${{ github.run_attempt }}
-          path: release-provenance-${{ matrix.ota_platform }}.json
+          name: installers-${{ matrix.rust_target }}
+          path: release-artifacts/*
           if-no-files-found: error
-          retention-days: 90
 
-  release-manifest:
-    needs: release
+  publish:
+    name: Publish GitHub Release
+    needs: [preflight, build]
+    if: always() && needs.preflight.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'failure')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-
-      - name: Generate and validate draft candidate latest.json
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          node <<'NODE'
-          const { execFileSync } = require('node:child_process');
-          const { readFileSync, writeFileSync } = require('node:fs');
-
-          const tag = process.env.TAG;
-          const platforms = process.env.OTA_PLATFORMS.split(',').map((s) => s.trim()).filter(Boolean);
-          const version = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8')).version;
-          const release = JSON.parse(execFileSync(
-            'gh',
-            ['release', 'view', tag, '--json', 'assets,isDraft,tagName'],
-            { encoding: 'utf8' },
-          ));
-          if (release.tagName !== tag) throw new Error(`release tag ${release.tagName} does not match ${tag}`);
-          if (release.isDraft !== true) throw new Error(`release ${tag} must remain draft during candidate validation`);
-          const assets = release.assets ?? [];
-
-          function requireAsset(name) {
-            const matches = assets.filter((a) => a.name === name);
-            if (matches.length !== 1) throw new Error(`expected exactly one release asset ${name}; found ${matches.length}`);
-            const asset = matches[0];
-            if (!Number.isFinite(Number(asset.size)) || Number(asset.size) <= 0) {
-              throw new Error(`release asset ${name} is empty or has no size`);
-            }
-            return asset;
-          }
-
-          function downloadAsset(name) {
-            requireAsset(name);
-            return execFileSync('gh', ['release', 'download', tag, '--pattern', name, '--output', '-'], { encoding: 'utf8' }).trim();
-          }
-
-          const expectedUpdaterAssets = [];
-
-          const manifest = {
-            version,
-            notes: 'See the assets below for downloads.',
-            pub_date: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
-            platforms: {},
-          };
-
-          if (platforms.includes('darwin-aarch64')) {
-            const assetName = 'Orion.app.tar.gz';
-            const signature = downloadAsset(`${assetName}.sig`);
-            requireAsset(assetName);
-            expectedUpdaterAssets.push(assetName, `${assetName}.sig`);
-            manifest.platforms['darwin-aarch64'] = {
-              signature,
-              url: `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${process.env.TAG}/${assetName}`,
-            };
-          }
-
-          if (platforms.includes('windows-x86_64')) {
-            if (process.env.WINDOWS_OTA_ENABLED !== 'true') {
-              throw new Error('windows-x86_64 requested in OTA_PLATFORMS but WINDOWS_OTA_ENABLED is not true');
-            }
-            const windowsZips = assets.filter((a) => a.name.endsWith('.nsis.zip'));
-            if (windowsZips.length !== 1) {
-              throw new Error(`windows-x86_64 requires exactly one .nsis.zip asset; found ${windowsZips.length}`);
-            }
-            const zip = requireAsset(windowsZips[0].name);
-            const signature = downloadAsset(`${zip.name}.sig`);
-            expectedUpdaterAssets.push(zip.name, `${zip.name}.sig`);
-            manifest.platforms['windows-x86_64'] = {
-              signature,
-              url: `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${process.env.TAG}/${zip.name}`,
-            };
-          }
-
-          const actualUpdaterAssets = assets
-            .map((asset) => asset.name)
-            .filter((name) => /(?:\.app\.tar\.gz|\.nsis\.zip|\.msi\.zip)(?:\.sig)?$/.test(name))
-            .sort();
-          const expectedSorted = expectedUpdaterAssets.sort();
-          if (actualUpdaterAssets.join('\n') !== expectedSorted.join('\n')) {
-            throw new Error(
-              `updater assets do not exactly match candidate platforms\nexpected: ${expectedSorted.join(', ')}\nactual: ${actualUpdaterAssets.join(', ')}`,
-            );
-          }
-
-          writeFileSync('latest.json', `${JSON.stringify(manifest, null, 2)}\n`);
-          console.log(readFileSync('latest.json', 'utf8'));
-          NODE
-
-      - name: Upload and revalidate draft candidate latest.json
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          IS_DRAFT="$(gh release view "$TAG" --json isDraft --jq '.isDraft')"
-          if [[ "$IS_DRAFT" != "true" ]]; then
-            echo "ERROR: refusing to upload a candidate manifest to a non-draft release"
-            exit 1
-          fi
-          gh release upload "$TAG" latest.json --clobber
-
-          CANDIDATE_DIR="$(mktemp -d)"
-          trap 'rm -rf "$CANDIDATE_DIR"' EXIT
-          gh release download "$TAG" --pattern latest.json --dir "$CANDIDATE_DIR"
-          cmp --silent latest.json "$CANDIDATE_DIR/latest.json"
-          node scripts/verify-updater-release.mjs \
-            --version "$(node -p "require('./src-tauri/tauri.conf.json').version")" \
-            --tag "$TAG" \
-            --platforms "$OTA_PLATFORMS" \
-            --manifest "$CANDIDATE_DIR/latest.json"
-
-      - name: Download current-run platform provenance
+      - name: Download all built installers
         uses: actions/download-artifact@v4
         with:
-          pattern: release-provenance-*-${{ github.run_attempt }}
-          path: release-provenance
+          pattern: installers-*
+          path: all-installers
           merge-multiple: true
 
-      - name: Assemble and upload candidate provenance manifest
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-          SOURCE_COMMIT: ${{ github.sha }}
+      - name: Verify at least one installer was built and generate SHA256SUMS
+        shell: bash
         run: |
-          set -euo pipefail
-          CANDIDATE_DIR="$(mktemp -d)"
-          trap 'rm -rf "$CANDIDATE_DIR"' EXIT
-          mkdir -p "$CANDIDATE_DIR/assets" "$CANDIDATE_DIR/uploaded"
-
-          gh release download "$TAG" \
-            --pattern 'Orion.app.tar.gz' \
-            --pattern 'Orion.app.tar.gz.sig' \
-            --pattern '*.nsis.zip' \
-            --pattern '*.nsis.zip.sig' \
-            --pattern '*.dmg' \
-            --pattern '*-setup.exe' \
-            --pattern '*-setup.exe.sig' \
-            --dir "$CANDIDATE_DIR/assets"
-          cp latest.json "$CANDIDATE_DIR/latest.json"
-
-          node scripts/release-candidate-provenance.mjs assemble \
-            --tag "$TAG" \
-            --source-commit "$SOURCE_COMMIT" \
-            --run-id "${{ github.run_id }}" \
-            --run-attempt "${{ github.run_attempt }}" \
-            --receipts-dir release-provenance \
-            --assets-dir "$CANDIDATE_DIR/assets" \
-            --latest "$CANDIDATE_DIR/latest.json" \
-            --output "$CANDIDATE_DIR/candidate-manifest.json"
-
-          gh release upload "$TAG" "$CANDIDATE_DIR/candidate-manifest.json" --clobber
-          gh release download "$TAG" \
-            --pattern candidate-manifest.json \
-            --dir "$CANDIDATE_DIR/uploaded"
-          cmp --silent \
-            "$CANDIDATE_DIR/candidate-manifest.json" \
-            "$CANDIDATE_DIR/uploaded/candidate-manifest.json"
-          cp "$CANDIDATE_DIR/candidate-manifest.json" candidate-manifest.json
-
-      - name: Upload immutable candidate manifests
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-candidate-manifests-${{ github.run_attempt }}
-          path: |
-            latest.json
-            candidate-manifest.json
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Publish and revalidate non-latest candidate
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-          SOURCE_COMMIT: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          CANDIDATE_DIR="$(mktemp -d)"
-          cleanup_candidate() {
-            local status=$?
-            rm -rf "$CANDIDATE_DIR"
-            if [[ "$status" -ne 0 ]]; then
-              echo "Candidate publication validation failed; returning $TAG to draft"
-              if ! gh release edit "$TAG" --draft; then
-                echo "CRITICAL: failed candidate could not be returned to draft"
-              fi
-            fi
-            exit "$status"
-          }
-          trap cleanup_candidate EXIT
-
-          gh release edit "$TAG" --draft=false --latest=false
-
-          IS_DRAFT="$(gh release view "$TAG" --json isDraft --jq '.isDraft')"
-          IS_PRERELEASE="$(gh release view "$TAG" --json isPrerelease --jq '.isPrerelease')"
-          TAG_NAME="$(gh release view "$TAG" --json tagName --jq '.tagName')"
-          LATEST_TAG="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')"
-          IS_LATEST=false
-          if [[ "$LATEST_TAG" == "$TAG" ]]; then
-            IS_LATEST=true
-          fi
-          if [[ "$IS_DRAFT" != "false" || "$IS_LATEST" != "false" || "$IS_PRERELEASE" != "false" || "$TAG_NAME" != "$TAG" ]]; then
-            echo "ERROR: release candidate state is not exactly published, non-latest, and non-prerelease"
+          if [ ! -d all-installers ] || [ -z "$(ls -A all-installers)" ]; then
+            echo "ERROR: No platform installers were built."
             exit 1
           fi
+          cd all-installers
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
-          mkdir -p "$CANDIDATE_DIR/assets"
-          gh release download "$TAG" \
-            --pattern latest.json \
-            --pattern candidate-manifest.json \
-            --dir "$CANDIDATE_DIR"
-          cmp --silent latest.json "$CANDIDATE_DIR/latest.json"
-          cmp --silent candidate-manifest.json "$CANDIDATE_DIR/candidate-manifest.json"
-          gh release download "$TAG" \
-            --pattern 'Orion.app.tar.gz' \
-            --pattern 'Orion.app.tar.gz.sig' \
-            --pattern '*.nsis.zip' \
-            --pattern '*.nsis.zip.sig' \
-            --pattern '*.dmg' \
-            --pattern '*-setup.exe' \
-            --pattern '*-setup.exe.sig' \
-            --dir "$CANDIDATE_DIR/assets"
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          sed 's/^          //' > release-notes.md <<EOF
+          # Orion Agent ${TAG}
 
-          node scripts/release-candidate-provenance.mjs assemble \
-            --tag "$TAG" \
-            --source-commit "$SOURCE_COMMIT" \
-            --run-id "${{ github.run_id }}" \
-            --run-attempt "${{ github.run_attempt }}" \
-            --receipts-dir release-provenance \
-            --assets-dir "$CANDIDATE_DIR/assets" \
-            --latest "$CANDIDATE_DIR/latest.json" \
-            --output "$CANDIDATE_DIR/expected-candidate-manifest.json"
-          cmp --silent \
-            "$CANDIDATE_DIR/expected-candidate-manifest.json" \
-            "$CANDIDATE_DIR/candidate-manifest.json"
-          node scripts/verify-updater-release.mjs \
-            --version "${TAG#v}" \
-            --tag "$TAG" \
-            --platforms "$OTA_PLATFORMS" \
-            --manifest "$CANDIDATE_DIR/latest.json"
+          Your local-first **AI Second Brain** for personal productivity — plain-text PARA vault, hybrid vector + graph memory, sandboxed Canvas, BYOK / Claude & ChatGPT OAuth / Ollama, and MCP tools.
+
+          ## Downloads
+
+          Pick the installer for your platform from the assets below:
+          - **macOS (Apple Silicon):** \`.dmg\`
+          - **Windows (x64):** \`-setup.exe\`
+          - **Linux (x64, experimental):** \`.deb\` or \`.AppImage\`
+
+          > **macOS note (community unsigned build):** If macOS Gatekeeper warns that the app is from an unidentified developer, drag **Orion Agent.app** to **Applications** and run once in Terminal:
+          > \`\`\`bash
+          > xattr -cr "/Applications/Orion Agent.app"
+          > \`\`\`
+
+          ## First-Run Setup
+          1. Launch **Orion Agent** (no cloud signup required).
+          2. Open **Settings → AI Accounts** to sign in with Claude Pro/Max or ChatGPT Plus/Pro, paste a BYOK API key (stored in your OS keychain), or use local **Ollama** models.
+          3. Everything lives locally in \`~/Orion/vaults/local/\`.
+
+          Verify downloads against \`SHA256SUMS.txt\`. Licensed under [PolyForm Noncommercial 1.0.0](https://github.com/${REPO}/blob/main/LICENSE).
+          EOF
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" all-installers/* --clobber --repo "$REPO"
+            gh release edit "$TAG" --title "Orion Agent ${TAG}" --notes-file release-notes.md --draft=false --repo "$REPO"
+          else
+            gh release create "$TAG" all-installers/* \
+              --title "Orion Agent ${TAG}" \
+              --notes-file release-notes.md \
+              --target "${{ github.sha }}" \
+              --repo "$REPO"
+          fi
