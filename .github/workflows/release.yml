@@ -54,7 +54,6 @@ jobs:
     name: Build (${{ matrix.label }})
     needs: preflight
     runs-on: ${{ matrix.os }}
-    fail-fast: false
     strategy:
       fail-fast: false
       matrix:
